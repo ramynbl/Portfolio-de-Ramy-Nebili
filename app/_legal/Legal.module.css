@@ -1,0 +1,38 @@
+.main {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    padding: 96px 20px 80px;
+}
+
+.wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.title {
+    font-family: var(--font-lexend), sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin: 0 0 8px;
+}
+
+.date {
+    opacity: 0.5;
+    font-size: 0.9rem;
+    margin: 0 0 40px;
+}
+
+.wrap h2 {
+    font-size: 1.1rem;
+    margin: 32px 0 8px;
+}
+
+.wrap p,
+.wrap li {
+    opacity: 0.85;
+}
+
+.wrap a {
+    color: var(--accent-hover);
+}
