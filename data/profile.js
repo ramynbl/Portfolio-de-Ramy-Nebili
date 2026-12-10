@@ -11,7 +11,7 @@ export const profile = {
     email: 'ramynebili@gmail.com',
 
     headline: 'Futur chef de projet digital',
-    availability: 'Alternance de 2 ans dès octobre 2026, rythme 1 semaine école et 3 semaines entreprise.',
+    availability: 'Disponible immédiatement pour une alternance de 2 ans, rythme 1 semaine école et 3 semaines entreprise.',
 
     socials: {
         linkedin: 'https://www.linkedin.com/in/ramy-nebili/',
@@ -26,11 +26,11 @@ export const profile = {
         diploma: 'Bachelor Webmarketing & UX',
         school: 'HETIC',
         schoolCity: 'Paris',
-        rncp: 'Titre RNCP 39602, Chef de projet digital (niveau 6, Bac+3)',
+        rncp: 'Titre RNCP 42627, Chef de projet digital (niveau 6, Bac+3)',
         rhythm: '1 semaine école, 3 semaines entreprise',
-        start: 'Octobre 2026',
+        start: 'Immédiat',
         duration: '2 ans (2026 à 2028)',
-        searching: 'Alternance en marketing digital',
+        searching: 'Alternance en gestion de projet digital, produit et IA',
         // Ce que couvre le programme, affiché en chips sur la page À propos
         program: [
             'SEO', 'SEA', 'Social Ads', 'Growth marketing', 'Lead acquisition',
@@ -53,49 +53,41 @@ export const profile = {
 
     // Hero éditorial de la home.
     hero: {
-        eyebrow: 'Alternance · Octobre 2026',
-        title: ['Le marketing digital', 'avec un œil de graphiste.'],
-        subtitle:
-            'Je conçois et pilote des projets web de bout en bout : audit, acquisition, design d\'interface et mise en ligne. Formé au graphisme aux Gobelins, huit ans en relation client, aujourd\'hui en Bachelor Webmarketing & UX à HETIC.',
-        badge: 'Disponible pour 2 ans, rythme 1 semaine école et 3 semaines entreprise',
+        title: ['Votre web,', 'de l\'idée à la mise en ligne.'],
+        role: 'Ramy Nebili, chef de projet digital.',
+        services: ['Sites web', 'Acquisition et SEO', 'UX', 'Stratégie'],
+        availability: 'Disponible immédiatement, en alternance ou en mission.',
         ctas: [
-            { label: 'Voir mes projets', href: '/projects', variant: 'primary' },
-            { label: 'Me contacter', href: '/#contact', variant: 'secondary' },
+            { label: 'Me recruter en alternance', href: '/contact?pour=recrutement', variant: 'primary' },
+            { label: 'Lancer un projet', href: '/contact?pour=projet', variant: 'secondary' },
         ],
     },
 
     // Teaser « À propos » de la home.
     about: {
-        greeting: 'Enchanté, je suis Ramy',
-        paragraphs: [
-            'Je travaille à la croisée du **marketing digital**, de l\'**UX** et de la **création**. Concrètement : j\'audite un site, je comprends ce qui bloque, je repense l\'interface et je mesure ce que ça change.',
-            'Mon parcours est hybride. **Graphiste de formation** aux Gobelins, puis huit ans en **relation client et gestion** chez Copytop, Zara et Attijariwafa Bank. Je sais autant tenir un budget que défendre une maquette.',
-            'Je prépare le **Bachelor Webmarketing & UX** à HETIC, titre de **chef de projet digital**, et je cherche une **alternance en marketing digital dès octobre 2026**.',
+        // Manifeste de la home : les segments marqués `mark` reçoivent
+        // le surlignage en aplat de la couleur de marque.
+        manifesto: [
+            { text: 'Un site à refaire, des visites qui ne viennent pas ? Je m\'occupe de tout : l\'' },
+            { text: 'audit', mark: true },
+            { text: ', la maquette, la ' },
+            { text: 'mise en ligne', mark: true },
+            { text: ', puis l\'' },
+            { text: 'acquisition', mark: true },
+            { text: '. Avant le web, j\'ai passé huit ans en relation client. J\'en ai gardé l\'habitude de parler budget avant de parler design.' },
         ],
-        highlights: [
-            {
-                icon: 'project',
-                title: 'Chargé de projet UX/UI, freelance',
-                text: 'Audit, refonte graphique et design system pour un client du secteur défense · depuis 2026',
-            },
-            {
-                icon: 'client',
-                title: 'Commercial et relation client',
-                text: 'Copytop, Zara, Attijariwafa Bank : portefeuille client, CRM, management · 2016 à 2024',
-            },
-            {
-                icon: 'design',
-                title: 'Graphiste en alternance',
-                text: 'Communication interne et externe, refonte de site · Gobelins et De l\'autre côté du Périph · 2013 à 2016',
-            },
+        milestones: [
+            { year: '2013', title: 'Graphiste en alternance', detail: 'Gobelins' },
+            { year: '2016', title: 'Relation client et gestion', detail: 'Attijariwafa Bank, Zara, Copytop' },
+            { year: '2025', title: 'Bachelor Webmarketing & UX', detail: 'HETIC' },
+            { year: '2026', title: 'Chef de projet UX/UI', detail: 'Freelance' },
         ],
     },
 
     // Chiffres du bloc « En bref » de la page À propos.
     // ⚠️ À confirmer avec Ramy : valeurs déduites du CV.
     facts: [
-        { value: '2 ans', label: 'd\'alternance à pourvoir', detail: 'dès octobre 2026' },
-        { value: '8 ans', label: 'en entreprise', detail: 'relation client, gestion, management' },
+        { value: '2 ans', label: 'd\'alternance à pourvoir', detail: 'disponible immédiatement' },
         { value: '10 ans', label: 'de culture graphique', detail: 'depuis les Gobelins' },
         { value: 'Paris', label: 'et Île-de-France', detail: 'mobile sur site' },
     ],
@@ -119,23 +111,24 @@ export const profile = {
         },
     ],
 
-    // Section contact.
+    // Contact : final de la home et page /contact.
     contact: {
-        intro:
-            'Vous recrutez un alternant en marketing digital pour octobre 2026, ou vous avez un projet web à cadrer ? Écrivez-moi, je réponds rapidement.',
-        // Alimente la liste déroulante « Votre demande » du formulaire
-        subjects: [
-            'Proposition d\'alternance',
-            'Proposition de stage',
-            'Mission freelance',
-            'Refonte de site ou identité visuelle',
-            'Autre',
+        // Final de la home, sur l'aplat de marque
+        title: 'On en parle ?',
+        availability: 'Disponible immédiatement, en alternance ou en mission.',
+        links: [
+            { label: 'Me recruter', detail: 'En alternance, 3 semaines sur 4 en entreprise', href: '/contact?pour=recrutement' },
+            { label: 'Lancer un projet', detail: 'Du cadrage à la mise en ligne', href: '/contact?pour=projet' },
         ],
-        features: [
-            'Disponible 2 ans, 3 semaines sur 4 en entreprise',
-            'Profil hybride : marketing, UX et intégration web',
-            'Déjà autonome sur un projet client en freelance',
+        // Page /contact : deux entrées. `id` sert dans l'adresse (?pour=...).
+        question: 'Vous venez pour quoi ?',
+        pitch: 'Du cadrage à la mise en ligne, avec l\'IA dans la boucle.',
+        entries: [
+            { id: 'recrutement', label: 'Je recrute', subject: 'Proposition de recrutement', placeholder: 'Le poste, l\'équipe, la date de début souhaitée.' },
+            { id: 'projet', label: 'J\'ai un projet', subject: 'Nouveau projet', placeholder: 'Le besoin, l\'échéance, le budget si vous l\'avez.' },
         ],
+        // Liste déroulante « Type de projet »
+        projectTypes: ['Site web', 'Produit ou application', 'Automatisation et IA', 'Autre'],
     },
 
     // Parcours : expériences et formations mêlées, du plus récent au plus ancien.
@@ -231,6 +224,8 @@ export const profile = {
     images: {
         avatar: '/image/avatar-2.webp',
         portrait: '/image/photo-1.webp',
+        heroPortrait: '/portrait/ramy-casquette-1.webp',
+        contactPortrait: '/portrait/ramy-casquette.webp',
         miniature: '/image/ramy-miniature.jpeg',
     },
 };

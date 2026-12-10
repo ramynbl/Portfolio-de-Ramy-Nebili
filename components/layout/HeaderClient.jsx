@@ -13,6 +13,7 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
     const isHome = pathname === '/';
     const [isOpen, setIsOpen] = useState(false);
     const [isSidebar, setIsSidebar] = useState(false);
+    const [onBrand, setOnBrand] = useState(false);
     const [activeSection, setActiveSection] = useState('');
 
     const toggleMenu = () => setIsOpen((v) => !v);
@@ -27,6 +28,15 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
                 const desktop = window.innerWidth > 768;
                 const sidebar = desktop && window.scrollY > window.innerHeight * 0.9;
                 setIsSidebar(sidebar);
+                // Sur un aplat de marque, la barre latérale passe au noir.
+                const middle = window.innerHeight * 0.4;
+                setOnBrand(
+                    sidebar &&
+                        [...document.querySelectorAll('[data-on-brand]')].some((el) => {
+                            const { top, bottom } = el.getBoundingClientRect();
+                            return top < middle && bottom > middle;
+                        })
+                );
                 if (sidebar) setIsOpen(false); // le menu mobile n'a pas de sens en mode sidebar
                 ticking = false;
             });
@@ -69,7 +79,7 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
     );
 
     return (
-        <header className={`${styles.header} ${isSidebar ? styles.sidebar : ''}`}>
+        <header className={`${styles.header} ${isSidebar ? styles.sidebar : ''} ${isSidebar && onBrand ? styles.onBrand : ''}`}>
             <AnimatePresence mode="wait">
                 {!isSidebar ? (
                     <motion.div

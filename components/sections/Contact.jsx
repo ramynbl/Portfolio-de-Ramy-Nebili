@@ -1,80 +1,106 @@
 'use client';
 
-import { FaLinkedin, FaGithub, FaCheck, FaDownload } from 'react-icons/fa';
-import { FiMail, FiCalendar, FiMapPin } from 'react-icons/fi';
-import SocialIcon from '../ui/SocialIcon';
-import ContactForm from '../contact/ContactForm';
+import { useRef } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+import { FiArrowRight } from 'react-icons/fi';
 import styles from './Contact.module.css';
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 /**
- * Section contact. Le formulaire passe par une route API + Resend à l'étape 5 ;
- * en attendant, FormSubmit reste en place mais sans redirection hors site.
+ * Final de la home : le hero inversé. L'aplat de marque arrive en colonne à
+ * droite, comme dans le hero, puis s'étale sur tout l'écran pendant que la
+ * section monte. Le texte noir apparaît avec lui. Le formulaire vit sur
+ * /contact, chaque lien ouvre la bonne entrée.
+ * Sans épinglage ; en mouvement réduit, l'aplat est déjà en place.
+ *
+ * `data-on-brand` prévient la barre latérale qu'elle passe sur l'aplat.
+ *
+ * @param {object} props.contact { title, availability, links[{ label, detail, href }] }
  */
-export default function Contact({ contact, profile }) {
-    const cv = profile.cvs[0];
+export default function Contact({ contact, photo, name }) {
+    const sectionRef = useRef(null);
+
+    useGSAP(
+        () => {
+            const mm = gsap.matchMedia();
+
+            mm.add(
+                {
+                    desktop: '(min-width: 900px) and (prefers-reduced-motion: no-preference)',
+                    mobile: '(max-width: 899px) and (prefers-reduced-motion: no-preference)',
+                },
+                ({ conditions }) => {
+                    const from = conditions.desktop ? 'inset(0% 0% 0% 63%)' : 'inset(0% 0% 0% 12%)';
+                    const tl = gsap.timeline({
+                        defaults: { ease: 'none' },
+                        scrollTrigger: {
+                            trigger: sectionRef.current,
+                            start: 'top bottom',
+                            // L'aplat est complet quand il atteint la barre latérale (voir HeaderClient).
+                            end: 'top 36%',
+                            scrub: 0.4,
+                            // Mesuré après la vitrine (-1) et les Compétences (-2), épinglées au-dessus.
+                            refreshPriority: -3,
+                        },
+                    });
+                    tl.fromTo(
+                        '[data-panel]',
+                        { clipPath: from },
+                        { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.inOut' },
+                        0.4
+                    );
+                    tl.fromTo('[data-photo]', { yPercent: 14 }, { yPercent: 0, duration: 1 }, 0);
+                }
+            );
+
+            return () => mm.revert();
+        },
+        { scope: sectionRef }
+    );
 
     return (
-        <section id="contact" className={styles.section}>
-            <div className={styles.blob1}></div>
-            <div className={styles.blob2}></div>
+        <section
+            id="contact"
+            ref={sectionRef}
+            className={styles.section}
+            aria-labelledby="contact-title"
+            data-on-brand
+        >
+            <div className={styles.panel} data-panel>
+                <div className={styles.inner}>
+                    <div className={styles.content}>
+                        <h2 id="contact-title" className={styles.title}>{contact.title}</h2>
+                        <p className={styles.availability}>{contact.availability}</p>
 
-            <div className={styles.container}>
-                <div className={styles.upperRow}>
-                    <div className={styles.leftCol}>
-                        <div className={styles.titleSection}>
-                            <h2 className={styles.titleMain}>
-                                Travaillons<br />ensemble <span className={styles.arrow} aria-hidden="true">➔</span>
-                            </h2>
-                            <p className={styles.subText}>{contact.intro}</p>
-                        </div>
-
-                        <ul className={styles.featuresList}>
-                            {contact.features.map((f) => (
-                                <li key={f} className={styles.featureItem}>
-                                    <div className={styles.featureIcon}><FaCheck /></div>
-                                    {f}
+                        <ul className={styles.links}>
+                            {contact.links.map((link) => (
+                                <li key={link.href}>
+                                    <Link href={link.href} className={styles.link}>
+                                        <span className={styles.linkText}>
+                                            <span className={styles.label}>{link.label}</span>
+                                            <span className={styles.detail}>{link.detail}</span>
+                                        </span>
+                                        <FiArrowRight className={styles.arrow} aria-hidden="true" />
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
-
-                        <div className={styles.socialsContainer}>
-                            <SocialIcon href={profile.socials.linkedin} icon={<FaLinkedin />} ariaLabel="LinkedIn" networkType="linkedin" className={styles.contactSocialIcon} />
-                            <SocialIcon href={profile.socials.github} icon={<FaGithub />} ariaLabel="GitHub" networkType="github" className={styles.contactSocialIcon} />
-                            {cv && (
-                                <SocialIcon href={cv.file} icon={<FaDownload />} ariaLabel="Télécharger mon CV" networkType="download" download className={styles.contactSocialIcon} />
-                            )}
-                        </div>
                     </div>
 
-                    <div className={styles.rightCol}>
-                        <div className={styles.formContainer}>
-                            <ContactForm email={profile.email} subjects={contact.subjects} />
-                        </div>
-                    </div>
-                </div>
-
-                <div className={styles.bottomCards}>
-                    <a href={`mailto:${profile.email}`} className={styles.infoCard}>
-                        <div className={styles.cardIcon}><FiMail /></div>
-                        <div className={styles.cardContent}>
-                            <h4>Email direct</h4>
-                            <p>{profile.email}</p>
-                        </div>
-                    </a>
-
-                    <div className={styles.infoCard}>
-                        <div className={styles.cardIcon}><FiMapPin /></div>
-                        <div className={styles.cardContent}>
-                            <h4>Localisation</h4>
-                            <p>{profile.location} · télétravail possible</p>
-                        </div>
-                    </div>
-
-                    <div className={styles.infoCard}>
-                        <div className={styles.cardIcon}><FiCalendar /></div>
-                        <div className={styles.cardContent}>
-                            <h4>Disponibilité</h4>
-                            <p>{profile.availability}</p>
+                    <div className={styles.visual}>
+                        <div className={styles.photoWrap} data-photo>
+                            <Image
+                                src={photo}
+                                alt={`Portrait de ${name}`}
+                                fill
+                                sizes="(max-width: 899px) 80vw, 44vw"
+                                className={styles.photo}
+                            />
                         </div>
                     </div>
                 </div>

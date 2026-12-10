@@ -1,19 +1,13 @@
-.form {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-}
-
+/* Champs posés sur une simple ligne, sans boîte. */
 .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    gap: 36px 40px;
 }
 
 .field {
     display: flex;
     flex-direction: column;
-    gap: 8px;
     min-width: 0;
 }
 
@@ -22,38 +16,52 @@
 }
 
 .field label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-size: 1rem;
+    font-weight: 500;
     color: var(--text-2);
 }
 
 .field input,
 .field textarea,
-.select {
-    background: var(--surface-2);
-    border: 1px solid var(--border-2);
-    border-radius: 12px;
-    padding: 14px 16px;
-    color: var(--text);
-    font-size: 1rem;
-    font-family: var(--font-body), sans-serif;
-    outline: none;
-    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+.field select {
     width: 100%;
+    padding: 12px 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--text-4);
+    border-radius: 0;
+    color: var(--text);
+    caret-color: var(--brand);
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
     color: var(--text-4);
+    opacity: 1;
 }
 
-.field input:focus,
-.field textarea:focus,
-.select:focus {
-    border-color: var(--border-strong);
-    background: var(--surface-hover);
-    box-shadow: 0 0 0 4px var(--accent-soft);
+.field :is(input, textarea, select):hover {
+    border-color: var(--text);
+}
+
+.field :is(input, textarea, select):focus {
+    border-color: var(--brand);
+    box-shadow: 0 2px 0 var(--brand);
+}
+
+.field :is(input, textarea):user-invalid {
+    border-color: var(--danger);
+}
+
+/* Remplissage automatique : garder le fond noir du site. */
+.field input:-webkit-autofill {
+    -webkit-text-fill-color: var(--text);
+    box-shadow: 0 0 0 100px var(--bg) inset;
 }
 
 .field textarea {
@@ -61,47 +69,126 @@
     min-height: 150px;
 }
 
-/* Flèche personnalisée : le select natif est illisible sur fond sombre */
-.select {
+.field select {
     appearance: none;
     cursor: pointer;
-    background-image: linear-gradient(45deg, transparent 50%, var(--text-3) 50%),
-        linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
-    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
-    background-size: 6px 6px, 6px 6px;
+    padding-right: 32px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--text) 50%),
+        linear-gradient(135deg, var(--text) 50%, transparent 50%);
+    background-position: calc(100% - 7px) 55%, calc(100% - 1px) 55%;
+    background-size: 7px 7px;
     background-repeat: no-repeat;
-    padding-right: 42px;
 }
 
-.select option {
+.field select option {
     background: var(--card-bg);
     color: var(--text);
 }
 
-.submit {
-    width: 100%;
-    background: var(--solid-bg);
-    color: var(--solid-text);
-    border: none;
-    border-radius: 12px;
-    padding: 16px;
-    font-size: 1rem;
+.error {
+    margin-top: 28px;
+    color: var(--danger);
+    line-height: 1.55;
+}
+
+.error a {
     font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.foot {
+    display: flex;
+    align-items: center;
+    gap: 20px 32px;
+    margin-top: 40px;
+}
+
+.submit {
+    flex-shrink: 0;
+    padding: 18px 36px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--brand);
+    color: var(--on-brand);
+    font-size: 1.05rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
 }
 
 .submit:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px var(--solid-shadow);
+    background: var(--brand-hover);
+}
+
+.submit:active:not(:disabled) {
+    transform: scale(0.97);
 }
 
 .submit:disabled {
-    opacity: 0.6;
-    cursor: default;
+    cursor: progress;
+    opacity: 0.7;
 }
 
-/* Honeypot : invisible pour un humain, rempli par les robots */
+.note {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-3);
+    text-wrap: pretty;
+}
+
+.note a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* --- Confirmation : l'aplat prend la place du formulaire --- */
+.done {
+    padding: clamp(32px, 4vw, 56px);
+    background: var(--brand);
+    color: var(--on-brand);
+    font-size: 1.15rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    outline: none;
+    animation: fill 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fill {
+    from {
+        clip-path: inset(100% 0 0 0);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+.doneTitle {
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    margin-bottom: 20px;
+}
+
+.again {
+    margin-top: 32px;
+    padding: 8px 0;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid var(--on-brand);
+    color: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.again:focus-visible {
+    outline: 2px solid var(--on-brand);
+}
+
+/* Piège à robots : invisible pour un humain */
 .honey {
     position: absolute;
     left: -9999px;
@@ -114,5 +201,11 @@
 @media (max-width: 640px) {
     .grid {
         grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .foot {
+        flex-direction: column;
+        align-items: stretch;
     }
 }

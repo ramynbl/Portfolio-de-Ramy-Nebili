@@ -44,6 +44,14 @@ export default function Confidentialite() {
                     <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
                 </p>
 
+                <h2 id="formulaire">Formulaire de contact du site</h2>
+                <p>
+                    Le formulaire de la page <a href="/contact">Contact</a> transmet les informations saisies (nom,
+                    email, message, et selon la demande l'entreprise ou le type de projet) à Ramy Nebili par email, via
+                    le service FormSubmit. Elles servent uniquement à répondre. Pour les faire supprimer, il suffit
+                    d'écrire à l'adresse ci-dessous.
+                </p>
+
                 <h2>Contact</h2>
                 <p>
                     <a href="mailto:ramynebili@gmail.com">ramynebili@gmail.com</a>

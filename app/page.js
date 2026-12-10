@@ -1,8 +1,8 @@
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
-import Skills from "@/components/sections/Skills";
-import ProjectsIntro from "@/components/sections/ProjectsIntro";
-import ProjectsSection from "@/components/sections/ProjectsSection";
+// Ancien carrousel : remettre `import Skills from "@/components/sections/Skills";` (et son JSX dans le ScrollReveal) pour revenir en arrière.
+import SkillsFloors from "@/components/sections/SkillsFloors";
+import ProjectsShowcase from "@/components/sections/ProjectsShowcase";
 import OtherProjects from "@/components/sections/OtherProjects";
 import Contact from "@/components/sections/Contact";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -25,34 +25,32 @@ export default async function Home() {
                 <div id="home">
                     <Hero
                         hero={profile.hero}
-                        photo={profile.images.portrait}
+                        photo={profile.images.heroPortrait}
                         name={profile.fullName}
                     />
                 </div>
 
-                <ScrollReveal>
-                    <About about={profile.about} socials={profile.socials} cv={profile.cvs[0]} />
-                </ScrollReveal>
+                {/* Pas de ScrollReveal ici : sa transformation casserait l'épinglage. */}
+                <About about={profile.about} />
 
-                <ScrollReveal>
-                    <ProjectsIntro />
-                </ScrollReveal>
-
-                {/* Pas de ScrollReveal ici : les cartes sont en position:sticky */}
-                <div id="projects">
-                    <ProjectsSection projects={featured} />
-                </div>
+                {/* Pas de ScrollReveal ici : sa transformation casserait l'épinglage. */}
+                <ProjectsShowcase projects={featured} />
 
                 <ScrollReveal>
                     <OtherProjects projects={others} />
-                    <Skills skills={skillsData.skills} categories={skillsData.categories} messages={skillsData.messages} />
                 </ScrollReveal>
 
-                <ScrollReveal>
-                    <Contact contact={profile.contact} profile={profile} />
-                </ScrollReveal>
+                {/* Hors ScrollReveal : sa transformation casserait l'épinglage. */}
+                <SkillsFloors domains={skillsData.domains} />
+
+                {/* Hors ScrollReveal : son aplat se cale sur la position de la page. */}
+                <Contact
+                    contact={profile.contact}
+                    photo={profile.images.contactPortrait}
+                    name={profile.fullName}
+                />
             </main>
-            <Footer />
+            <Footer tone="brand" />
         </>
     );
 }
