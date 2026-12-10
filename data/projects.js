@@ -10,12 +10,18 @@
  *  sections    0 à 3 blocs courts { heading, body } pour la page détail
  *  cover       média principal { type: 'video'|'image', src, poster?, alt }
  *  coverMobile média alternatif affiché sous 768 px (optionnel)
+ *  showcase    visuel plein écran de la vitrine de la home (optionnel, sinon cover).
+ *              Photos de scène générées avec Flow, vraies captures incrustées
+ *              (scripts/showcase/composite.py). focus : position horizontale
+ *              de l'appareil (0 à 1), gardée dans le cadre sur écran étroit
  *  thumbnail   image pour les petites cartes (carrousel « Autres projets »)
  *  gallery     [{ type, src, poster?, alt, caption?, span: 'full'|'half' }]
  *  featured    affiché dans les grandes cartes de la home
  *  archived    retiré de la home, de /projects et du sitemap.
  *              La page /projects/<slug> reste accessible par lien direct.
  *  order       tri croissant
+ *  device      présentation de la home : 'mac' (cadre Mac, plus iPhone si
+ *              coverMobile existe) ou 'image' (le visuel est déjà un mockup)
  */
 export const projects = [
     {
@@ -46,6 +52,7 @@ export const projects = [
         ],
         tools: ['Figma', 'Design system', 'Audit UX', 'Next.js', 'Sanity', 'CSS Modules', 'Docker'],
         cover: { type: 'image', src: '/projects/focus-defense/cover.webp', alt: 'Page d\'accueil du site Focus Defence' },
+        showcase: { type: 'image', src: '/projects/focus-defense/showcase.webp', focus: 0.62, alt: 'Le site Focus Defence affiché sur un ordinateur portable, dans un bureau face à un port' },
         coverMobile: null,
         thumbnail: { src: '/projects/focus-defense/cover.webp', alt: 'Focus Defence' },
         gallery: [
@@ -121,6 +128,7 @@ export const projects = [
         sections: [],
         tools: ['Figma', 'Illustrator', 'Next.js', 'React', 'CSS Modules', 'Zustand', 'Framer Motion'],
         cover: { type: 'video', src: '/image/wiki-learn.mp4', poster: null, alt: 'Aperçu animé de Wiki.Learn' },
+        showcase: { type: 'image', src: '/projects/wiki-learn/showcase.webp', focus: 0.67, alt: 'Wiki.Learn affiché sur un téléphone tenu en main, dans une bibliothèque' },
         coverMobile: { type: 'image', src: '/image/wiki-learn-mobile.webp', alt: 'Wiki.Learn sur mobile' },
         thumbnail: { src: '/image/wiki-learn-mobile.webp', alt: 'Wiki.Learn' },
         gallery: [],
@@ -147,6 +155,7 @@ export const projects = [
         sections: [],
         tools: ['Figma', 'React', 'Tailwind CSS', 'Node.js', 'MySQL', 'Railway'],
         cover: { type: 'image', src: '/image/arktic.webp', alt: 'Page d\'accueil du site Arktic' },
+        showcase: { type: 'image', src: '/projects/arktic/showcase.webp', focus: 0.68, alt: 'Le site Arktic affiché sur un ordinateur portable, dans une salle d\'escalade' },
         coverMobile: { type: 'image', src: '/image/arktic-mobile.jpg', alt: 'Site Arktic sur mobile' },
         thumbnail: { src: '/image/arktic.webp', alt: 'Arktic' },
         gallery: [],
@@ -173,6 +182,8 @@ export const projects = [
         sections: [],
         tools: ['Node.js', 'Discord.js', 'Node-Cron', 'iCal', 'Railway'],
         cover: { type: 'image', src: '/image/bot.webp', alt: 'Interface du bot Study Ping' },
+        showcase: { type: 'image', src: '/projects/study-ping/showcase.webp', focus: 0.57, alt: 'Le bot Study Ping dans Discord, sur un ordinateur portable posé sur un bureau, la nuit' },
+        device: 'image',
         coverMobile: null,
         thumbnail: { src: '/image/bot.webp', alt: 'Study Ping' },
         gallery: [],
