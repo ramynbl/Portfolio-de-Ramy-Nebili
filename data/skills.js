@@ -87,3 +87,113 @@ export const skills = [
     { name: 'Netlify', icon: 'netlify', color: '#00C7B7', desc: 'Déploiement continu de sites statiques', status: 'Autonome', category: 'Pilotage, outils & déploiement' },
     { name: 'Render', icon: 'render', color: '#46E3B7', desc: 'Hébergement cloud unifié', status: 'Autonome', category: 'Pilotage, outils & déploiement' },
 ];
+
+// --- Étages des compétences (9 déc. 2026) ---
+// Une catégorie par étage, les cartes dans l'ordre d'affichage.
+// Les tableaux ci-dessus restent en place pour revenir à l'ancien carrousel.
+// `training: true` affiche « En formation » : jamais d'autre niveau.
+// `icon` est une clé de lib/icons.js ; sans icône connue, la carte montre l'initiale.
+export const skillDomains = [
+    {
+        id: 'produit',
+        title: 'Produit',
+        text: 'J\'interroge les utilisateurs, je cadre le besoin, puis je sors un MVP qu\'on teste et qu\'on améliore.',
+        proof: 'Beavy, Study Ping, Focus Defence',
+        items: [
+            { name: 'Notion', icon: 'notion', color: '#FFFFFF', desc: 'Documentation et suivi de projet' },
+            { name: 'Trello', icon: 'trello', color: '#2684FF', desc: 'Tableaux Kanban et priorisation' },
+            { name: 'Gestion agile', icon: 'agile', color: '#FB923C', desc: 'Kanban, sprints et coordination multi-projets' },
+            { name: 'Interviews utilisateurs', icon: 'interview', color: '#2DD4BF', desc: 'Entretiens pour comprendre le vrai besoin' },
+            { name: 'Personas', icon: 'persona', color: '#F472B6', desc: 'Profils types tirés des entretiens' },
+            { name: 'User stories', icon: 'copywriting', color: '#FB923C', desc: 'Besoins découpés, priorisés, rangés au backlog' },
+            { name: 'Cadrage et specs', icon: 'strategy', color: '#38BDF8', desc: 'Périmètre, objectifs et livrables posés à plat' },
+            { name: 'MVP', icon: 'mvp', color: '#A78BFA', desc: 'Une première version utile, vite en ligne' },
+            { name: 'Phases de test', icon: 'check', color: '#4ADE80', desc: 'De vrais utilisateurs face au produit' },
+            { name: 'Itérations', icon: 'cro', color: '#FBBF24', desc: 'Des corrections guidées par les retours' },
+        ],
+    },
+    {
+        id: 'ux-ui',
+        title: 'UX/UI',
+        text: 'J\'observe comment les gens se servent d\'un site, puis je dessine des écrans où ils trouvent sans chercher.',
+        items: [
+            { name: 'Figma', icon: 'figmacolor', color: '#A259FF', desc: 'Maquettes, prototypes et design system' },
+            { name: 'Recherche utilisateur', icon: 'users', color: '#22D3EE', desc: 'Observer et interroger avant de dessiner' },
+            { name: 'Audit UX', icon: 'audit', color: '#FBBF24', desc: 'Analyse de l\'existant et recommandations' },
+            { name: 'Prototypes', icon: 'prototype', color: '#F472B6', desc: 'Parcours cliquables, prêts à tester' },
+            { name: 'Design system', icon: 'designsystem', color: '#818CF8', desc: 'Composants, styles et cohérence d\'interface' },
+            { name: 'Tests utilisateurs', icon: 'check', color: '#2DD4BF', desc: 'Protocole, passation et restitution' },
+            { name: 'Framer', icon: 'framer', color: '#0099FF', desc: 'Prototypage interactif haute fidélité' },
+        ],
+    },
+    {
+        id: 'ia',
+        title: 'IA et automatisation',
+        text: 'Je construis des agents et des automatisations qui font gagner des heures, sur mes projets comme chez mes clients.',
+        proof: 'Beavy, Study Ping',
+        items: [
+            { name: 'Claude Code', icon: 'claude', color: '#D97757', desc: 'Agents de code, sous-agents et MCP au quotidien' },
+            { name: 'Antigravity', icon: 'antigravity', color: '#3186FF', desc: 'Développement agentique, de l\'idée au prototype' },
+            { name: 'ChatGPT et Codex', icon: 'openai', color: '#FFFFFF', desc: 'Recherche, contenu et assistance au code' },
+            { name: 'Bots Discord', icon: 'discord', color: '#5865F2', desc: 'Automatisations pour Beavy et Study Ping' },
+            { name: 'n8n', icon: 'n8n', color: '#EA4B71', desc: 'Workflows automatisés reliés à l\'IA' },
+            { name: 'Make', icon: 'make', color: '#A855F7', desc: 'Scénarios d\'automatisation sans code' },
+            { name: 'API de modèles', icon: 'api', color: '#22D3EE', desc: 'Des modèles d\'IA branchés aux outils métier' },
+            { name: 'Skills et plugins', icon: 'plugin', color: '#F59E0B', desc: 'Outils sur mesure, taillés pour chaque projet' },
+            { name: 'Assistant IA local', icon: 'localai', color: '#4ADE80', desc: 'Un assistant entraîné, bientôt sur ce site' },
+            { name: 'Prototypage IA', icon: 'mvp', color: '#F472B6', desc: 'Une idée testable en quelques heures' },
+        ],
+    },
+    {
+        id: 'sites-acquisition',
+        title: 'Sites et acquisition',
+        text: 'Je mets le site en ligne, puis je fais venir du monde et je mesure ce qui convertit.',
+        items: [
+            { name: 'Sanity', icon: 'sanity', color: '#F03E2F', desc: 'CMS headless pour contenus éditoriaux' },
+            { name: 'Webflow', icon: 'webflow', color: '#146EF5', desc: 'Sites sur mesure sans développement' },
+            { name: 'WordPress', icon: 'wordpress', color: '#3A9BC8', desc: 'CMS, thèmes et sites vitrines' },
+            { name: 'Shopify', icon: 'shopify', color: '#7AB55C', desc: 'Boutiques en ligne et fiches produit' },
+            { name: 'SEO', icon: 'seo', color: '#4ADE80', desc: 'Référencement naturel, structure et contenu', training: true },
+            { name: 'Google Ads', icon: 'googleads', color: '#4285F4', desc: 'Campagnes SEA et recherche payante', training: true },
+            { name: 'Meta Ads', icon: 'meta', color: '#0081FB', desc: 'Social Ads Facebook et Instagram', training: true },
+            { name: 'GA4', icon: 'googleanalytics', color: '#E8710A', desc: 'Suivi d\'audience et de conversions', training: true },
+            { name: 'Tag Manager', icon: 'googletagmanager', color: '#246FDB', desc: 'Pose et gestion des balises', training: true },
+            { name: 'Search Console', icon: 'searchconsole', color: '#4285F4', desc: 'Indexation et performance de recherche' },
+            { name: 'Looker Studio', icon: 'looker', color: '#4285F4', desc: 'Tableaux de bord et data visualisation' },
+            { name: 'Hotjar', icon: 'hotjar', color: '#FF3C00', desc: 'Heatmaps et enregistrements de session' },
+            { name: 'Brevo', icon: 'brevo', color: '#0B996E', desc: 'Emailing et marketing automation' },
+            { name: 'HubSpot', icon: 'hubspot', color: '#FF7A59', desc: 'CRM marketing et tunnels de conversion' },
+        ],
+    },
+    {
+        id: 'creation',
+        title: 'Création visuelle',
+        text: 'Mon passé de graphiste, au service des interfaces et des contenus que je produis aujourd\'hui.',
+        items: [
+            { name: 'Illustrator', icon: 'illustrator', color: '#FF9A00', desc: 'Logos, illustrations et assets vectoriels' },
+            { name: 'Photoshop', icon: 'photoshop', color: '#31A8FF', desc: 'Retouche et composition d\'image' },
+            { name: 'InDesign', icon: 'indesign', color: '#FF3366', desc: 'Mise en page print et web' },
+            { name: 'After Effects', icon: 'aftereffects', color: '#9999FF', desc: 'Motion design et animation d\'interface' },
+            { name: 'Blender', icon: 'blender', color: '#F5792A', desc: 'Visuels et scènes 3D pour le web' },
+            { name: 'Canva', icon: 'canva', color: '#00C4CC', desc: 'Déclinaisons rapides pour les réseaux' },
+        ],
+    },
+    {
+        id: 'code',
+        title: 'Code et déploiement',
+        text: 'Je connais assez la technique pour prototyper, mettre en ligne et parler la même langue que les développeurs.',
+        items: [
+            { name: 'Three.js', icon: 'threejs', color: '#FFFFFF', desc: 'Scènes 3D interactives dans le navigateur' },
+            { name: 'Docker', icon: 'docker', color: '#2496ED', desc: 'Environnements isolés et reproductibles' },
+            { name: 'Next.js', icon: 'nextjs', color: '#FFFFFF', desc: 'Sites rapides et optimisés pour le SEO' },
+            { name: 'React', icon: 'react', color: '#61DAFB', desc: 'Interfaces à composants' },
+            { name: 'JavaScript', icon: 'javascript', color: '#F7DF1E', desc: 'Interactivité et intégration d\'API' },
+            { name: 'HTML et CSS', icon: 'html', color: '#E34F26', desc: 'Structure sémantique, responsive et animations' },
+            { name: 'Node.js', icon: 'nodejs', color: '#5FA04E', desc: 'Scripts, automatisations et petits services' },
+            { name: 'SQL', icon: 'mysql', color: '#4D9BC9', desc: 'Interrogation de bases de données' },
+            { name: 'Git', icon: 'git', color: '#F05032', desc: 'Versionnage et travail en équipe' },
+            { name: 'Vercel', icon: 'vercel', color: '#FFFFFF', desc: 'Mise en ligne et aperçus de déploiement' },
+            { name: 'Railway', icon: 'railway', color: '#FFFFFF', desc: 'Hébergement d\'applications et de services' },
+        ],
+    },
+];

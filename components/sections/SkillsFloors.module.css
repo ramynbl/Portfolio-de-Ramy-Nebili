@@ -1,0 +1,293 @@
+/* ============================================================
+   Compétences (home) : des étages, un par catégorie.
+   Ordinateur : section figée, chaque étage pousse le précédent vers le haut.
+   Mobile et mouvement réduit : rangées l'une sous l'autre, à glisser.
+   ============================================================ */
+
+/* Passe au-dessus de la vitrine : c'est le rideau. */
+.section {
+    position: relative;
+    z-index: 1;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    padding-top: var(--header-height);
+}
+
+/* Ouverture : le grand titre, qui part au scroll et ne revient pas. */
+.heading {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--header-height) + 7vh);
+    left: 0;
+    right: 0;
+    padding: 0 var(--content-right) 0 var(--content-left);
+    font-size: min(7.6vw, 17vh);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    pointer-events: none;
+    /* La ligne d'où sort le titre. */
+    overflow: hidden;
+}
+
+.headingLine {
+    display: block;
+    padding-bottom: 0.2em;
+}
+
+/* --- Étages --- */
+.floors {
+    list-style: none;
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    /* L'étage qui part se fond sous le menu. */
+    mask-image: linear-gradient(to bottom, transparent 0, #000 40px);
+}
+
+.floor {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(20px, 4vh, 40px);
+    padding-bottom: clamp(16px, 4vh, 40px);
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 20px;
+    padding: 0 var(--content-right) 0 var(--content-left);
+}
+
+.num {
+    font-family: var(--font-heading), system-ui, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand);
+    padding-top: 0.5em;
+}
+
+.title {
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+.text {
+    max-width: 52ch;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--text-2);
+    text-wrap: pretty;
+}
+
+.proof {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--text-4);
+}
+
+/* Largeur visible : la rangée en déborde et glisse dedans. */
+.window {
+    width: 100%;
+}
+
+.row {
+    list-style: none;
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    width: max-content;
+    padding: 20px var(--content-right) 20px var(--content-left);
+}
+
+/* Emplacement animé par GSAP ; la carte dedans gère le survol. */
+.slot {
+    flex-shrink: 0;
+    display: flex;
+}
+
+/* Carte d'outil */
+.card {
+    position: relative;
+    width: 228px;
+    height: clamp(300px, 42vh, 380px);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 22px;
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    border: 1px solid var(--border-2);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition:
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.5s ease,
+        border-color 0.5s ease,
+        background-color 0.5s ease;
+}
+
+.glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, var(--card-color), transparent 60%);
+    opacity: 0.14;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.icon {
+    position: relative;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--card-color);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+}
+
+.initial {
+    font-family: var(--font-heading), system-ui, sans-serif;
+    font-weight: 700;
+}
+
+.cardBody {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cardName {
+    font-family: var(--font-heading), system-ui, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+}
+
+.cardDesc {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--text-3);
+}
+
+.badge {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-2);
+}
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-14px) scale(1.03);
+        background: var(--card-bg-hover);
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .card:hover .glow {
+        opacity: 0.42;
+    }
+
+    .card:hover .icon {
+        transform: scale(1.12) rotate(-6deg);
+        filter: drop-shadow(0 8px 24px var(--card-color));
+    }
+}
+
+/* --- Mobile et mouvement réduit : rangées empilées, à glisser --- */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+    .section {
+        height: auto;
+        padding: clamp(72px, 12vh, 120px) 0;
+        gap: 48px;
+    }
+
+    .heading {
+        position: static;
+        font-size: clamp(2.6rem, 11vw, 5rem);
+        text-wrap: balance;
+    }
+
+    .floors {
+        overflow: visible;
+        mask-image: none;
+        display: flex;
+        flex-direction: column;
+        gap: 56px;
+    }
+
+    .floor {
+        position: relative;
+        inset: auto;
+        padding-bottom: 0;
+        gap: 12px;
+    }
+
+    .window {
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scroll-padding-left: var(--content-left);
+        scrollbar-width: none;
+    }
+
+    .window::-webkit-scrollbar {
+        display: none;
+    }
+
+    .slot {
+        scroll-snap-align: start;
+    }
+}
+
+@media (max-width: 899px) {
+    .heading,
+    .intro {
+        padding: 0 20px;
+    }
+
+    .intro {
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 14px;
+        row-gap: 10px;
+    }
+
+    .about {
+        grid-column: 1 / -1;
+    }
+
+    .window {
+        scroll-padding-left: 20px;
+    }
+
+    .row {
+        gap: 12px;
+        padding: 16px 20px;
+    }
+
+    .card {
+        width: 190px;
+        height: 260px;
+    }
+}
