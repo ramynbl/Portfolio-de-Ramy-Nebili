@@ -1,580 +1,268 @@
-/* ============================================================
-   Page À propos : mise en page éditoriale.
-   Rythme volontairement varié d'une section à l'autre pour éviter
-   l'effet catalogue de cartes identiques.
-   ============================================================ */
-
 .main {
-    position: relative;
     background: var(--bg);
     color: var(--text);
     overflow: hidden;
-    padding-top: 120px;
 }
 
-.container {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 20px;
-    position: relative;
-    z-index: 1;
+/* --- Ouverture : même construction que le hero de l'accueil --- */
+.hero {
+    min-height: min(100dvh, 980px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    padding-top: var(--header-height);
+    padding-left: var(--content-left);
 }
 
-/* --- Fond --- */
-
-/* --- Éléments partagés --- */
-.eyebrow {
-    display: inline-block;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 14px;
+.heroContent {
+    align-self: center;
+    min-width: 0;
+    padding: 56px 56px 72px 0;
 }
 
-.sectionTitle {
-    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+.title {
+    font-size: clamp(2.35rem, 4.5vw, 4.6rem);
     font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin-bottom: 44px;
-    color: var(--text);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    margin-bottom: 28px;
 }
 
-.btnPrimary,
-.btnSecondary {
+.lead {
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    line-height: 1.5;
+    color: var(--text-2);
+    margin-bottom: 36px;
+}
+
+.ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 13px 28px;
+    padding: 15px 28px;
+    border: 1px solid var(--brand);
     border-radius: var(--radius-pill);
     font-weight: 600;
-    font-size: 0.98rem;
-    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: background-color 0.25s ease, border-color 0.25s ease,
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:active {
+    transform: scale(0.97);
 }
 
 .btnPrimary {
-    background: var(--solid-bg);
-    color: var(--solid-text);
-    border: 1px solid var(--solid-bg);
+    background: var(--brand);
+    color: var(--on-brand);
 }
 
 .btnPrimary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px var(--solid-shadow);
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
 }
 
 .btnSecondary {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border-strong);
-}
-
-.btnSecondary:hover {
-    transform: translateY(-2px);
-    background: var(--surface-hover);
-    border-color: var(--text);
-}
-
-/* ============================================================
-   1. HERO
-   ============================================================ */
-.hero {
-    padding: 20px 0 90px;
-}
-
-.heroGrid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: 64px;
-    align-items: center;
-}
-
-.heroContent {
-    min-width: 0;
-}
-
-.heroTitle {
-    font-size: clamp(2rem, 4.2vw, 3.2rem);
-    font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    margin-bottom: 24px;
-    color: var(--text);
-}
-
-.heroLead {
-    font-size: 1.12rem;
-    line-height: 1.7;
-    color: var(--text-3);
-    max-width: min(58ch, 100%);
-    margin-bottom: 34px;
-}
-
-.heroCtas {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-}
-
-.socials {
-    display: flex;
-    gap: 12px;
-    margin-left: 4px;
-}
-
-.socialIcon {
-    width: 46px;
-    height: 46px;
-    font-size: 1.15rem;
-}
-
-/* Portrait : sans cadre dur, fondu vers le bas pour qu'il se pose sur le fond */
-.portraitWrap {
-    position: relative;
-    width: 100%;
-    max-width: 480px;
-    margin-left: auto;
-    aspect-ratio: 3 / 4;
-    overflow: hidden;
-    border-radius: 200px 200px 24px 24px;
-}
-
-.portrait {
-    object-fit: cover;
-    object-position: center 15%;
-}
-
-.portraitWrap::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 60%, rgba(var(--bg-rgb), 0.95) 100%);
-    pointer-events: none;
-}
-
-/* ============================================================
-   2. OBJECTIF ALTERNANCE
-   ============================================================ */
-.objective {
-    padding: 20px 0 90px;
-}
-
-.objectiveCard {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 48px;
-    align-items: center;
-    padding: 44px 48px;
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    border: 1px solid var(--border);
-}
-
-.objectiveTag {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 10px;
-}
-
-.objectiveTitle {
-    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 12px;
-}
-
-.objectiveText {
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--text-3);
-}
-
-.objectiveText strong {
-    color: var(--text-2);
-    font-weight: 600;
-}
-
-.objectiveFacts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px 32px;
-}
-
-.objectiveFacts dt {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-4);
-    margin-bottom: 6px;
-}
-
-.objectiveFacts dd {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1.4;
-}
-
-/* ============================================================
-   3. CE QUE J'APPORTE
-   ============================================================ */
-.strengths {
-    padding: 70px 0;
-}
-
-.strengthGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.strengthCard {
-    padding: 34px 30px;
-    border-radius: var(--radius-md);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.strengthCard:hover {
-    transform: translateY(-4px);
     border-color: var(--border-strong);
 }
 
-.strengthIcon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 1.3rem;
-    margin-bottom: 20px;
+.btnSecondary:hover {
+    border-color: var(--text);
 }
 
-.strengthCard h3 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 10px;
-}
-
-.strengthCard p {
-    font-size: 0.97rem;
-    line-height: 1.65;
-    color: var(--text-3);
-}
-
-/* ============================================================
-   4. PARCOURS (timeline unique)
-   ============================================================ */
-.path {
-    padding: 70px 0;
-}
-
-.timeline {
-    list-style: none;
+/* Portrait détouré sur l'aplat : la tête dépasse, comme dans le hero. */
+.visual {
     position: relative;
-    padding-left: 30px;
-    max-width: 820px;
+    align-self: stretch;
 }
 
-/* Le trait vertical */
-.timeline::before {
+.visual::before {
     content: '';
     position: absolute;
-    left: 5px;
-    top: 10px;
-    bottom: 10px;
-    width: 1px;
-    background: linear-gradient(to bottom, var(--accent), var(--border-2) 35%, transparent);
+    inset: 30% 0 0 0;
+    background: var(--brand);
 }
 
-.timelineItem {
-    position: relative;
-    padding-bottom: 42px;
-}
-
-.timelineItem:last-child {
-    padding-bottom: 0;
-}
-
-.timelineMarker {
+.photoWrap {
     position: absolute;
-    left: -30px;
-    top: 4px;
-    width: 11px;
-    height: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    inset: 8% 0 0 0;
 }
 
-.dotExperience,
-.dotFormation {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--text-4);
+.photo {
+    object-fit: contain;
+    object-position: center bottom;
 }
 
-/* Les formations se distinguent par un point plein coloré */
-.dotFormation {
-    background: var(--accent);
-    border-color: var(--accent);
-}
-
-.timelineCurrent .dotExperience,
-.timelineCurrent .dotFormation {
-    background: var(--accent);
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-soft);
-}
-
-.timelineHead {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
-}
-
-.timelinePeriod {
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-4);
-}
-
-.timelineTags {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.tag {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    padding: 3px 10px;
-    border-radius: var(--radius-pill);
-    background: var(--surface-2);
-    border: 1px solid var(--border-2);
-    color: var(--text-3);
-}
-
-.timelineTitle {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 2px;
-}
-
-.timelineOrg {
-    font-size: 0.95rem;
-    color: var(--accent);
-    font-weight: 500;
-    margin-bottom: 10px;
-}
-
-.timelineText {
-    font-size: 0.97rem;
-    line-height: 1.65;
-    color: var(--text-3);
-    max-width: 62ch;
-}
-
-/* ============================================================
-   5. EN FORMATION
-   ============================================================ */
-.program {
-    padding: 70px 0;
-}
-
-.programGrid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 56px;
-    align-items: start;
-}
-
-.programText {
-    font-size: 1.02rem;
-    line-height: 1.7;
-    color: var(--text-3);
-    max-width: 48ch;
-}
-
-.programChips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding-top: 8px;
-}
-
-/* ============================================================
-   6. CÔTÉ PERSO
-   ============================================================ */
-.personal {
-    padding: 70px 0;
-}
-
-.personalGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.personalCard {
-    padding: 28px;
-    border-radius: var(--radius-md);
-    background: var(--surface);
-    border: 1px solid var(--border);
-}
-
-.personalIcon {
-    font-size: 1.4rem;
-    color: var(--brand);
-    margin-bottom: 14px;
-}
-
-.personalCard h3 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 8px;
-}
-
-.personalCard p {
-    font-size: 0.94rem;
-    line-height: 1.6;
-    color: var(--text-3);
-}
-
-/* ============================================================
-   7. CTA FINAL
-   ============================================================ */
-.finalCta {
-    padding: 50px 0 110px;
-}
-
-.ctaCard {
-    text-align: center;
-    padding: 64px 40px;
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    border: 1px solid var(--border);
-}
-
-.ctaTitle {
-    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+/* --- Titres de section --- */
+.heading {
+    font-size: clamp(2.1rem, 4.4vw, 4rem);
     font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 14px;
-    color: var(--text);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    margin-bottom: 28px;
 }
 
-.ctaText {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--text-3);
-    max-width: 52ch;
-    margin: 0 auto 30px;
+.path {
+    padding: clamp(96px, 16vh, 160px) var(--content-right) clamp(96px, 16vh, 160px) var(--content-left);
 }
 
-.ctaActions {
-    display: flex;
+/* --- Recherche --- */
+.search {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: center;
+    gap: 48px clamp(48px, 7vw, 112px);
+    min-height: 80dvh;
+    padding: 96px var(--content-right) 96px var(--content-left);
+    background: var(--brand);
+    color: var(--on-brand);
+}
+
+.searchTitle {
+    font-size: clamp(2.1rem, 4.6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    margin-bottom: 44px;
+}
+
+.searchTitle span {
+    display: block;
+    margin-bottom: 16px;
+    font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.searchCta {
+    display: inline-flex;
+    align-items: center;
     gap: 14px;
-    justify-content: center;
-    flex-wrap: wrap;
+    padding: 18px 34px;
+    border-radius: var(--radius-pill);
+    background: var(--on-brand);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width: 980px) {
-    .heroGrid,
-    .objectiveCard,
-    .programGrid {
+.searchCta svg,
+.contact svg {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.searchCta:hover svg,
+.contact:hover svg {
+    transform: translateX(6px);
+}
+
+.searchCta:active {
+    transform: scale(0.97);
+}
+
+.searchCta:focus-visible {
+    outline: 3px solid var(--on-brand);
+}
+
+.facts div {
+    padding: 16px 0;
+    border-top: 2px solid var(--on-brand);
+}
+
+.facts div:last-child {
+    border-bottom: 2px solid var(--on-brand);
+}
+
+.facts dt {
+    font-size: 0.98rem;
+}
+
+.facts dd {
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-wrap: pretty;
+}
+
+.search ::selection {
+    background: var(--on-brand);
+    color: var(--brand);
+}
+
+/* --- Côté perso --- */
+.personal {
+    padding: clamp(96px, 16vh, 160px) var(--content-right) clamp(96px, 16vh, 160px) var(--content-left);
+}
+
+.lines {
+    max-width: 980px;
+    display: grid;
+    gap: 28px;
+    font-family: var(--font-heading), system-ui, sans-serif;
+    font-size: clamp(1.35rem, 2.3vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+}
+
+.lines p {
+    text-wrap: pretty;
+}
+
+.mark {
+    padding: 0 0.14em;
+    background: var(--brand);
+    color: var(--on-brand);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 64px;
+    padding: 10px 0;
+    font-family: var(--font-heading), system-ui, sans-serif;
+    font-size: clamp(1.35rem, 2.3vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--brand);
+    border-bottom: 2px solid var(--brand);
+}
+
+@media (max-width: 900px) {
+    .hero {
         grid-template-columns: 1fr;
+        min-height: 0;
+        padding-right: 0;
     }
 
-    .heroGrid {
-        gap: 40px;
+    .heroContent {
+        padding: 56px var(--content-right) 48px 0;
     }
 
-    .portraitWrap {
-        order: -1;
-        max-width: 300px;
-        margin: 0 auto;
-        aspect-ratio: 1 / 1;
-        border-radius: 50%;
+    .visual {
+        height: min(100vw, 560px);
     }
 
-    .portraitWrap::after {
-        display: none;
-    }
-
-    .objectiveCard {
-        gap: 32px;
-        padding: 36px 28px;
-    }
-
-    .strengthGrid,
-    .personalGrid {
-        grid-template-columns: 1fr 1fr;
+    .search {
+        grid-template-columns: 1fr;
+        min-height: 0;
     }
 }
 
-@media (max-width: 680px) {
-    .main {
-        padding-top: 100px;
-    }
-
-    .strengthGrid,
-    .personalGrid,
-    .objectiveFacts {
-        grid-template-columns: 1fr;
-    }
-
-    .heroCtas {
-        width: 100%;
-    }
-
-    .btnPrimary,
-    .btnSecondary {
-        flex: 1 1 auto;
-    }
-
-    .socials {
-        margin-left: 0;
-        width: 100%;
-        justify-content: flex-start;
-    }
-
-    .timeline {
-        padding-left: 24px;
-    }
-
-    .timelineMarker {
-        left: -24px;
-    }
-
-    .ctaCard {
-        padding: 44px 24px;
+@media (max-width: 480px) {
+    .btn {
+        flex: 1 1 100%;
     }
 }

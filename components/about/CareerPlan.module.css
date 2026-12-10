@@ -1,0 +1,293 @@
+.plan {
+    --label: clamp(270px, 25vw, 350px);
+    --icon: 56px;
+}
+
+.legend {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-bottom: 40px;
+    color: var(--text-2);
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.keyExperience,
+.keyFormation,
+.keyNext {
+    width: 28px;
+    height: 14px;
+}
+
+.keyExperience {
+    background: var(--brand);
+}
+
+.keyFormation {
+    border: 2px solid var(--brand);
+}
+
+.keyNext {
+    background: repeating-linear-gradient(135deg, var(--brand) 0 2px, transparent 2px 7px);
+}
+
+/* --- Axe des années : les traits descendent derrière toutes les lignes --- */
+.chart {
+    position: relative;
+    padding-top: 44px;
+}
+
+.axis {
+    position: absolute;
+    inset: 0 var(--icon) 0 var(--label);
+    pointer-events: none;
+}
+
+.tick {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    padding-left: 8px;
+    border-left: 1px solid var(--border-2);
+    font-family: var(--font-heading), system-ui, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-3);
+}
+
+.today {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: var(--today);
+    border-left: 2px solid var(--text);
+}
+
+.today span {
+    position: absolute;
+    top: -6px;
+    left: -1px;
+    transform: translateX(-50%);
+    padding: 5px 11px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* --- Lignes --- */
+.rows {
+    list-style: none;
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.row {
+    position: relative;
+    border-top: 1px solid var(--border-strong);
+}
+
+.heading {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.button {
+    display: grid;
+    grid-template-columns: var(--label) minmax(0, 1fr) var(--icon);
+    align-items: center;
+    width: 100%;
+    min-height: 84px;
+    padding: 14px 0;
+    background: none;
+    border: 0;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button:hover {
+    background: var(--surface-2);
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 5px;
+    /* Devant le fond du détail ouvert. */
+    position: relative;
+    z-index: 4;
+    border-radius: 0;
+}
+
+.label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-right: 24px;
+    font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.title {
+    font-family: var(--font-heading), system-ui, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.org,
+.period {
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: var(--text-3);
+}
+
+/* L'axe donne déjà les années : la période n'est visible que sur petit écran. */
+.period {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.track {
+    position: relative;
+    height: 32px;
+}
+
+.bar {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    /* Un filet noir détache deux barres qui se touchent. */
+    border-right: 2px solid var(--bg);
+}
+
+.experience {
+    background: var(--brand);
+}
+
+/* Contour, vide jusqu'à aujourd'hui, hachuré ensuite. */
+.formation {
+    border: 2px solid var(--brand);
+    background: linear-gradient(90deg, var(--bg) var(--done), transparent var(--done)),
+        repeating-linear-gradient(135deg, var(--brand) 0 2px, var(--bg) 2px 8px);
+}
+
+.icon {
+    justify-self: end;
+    font-size: 1.4rem;
+    color: var(--text-2);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button[aria-expanded='true'] .icon {
+    transform: rotate(45deg);
+}
+
+/* --- Détail --- */
+.panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.4s;
+}
+
+.panel[data-open='true'] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+
+.panelInner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* Fond noir : le texte reste lisible par-dessus les traits de l'axe. */
+.detail {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 16px 56px;
+    padding: 10px var(--icon) 32px var(--label);
+    background: var(--bg);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-2);
+}
+
+.lesson {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.lesson span {
+    display: block;
+    font-weight: 400;
+    color: var(--text-3);
+}
+
+@media (max-width: 1100px) {
+    .plan {
+        --icon: 0px;
+    }
+
+    .legend {
+        margin-bottom: 28px;
+    }
+
+    /* Plus d'axe commun : chaque étape garde sa barre de durée. */
+    .chart {
+        padding-top: 0;
+    }
+
+    .axis {
+        display: none;
+    }
+
+    .button {
+        grid-template-columns: minmax(0, 1fr) 32px;
+        gap: 14px 12px;
+        padding: 18px 0 20px;
+    }
+
+    .label {
+        padding-right: 0;
+    }
+
+    .period {
+        position: static;
+        width: auto;
+        height: auto;
+        clip: auto;
+        color: var(--text-2);
+    }
+
+    .icon {
+        grid-area: 1 / 2;
+    }
+
+    .track {
+        grid-column: 1 / -1;
+        height: 12px;
+        background: var(--surface-hover);
+    }
+
+    .detail {
+        grid-template-columns: 1fr;
+        padding: 0 0 28px;
+    }
+}
