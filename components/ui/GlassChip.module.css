@@ -9,8 +9,6 @@
     color: var(--text-2);
     font-size: 0.85rem;
     font-weight: 500;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     transition: all 0.3s ease;
     outline: none;
     box-shadow: var(--shadow-sm);

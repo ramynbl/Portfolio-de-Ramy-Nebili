@@ -1,0 +1,91 @@
+/* ============================================================
+   Appareils dessinés en CSS : Mac et iPhone.
+   ============================================================ */
+
+.stage {
+    position: relative;
+    width: 100%;
+}
+
+.media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+/* --- Mac --- */
+.mac {
+    position: relative;
+    width: 100%;
+}
+
+.macScreen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: clamp(6px, 0.8vw, 12px) solid #1a1a1c;
+    border-bottom-width: clamp(10px, 1.3vw, 18px);
+    border-radius: clamp(10px, 1.2vw, 18px) clamp(10px, 1.2vw, 18px) 4px 4px;
+    background: #0a0a0a;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.macBase {
+    position: relative;
+    width: 114%;
+    margin-left: -7%;
+    height: clamp(8px, 1vw, 14px);
+    border-radius: 0 0 14px 14px / 0 0 10px 10px;
+    background: linear-gradient(#3a3a3e, #1f1f22);
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8);
+}
+
+/* Encoche du trackpad, au centre de la base. */
+.macBase::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 14%;
+    height: 40%;
+    transform: translateX(-50%);
+    border-radius: 0 0 8px 8px;
+    background: #141416;
+}
+
+/* --- iPhone --- */
+.phone {
+    position: absolute;
+    left: -6%;
+    bottom: -8%;
+    width: 22%;
+    min-width: 96px;
+    padding: clamp(4px, 0.45vw, 7px);
+    border-radius: clamp(18px, 2.2vw, 34px);
+    background: #1a1a1c;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 48px -12px rgba(0, 0, 0, 0.85);
+}
+
+.phoneScreen {
+    position: relative;
+    aspect-ratio: 9 / 19.5;
+    overflow: hidden;
+    border-radius: clamp(14px, 1.8vw, 28px);
+    background: #0a0a0a;
+}
+
+/* --- Visuel déjà mis en scène --- */
+.plain {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.plain .media {
+    object-position: center;
+}

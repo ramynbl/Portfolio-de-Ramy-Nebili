@@ -3,7 +3,8 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import styles from './ProjectsIntro.module.css';
 
-const ProjectsIntro = () => {
+const ProjectsIntro = ({ headingLevel = 'h2' }) => {
+    const Heading = headingLevel === 'h1' ? motion.h1 : motion.h2;
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -18,22 +19,8 @@ const ProjectsIntro = () => {
     const scaleText = useTransform(smoothProgress, [0, 0.5, 1], [0.8, 1, 1.2]);
     const blurText = useTransform(smoothProgress, [0.2, 0.5, 0.8], ["10px", "0px", "10px"]);
 
-    // Background animations
-    const backgroundY = useTransform(smoothProgress, [0, 1], ["0%", "20%"]);
-    const gradientRotate = useTransform(smoothProgress, [0, 1], [0, 45]);
-
     return (
         <section id="projects-intro" className={styles.projectsIntro} ref={containerRef}>
-            {/* Dynamic Background */}
-            <motion.div
-                className={styles.backgroundLayer}
-                style={{ y: backgroundY, rotate: gradientRotate }}
-            >
-                <div className={styles.blob1}></div>
-                <div className={styles.blob2}></div>
-                <div className={styles.blob3}></div>
-            </motion.div>
-
             <div className={styles.noiseOverlay}></div>
 
             <motion.div
@@ -46,12 +33,12 @@ const ProjectsIntro = () => {
                 }}
             >
                 {/* Using CSS filter with motion value needs proper handling or style prop directly if compatible */}
-                <motion.h2
+                <Heading
                     className={styles.title}
                     style={{ filter: useTransform(smoothProgress, [0.2, 0.5, 0.8], ["blur(10px)", "blur(0px)", "blur(10px)"]) }}
                 >
                     PROJETS
-                </motion.h2>
+                </Heading>
             </motion.div>
 
             <motion.div

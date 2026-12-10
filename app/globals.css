@@ -12,14 +12,13 @@
     --bg-alt: #050505;
     --bg-rgb: 0, 0, 0;
 
-    /* --- Surfaces (glassmorphism) --- */
+    /* --- Surfaces --- */
     --surface: rgba(255, 255, 255, 0.03);
     --surface-2: rgba(255, 255, 255, 0.05);
     --surface-hover: rgba(255, 255, 255, 0.08);
     --surface-strong: rgba(255, 255, 255, 0.15);
     --card-bg: #1d1d1f;
     --card-bg-hover: #252529;
-    --glass-highlight: rgba(255, 255, 255, 0.15);
 
     /* --- Bordures --- */
     --border: rgba(255, 255, 255, 0.08);
@@ -30,27 +29,28 @@
     --text: #ffffff;
     --text-2: #d1d1d6;
     --text-3: #a1a1a6;
-    --text-4: rgba(255, 255, 255, 0.4);
+    --text-4: rgba(255, 255, 255, 0.58);
     --text-rgb: 255, 255, 255;
-    --title-gradient: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.5));
-    --title-gradient-strong: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.4) 100%);
 
-    /* --- Accent --- */
-    --accent: #0071e3;
-    --accent-hover: #0a84ff;
-    --accent-soft: rgba(10, 132, 255, 0.12);
-    --accent-2: #a855f7;
+    /* --- Couleur de marque (provisoire, choix définitif en phase hero) --- */
+    --brand: #e9b44c;
+    --brand-hover: #f2c46c;
+    --brand-soft: rgba(233, 180, 76, 0.12);
+    --on-brand: #141414;
+    --on-brand-rgb: 20, 20, 20;
+
+    /* --- Erreur de saisie ou d'envoi --- */
+    --danger: #ff7a7a;
+
+    /* --- Accent : alias de la marque --- */
+    --accent: var(--brand);
+    --accent-hover: var(--brand-hover);
+    --accent-soft: var(--brand-soft);
 
     /* --- Boutons pleins (inversés) --- */
     --solid-bg: #ffffff;
     --solid-text: #000000;
     --solid-shadow: rgba(255, 255, 255, 0.2);
-
-    /* --- Blobs décoratifs --- */
-    --blob-1: rgba(50, 50, 200, 0.2);
-    --blob-2: rgba(200, 50, 100, 0.15);
-    --blob-3: rgba(100, 50, 255, 0.1);
-    --blob-blur: 80px;
 
     /* --- Ombres --- */
     --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.05);
@@ -64,6 +64,11 @@
     /* --- Spacing & layout --- */
     --max-width: 1200px;
     --header-height: 80px;
+    --footer-height: 128px;
+    /* Marges du contenu : à gauche, on dégage la barre latérale fixe
+       (points et réseaux, visible au-dessus de 768 px). */
+    --content-left: max(100px, calc((100vw - var(--max-width)) / 2 + 20px));
+    --content-right: max(20px, calc((100vw - var(--max-width)) / 2 + 20px));
     --radius-lg: 20px;
     --radius-md: 16px;
     --radius-sm: 8px;
@@ -154,8 +159,8 @@ video {
 }
 
 ::selection {
-    background: var(--accent);
-    color: #fff;
+    background: var(--brand);
+    color: var(--on-brand);
 }
 
 /* ============================================================
@@ -187,5 +192,11 @@ video {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --content-left: 20px;
     }
 }

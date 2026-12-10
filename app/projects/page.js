@@ -16,7 +16,7 @@ export default async function Projects() {
         <>
             <Header />
             <main>
-                <ProjectsIntro />
+                <ProjectsIntro headingLevel="h1" />
                 <ProjectsSection projects={projects} />
             </main>
             <Footer />

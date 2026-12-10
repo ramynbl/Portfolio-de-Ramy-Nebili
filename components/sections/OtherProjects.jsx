@@ -32,11 +32,6 @@ function OtherProjectsCarousel({ projects }) {
 
     return (
         <section id="other-projects" className={styles.section} ref={sectionRef}>
-            <div className={styles.backgroundLayer}>
-                <div className={styles.blob1}></div>
-                <div className={styles.blob2}></div>
-                <div className={styles.blob3}></div>
-            </div>
 
             <motion.div style={{ y: yHeader }} className={styles.container}>
                 <div className={styles.titleSection}>

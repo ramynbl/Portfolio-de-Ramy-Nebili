@@ -36,7 +36,7 @@ function Media({ media, className, priority, mobile = false }) {
                 fill
                 sizes={sizes}
                 style={{ objectFit: 'cover' }}
-                priority={priority}
+                loading={priority ? 'eager' : 'lazy'}
             />
         </div>
     );

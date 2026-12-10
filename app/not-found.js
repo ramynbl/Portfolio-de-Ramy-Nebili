@@ -13,11 +13,6 @@ export default function NotFound() {
         <>
             <Header />
             <main className={styles.main}>
-                <div className={styles.bgLayer} aria-hidden="true">
-                    <div className={styles.blob1} />
-                    <div className={styles.blob2} />
-                    <div className={styles.blob3} />
-                </div>
                 <div className={styles.bigNumber} aria-hidden="true">404</div>
 
                 <div className={styles.content}>

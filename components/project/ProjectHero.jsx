@@ -37,7 +37,7 @@ function CoverMedia({ media, title }) {
             fill
             sizes="(max-width: 1200px) 100vw, 1200px"
             className={styles.coverMedia}
-            priority
+            preload
         />
     );
 }
@@ -53,10 +53,6 @@ export default function ProjectHero({ project }) {
 
     return (
         <section className={styles.hero}>
-            <div className={styles.bgLayer} aria-hidden="true">
-                <div className={styles.blob1} />
-                <div className={styles.blob2} />
-            </div>
 
             <div className={`container ${styles.heroInner}`}>
                 <Link href="/projects" className={styles.backLink}>

@@ -2,7 +2,7 @@
 
 Portfolio personnel orienté **recherche d'alternance en marketing digital**.
 
-Ramy prépare le **Bachelor Webmarketing & UX** à HETIC (titre RNCP 39602, chef de
+Ramy prépare le **Bachelor Webmarketing & UX** à HETIC (titre RNCP 42627, chef de
 projet digital) et recherche une alternance de 2 ans dès octobre 2026, au rythme
 d'une semaine d'école pour trois semaines en entreprise.
 

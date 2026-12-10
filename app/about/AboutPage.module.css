@@ -21,30 +21,6 @@
 }
 
 /* --- Fond --- */
-.blob1,
-.blob2 {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(var(--blob-blur));
-    pointer-events: none;
-    z-index: 0;
-}
-
-.blob1 {
-    top: 0;
-    right: -10%;
-    width: 55vw;
-    height: 55vw;
-    background: radial-gradient(circle, var(--blob-1) 0%, transparent 70%);
-}
-
-.blob2 {
-    top: 45%;
-    left: -15%;
-    width: 50vw;
-    height: 50vw;
-    background: radial-gradient(circle, var(--blob-3) 0%, transparent 70%);
-}
 
 /* --- Éléments partagés --- */
 .eyebrow {
@@ -63,10 +39,7 @@
     letter-spacing: -0.02em;
     line-height: 1.15;
     margin-bottom: 44px;
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text);
 }
 
 .btnPrimary,
@@ -129,10 +102,7 @@
     line-height: 1.12;
     letter-spacing: -0.03em;
     margin-bottom: 24px;
-    background: linear-gradient(180deg, var(--text) 35%, rgba(var(--text-rgb), 0.72) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text);
 }
 
 .heroLead {
@@ -201,10 +171,7 @@
     padding: 44px 48px;
     border-radius: var(--radius-lg);
     background: var(--surface);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
 }
 
 .objectiveTag {
@@ -481,7 +448,7 @@
 
 .personalIcon {
     font-size: 1.4rem;
-    color: var(--accent-2);
+    color: var(--brand);
     margin-bottom: 14px;
 }
 
@@ -511,8 +478,6 @@
     border-radius: var(--radius-lg);
     background: var(--surface);
     border: 1px solid var(--border);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
 }
 
 .ctaTitle {
@@ -520,10 +485,7 @@
     font-weight: 800;
     letter-spacing: -0.02em;
     margin-bottom: 14px;
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text);
 }
 
 .ctaText {

@@ -62,7 +62,8 @@
     transform: scale(1.1);
 }
 
-.github:hover .iconWrapper {
+.github:hover .iconWrapper,
+.download:hover .iconWrapper {
     color: var(--solid-text);
 }
 

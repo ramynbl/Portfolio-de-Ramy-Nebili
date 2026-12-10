@@ -2,9 +2,9 @@
 export const site = {
     name: 'Ramy Nebili',
     url: 'https://ramynebili.fr',
-    title: 'Ramy Nebili, futur chef de projet digital',
+    title: 'Ramy Nebili, chef de projet digital',
     description:
-        'Étudiant en Bachelor Webmarketing & UX à HETIC, titre RNCP Chef de projet digital. Je recherche une alternance en marketing digital à Paris dès octobre 2026 : acquisition, analytics, UX et création.',
+        'Chef de projet digital à Paris : sites web, acquisition et SEO, UX et stratégie. Disponible immédiatement, en alternance ou en mission.',
     keywords: [
         'Ramy Nebili',
         'alternance marketing digital',
@@ -16,7 +16,7 @@ export const site = {
         'UX design', 'design system', 'audit de site', 'benchmark concurrentiel',
         'Webflow', 'no-code',
         'HETIC', 'Bachelor Webmarketing & UX',
-        'Paris', 'octobre 2026',
+        'Paris', 'disponible immédiatement',
     ],
     nav: [
         { label: 'Accueil', href: '/' },

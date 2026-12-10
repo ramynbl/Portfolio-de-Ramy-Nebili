@@ -12,7 +12,7 @@ import styles from './AboutPage.module.css';
 export const metadata = {
     title: 'À propos',
     description:
-        'Graphiste de formation, huit ans en relation client, aujourd\'hui en Bachelor Webmarketing & UX à HETIC. Je cherche une alternance en marketing digital dès octobre 2026.',
+        'Graphiste de formation, huit ans en relation client, aujourd\'hui en Bachelor Webmarketing & UX à HETIC. Je cherche une alternance en marketing digital, disponible immédiatement.',
 };
 
 export default async function AboutPage() {
@@ -24,8 +24,6 @@ export default async function AboutPage() {
         <>
             <Header />
             <main className={styles.main}>
-                <div className={styles.blob1} aria-hidden="true"></div>
-                <div className={styles.blob2} aria-hidden="true"></div>
 
                 {/* ---------- 1. HERO ---------- */}
                 <section className={styles.hero}>
@@ -77,7 +75,7 @@ export default async function AboutPage() {
                                     fill
                                     sizes="(max-width: 900px) 70vw, 480px"
                                     className={styles.portrait}
-                                    priority
+                                    preload
                                 />
                             </div>
                         </div>
