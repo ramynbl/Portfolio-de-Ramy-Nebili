@@ -1,229 +1,165 @@
-.aboutSection {
-    position: relative;
-    padding: 200px 20px;
-    background-color: var(--bg);
-    color: var(--text);
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin-bottom: 10px;
+/* ============================================================
+   À propos (home) : manifeste qui s'allume au scroll.
+   Même langage que le hero : Lexend très gras, aplats de marque.
+   ============================================================ */
+
+/* Propriété animable : avancement de l'aplat derrière un mot-clé. */
+@property --mark {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
 }
 
-.container {
-    max-width: 1200px;
+.about {
+    position: relative;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    color: var(--text);
+    padding: calc(var(--header-height) + 40px) 0 72px;
+}
+
+.inner {
     width: 100%;
-    margin: 0 auto;
-    z-index: 10;
-    position: relative;
+    padding: 0 var(--content-right) 0 var(--content-left);
 }
 
-.title {
-    font-size: 4rem;
-    font-weight: 800;
-    text-align: center;
-    margin-bottom: 50px;
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: -2px;
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
-.contentWrapper {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: start;
-}
-
-.leftColumn {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.rightColumn {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-}
-
-.greeting {
-    font-size: 1.2rem;
-    color: var(--text);
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.bio {
-    font-size: 1.1rem;
-    line-height: 1.7;
-    color: var(--text-2);
-    font-weight: 300;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.bio strong {
-    color: var(--text);
-    font-weight: 600;
-}
-
-.experienceList {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-top: -6px;
-}
-
-.experienceItem {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px;
-    background: var(--surface);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    transition: all 0.3s ease;
-}
-
-.experienceItem:hover {
-    background: var(--surface-hover);
-    border-color: var(--border-strong);
-    transform: translateX(10px);
-}
-
-.expIcon {
-    width: 44px;
-    height: 44px;
-    background: var(--surface-2);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text);
-    font-size: 1.2rem;
-    flex-shrink: 0;
-}
-
-.expContent h4 {
-    font-size: 1rem;
+/* --- Manifeste --- */
+.manifesto {
+    font-family: var(--font-heading), system-ui, sans-serif;
+    font-size: clamp(1.75rem, 3.6vw, 3.4rem);
     font-weight: 700;
-    margin: 0 0 4px 0;
-    color: var(--text);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    max-width: 1080px;
+    text-wrap: pretty;
+    margin-bottom: clamp(48px, 7vh, 88px);
 }
 
-.expContent p {
-    font-size: 0.9rem;
+.word {
+    display: inline;
+}
+
+/* Aplat de marque qui se dessine de gauche à droite derrière le mot-clé. */
+.mark {
+    --mark: 1;
+    position: relative;
+    display: inline;
+    padding: 0 0.1em;
+    margin: 0 0.03em;
+    color: var(--on-brand);
+    background-image: linear-gradient(var(--brand), var(--brand));
+    background-repeat: no-repeat;
+    background-size: calc(var(--mark) * 100%) 100%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* --- Repères et lien --- */
+.footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    border-top: 1px solid var(--border-2);
+    padding-top: 28px;
+}
+
+.milestones {
+    list-style: none;
     margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    flex: 1;
+}
+
+.milestone {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.year {
+    font-family: var(--font-heading), system-ui, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--brand);
+}
+
+.milestoneTitle {
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+}
+
+.milestoneDetail {
+    font-size: 0.92rem;
     color: var(--text-3);
 }
 
-.ctaContainer {
-    margin-top: 20px;
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-}
-
-.primaryBtn {
-    padding: 14px 32px;
-    border-radius: 50px;
-    background: var(--solid-bg);
-    color: var(--solid-text);
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s;
-    border: none;
-    cursor: pointer;
-    display: flex;
+.more {
+    flex-shrink: 0;
+    display: inline-flex;
     align-items: center;
     gap: 10px;
-}
-
-.primaryBtn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px var(--solid-shadow);
-}
-
-.secondaryBtn {
-    padding: 14px 32px;
-    border-radius: 50px;
-    background: transparent;
+    padding: 14px 26px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
     color: var(--text);
     font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    border: 1px solid var(--border-strong);
-    transition: all 0.2s;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
-.secondaryBtn:hover {
-    background: var(--surface-hover);
-    border-color: var(--text);
+.more span {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.rightCtaContainer {
-    margin-top: 30px;
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-items: center;
+.more:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--on-brand);
 }
 
-.aboutSocialIcon {
-    width: 50px;
-    height: 50px;
-    font-size: 1.2rem;
+.more:hover span {
+    transform: translateX(4px);
 }
 
-@media (max-width: 1024px) {
-    .contentWrapper {
-        grid-template-columns: 1fr;
-        gap: 60px;
-        text-align: center;
-    }
-
-    .leftColumn {
-        align-items: center;
-    }
-
-    .experienceItem {
-        text-align: left;
-    }
-
-    .ctaContainer,
-    .rightCtaContainer {
-        justify-content: center;
-    }
+.more:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
 }
 
-@media (max-width: 768px) {
-    .aboutSection {
-        padding: 120px 20px;
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .about {
+        min-height: 0;
+        padding: 96px 0 88px;
     }
 
-    .title {
-        font-size: 3rem;
+    .footer {
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .primaryBtn,
-    .secondaryBtn {
-        width: 100%;
-        justify-content: center;
+    .milestones {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 20px;
+    }
+
+    .more {
+        align-self: flex-start;
     }
 }

@@ -1,79 +1,132 @@
 'use client';
 
+import { useRef } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { SiGithub, SiLinkedin } from 'react-icons/si';
-import { FiDownload, FiMail, FiBriefcase, FiCompass, FiPenTool } from 'react-icons/fi';
-import SocialIcon from '../ui/SocialIcon';
-import RichText from '../ui/RichText';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import styles from './About.module.css';
 
-const ICONS = { project: FiCompass, client: FiBriefcase, design: FiPenTool };
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+/** Découpe un segment en mots, en gardant les espaces entre eux. */
+function Words({ text }) {
+    return text.split(/(\s+)/).map((part, i) =>
+        /^\s+$/.test(part) || part === '' ? (
+            part
+        ) : (
+            <span key={i} className={styles.word} data-word>
+                {part}
+            </span>
+        )
+    );
+}
 
 /**
- * Teaser « À propos » de la home. Contenu réécrit à l'étape 2.
- * @param {object} props.about  { greeting, paragraphs[], highlights[{ icon, title, text }] }
+ * Manifeste « À propos » de la home. La section se fige pendant le scroll :
+ * les mots s'allument un à un, les mots-clés reçoivent un aplat de la
+ * couleur de marque, puis les repères du parcours entrent.
+ * Sur mobile, pas d'épinglage ; en mouvement réduit, tout est affiché.
+ *
+ * @param {object} props.about { manifesto[{ text, mark? }], milestones[{ year, title, detail }] }
  */
-export default function About({ about, socials, cv }) {
+export default function About({ about }) {
+    const sectionRef = useRef(null);
+
+    useGSAP(
+        () => {
+            const words = gsap.utils.toArray('[data-word]');
+            const marks = gsap.utils.toArray('[data-mark]');
+            const milestones = gsap.utils.toArray('[data-milestone]');
+
+            const build = (scrollTrigger) => {
+                const tl = gsap.timeline({ scrollTrigger, defaults: { ease: 'none' } });
+                tl.fromTo(words, { opacity: 0.16 }, { opacity: 1, stagger: 0.08, duration: 0.3 });
+                // Chaque aplat se dessine quand ses mots sont allumés.
+                marks.forEach((mark) => {
+                    const first = mark.querySelector('[data-word]');
+                    const at = (words.indexOf(first) + 1) * 0.08;
+                    tl.fromTo(
+                        mark,
+                        { '--mark': 0 },
+                        { '--mark': 1, duration: 0.35, ease: 'power2.out' },
+                        at
+                    );
+                });
+                tl.fromTo(
+                    milestones,
+                    { opacity: 0, y: 24 },
+                    { opacity: 1, y: 0, stagger: 0.12, duration: 0.4, ease: 'power3.out' },
+                    // Juste après le dernier mot allumé.
+                    (words.length - 1) * 0.08 + 0.3
+                );
+                return tl;
+            };
+
+            const mm = gsap.matchMedia();
+
+            mm.add(
+                {
+                    desktop: '(min-width: 900px) and (prefers-reduced-motion: no-preference)',
+                    mobile: '(max-width: 899px) and (prefers-reduced-motion: no-preference)',
+                },
+                ({ conditions }) => {
+                    if (conditions.desktop) {
+                        build({
+                            trigger: sectionRef.current,
+                            start: 'top top',
+                            end: '+=150%',
+                            pin: true,
+                            scrub: 0.6,
+                            anticipatePin: 1,
+                        });
+                    } else {
+                        build({
+                            trigger: sectionRef.current,
+                            start: 'top 70%',
+                            end: 'bottom 85%',
+                            scrub: 0.6,
+                        });
+                    }
+                }
+            );
+
+            return () => mm.revert();
+        },
+        { scope: sectionRef }
+    );
+
     return (
-        <section id="about" className={styles.aboutSection}>
-            <div className={styles.container}>
-                <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    viewport={{ once: true }}
-                    className={styles.title}
-                >
-                    À propos
-                </motion.h2>
+        <section id="about" ref={sectionRef} className={styles.about} aria-labelledby="about-title">
+            <div className={styles.inner}>
+                <h2 id="about-title" className={styles.srOnly}>À propos</h2>
 
-                <div className={styles.contentWrapper}>
-                    <div className={styles.leftColumn}>
-                        <h3 className={styles.greeting}>{about.greeting}</h3>
+                <p className={styles.manifesto}>
+                    {about.manifesto.map((segment, i) =>
+                        segment.mark ? (
+                            <span key={i} className={styles.mark} data-mark>
+                                <Words text={segment.text} />
+                            </span>
+                        ) : (
+                            <Words key={i} text={segment.text} />
+                        )
+                    )}
+                </p>
 
-                        <div className={styles.bio}>
-                            {about.paragraphs.map((p, i) => (
-                                <RichText key={i} text={p} />
-                            ))}
-                        </div>
+                <div className={styles.footer}>
+                    <ol className={styles.milestones}>
+                        {about.milestones.map((m) => (
+                            <li key={m.year} className={styles.milestone} data-milestone>
+                                <span className={styles.year}>{m.year}</span>
+                                <span className={styles.milestoneTitle}>{m.title}</span>
+                                <span className={styles.milestoneDetail}>{m.detail}</span>
+                            </li>
+                        ))}
+                    </ol>
 
-                        <div className={styles.ctaContainer}>
-                            <Link href="/about" className={styles.primaryBtn}>
-                                En savoir plus &rarr;
-                            </Link>
-                        </div>
-                    </div>
-
-                    <div className={styles.rightColumn}>
-                        <div className={styles.experienceList}>
-                            {about.highlights.map((item) => {
-                                const Icon = ICONS[item.icon] || FiCompass;
-                                return (
-                                    <div key={item.title} className={styles.experienceItem}>
-                                        <div className={styles.expIcon}><Icon /></div>
-                                        <div className={styles.expContent}>
-                                            <h4>{item.title}</h4>
-                                            <p>{item.text}</p>
-                                        </div>
-                                    </div>
-                                );
-                            })}
-                        </div>
-
-                        <div className={styles.rightCtaContainer}>
-                            {cv && (
-                                <a href={cv.file} download className={styles.secondaryBtn}>
-                                    <FiDownload /> Télécharger CV
-                                </a>
-                            )}
-                            <a href="#contact" className={styles.secondaryBtn}>
-                                <FiMail /> Me contacter
-                            </a>
-                            <SocialIcon href={socials.linkedin} icon={<SiLinkedin />} ariaLabel="LinkedIn" networkType="linkedin" className={styles.aboutSocialIcon} />
-                            <SocialIcon href={socials.github} icon={<SiGithub />} ariaLabel="GitHub" networkType="github" className={styles.aboutSocialIcon} />
-                        </div>
-                    </div>
+                    <Link href="/about" className={styles.more}>
+                        En savoir plus <span aria-hidden="true">→</span>
+                    </Link>
                 </div>
             </div>
         </section>

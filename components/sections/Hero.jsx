@@ -1,72 +1,85 @@
 'use client';
 
+import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import styles from './Hero.module.css';
 
-const fadeUp = {
-    hidden: { opacity: 0, y: 24 },
-    visible: (i = 0) => ({
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.6, ease: 'easeOut', delay: 0.1 + i * 0.1 },
-    }),
-};
+// Courbe de sortie exponentielle : départ franc, arrivée très douce.
+const EASE_OUT = [0.22, 1, 0.36, 1];
 
 /**
- * Hero éditorial de la home : une accroche, la disponibilité, deux CTA
- * et le portrait. Un seul <h1>, lisible d'un coup d'œil par un recruteur.
+ * Hero éditorial en deux colonnes : la promesse à gauche, le portrait
+ * détouré à droite, posé sur un aplat de la couleur de marque et coupé
+ * par le bord de l'écran. Un seul <h1>.
  */
 export default function Hero({ hero, photo, name }) {
-    return (
-        <section className={styles.hero}>
-            <div className={styles.backgroundLayer} aria-hidden="true">
-                <div className={styles.blob1}></div>
-                <div className={styles.blob2}></div>
-                <div className={styles.blob3}></div>
-            </div>
+    const sectionRef = useRef(null);
+    const reduce = useReducedMotion();
 
+    // Parallaxe légère : le portrait glisse moins vite que la page.
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ['start start', 'end start'],
+    });
+    const photoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
+    const panelY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 40]);
+
+    const reveal = (delay) =>
+        reduce
+            ? {}
+            : {
+                  initial: { y: '105%' },
+                  animate: { y: 0 },
+                  transition: { duration: 0.9, ease: EASE_OUT, delay },
+              };
+
+    const fade = (delay) =>
+        reduce
+            ? {}
+            : {
+                  initial: { opacity: 0, y: 12 },
+                  animate: { opacity: 1, y: 0 },
+                  transition: { duration: 0.7, ease: EASE_OUT, delay },
+              };
+
+    return (
+        <section ref={sectionRef} className={styles.hero}>
             <div className={styles.inner}>
                 <div className={styles.content}>
-                    <motion.span
-                        className={styles.eyebrow}
-                        variants={fadeUp} initial="hidden" animate="visible" custom={0}
-                    >
-                        {hero.eyebrow}
-                    </motion.span>
-
-                    <motion.h1
-                        className={styles.title}
-                        variants={fadeUp} initial="hidden" animate="visible" custom={1}
-                    >
-                        {hero.title.map((line) => (
-                            <span key={line} className={styles.titleLine}>{line}</span>
+                    <h1 className={styles.title}>
+                        {hero.title.map((line, i) => (
+                            <span key={line} className={styles.lineMask}>
+                                <motion.span
+                                    className={`${styles.line} ${i === hero.title.length - 1 ? styles.lineAccent : ''}`}
+                                    {...reveal(0.1 + i * 0.12)}
+                                >
+                                    {line}
+                                </motion.span>
+                            </span>
                         ))}
-                    </motion.h1>
+                    </h1>
 
-                    <motion.p
-                        className={styles.subtitle}
-                        variants={fadeUp} initial="hidden" animate="visible" custom={2}
-                    >
-                        {hero.subtitle}
+                    <motion.p className={styles.role} {...fade(0.45)}>
+                        {hero.role}
                     </motion.p>
 
-                    <motion.p
-                        className={styles.badge}
-                        variants={fadeUp} initial="hidden" animate="visible" custom={3}
-                    >
+                    <motion.ul className={styles.services} aria-label="Ce que je fais" {...fade(0.55)}>
+                        {hero.services.map((service) => (
+                            <li key={service}>{service}</li>
+                        ))}
+                    </motion.ul>
+
+                    <motion.p className={styles.availability} {...fade(0.65)}>
                         <span className={styles.dot} aria-hidden="true"></span>
-                        {hero.badge}
+                        {hero.availability}
                     </motion.p>
 
-                    <motion.div
-                        className={styles.ctas}
-                        variants={fadeUp} initial="hidden" animate="visible" custom={4}
-                    >
+                    <motion.div className={styles.ctas} {...fade(0.75)}>
                         {hero.ctas.map((cta) => (
                             <Link
-                                key={cta.href}
+                                key={cta.label}
                                 href={cta.href}
                                 className={`${styles.btn} ${cta.variant === 'primary' ? styles.btnPrimary : styles.btnSecondary}`}
                             >
@@ -76,21 +89,35 @@ export default function Hero({ hero, photo, name }) {
                     </motion.div>
                 </div>
 
-                <motion.div
-                    className={styles.photoWrap}
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
-                >
-                    <Image
-                        src={photo}
-                        alt={`Portrait de ${name}`}
-                        fill
-                        sizes="(max-width: 900px) 70vw, 460px"
-                        className={styles.photo}
-                        priority
+                <div className={styles.visual}>
+                    <motion.div
+                        className={styles.panel}
+                        style={{ y: panelY }}
+                        aria-hidden="true"
+                        {...(reduce
+                            ? {}
+                            : {
+                                  initial: { clipPath: 'inset(100% 0 0 0)' },
+                                  animate: { clipPath: 'inset(0% 0 0 0)' },
+                                  transition: { duration: 1, ease: EASE_OUT, delay: 0.15 },
+                              })}
                     />
-                </motion.div>
+                    <motion.div
+                        className={styles.photoWrap}
+                        style={{ y: photoY }}
+                        {...fade(0.35)}
+                    >
+                        <Image
+                            src={photo}
+                            alt={`Portrait de ${name}`}
+                            fill
+                            sizes="(max-width: 900px) 90vw, 46vw"
+                            className={styles.photo}
+                            loading="eager"
+                            fetchPriority="high"
+                        />
+                    </motion.div>
+                </div>
             </div>
         </section>
     );

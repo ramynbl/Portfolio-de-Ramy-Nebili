@@ -1,165 +1,115 @@
+/* ============================================================
+   Hero éditorial : promesse à gauche, portrait à droite coupé par
+   le bord de l'écran, sur un aplat de la couleur de marque.
+   ============================================================ */
+
 .hero {
     position: relative;
     min-height: 100dvh;
     display: flex;
-    align-items: center;
     isolation: isolate;
     background: var(--bg);
     color: var(--text);
     overflow: hidden;
-    padding: 140px 0 80px;
+    padding-top: var(--header-height);
 }
 
-/* --- Fond animé --- */
-.backgroundLayer {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    filter: blur(var(--blob-blur));
-    pointer-events: none;
-}
-
-.blob1,
-.blob2,
-.blob3 {
-    position: absolute;
-    border-radius: 50%;
-}
-
-.blob1 {
-    top: 10%;
-    left: 10%;
-    width: 60vw;
-    height: 60vw;
-    background: radial-gradient(circle, var(--blob-1) 0%, transparent 70%);
-    animation: moveBlob1 20s infinite alternate ease-in-out;
-}
-
-.blob2 {
-    bottom: 10%;
-    right: 10%;
-    width: 55vw;
-    height: 55vw;
-    background: radial-gradient(circle, var(--blob-2) 0%, transparent 70%);
-    animation: moveBlob2 25s infinite alternate-reverse ease-in-out;
-}
-
-.blob3 {
-    top: 50%;
-    left: 50%;
-    width: 70vw;
-    height: 70vw;
-    background: radial-gradient(circle, var(--blob-3) 0%, transparent 70%);
-    transform: translate(-50%, -50%);
-    animation: pulseBlob 15s infinite ease-in-out;
-}
-
-@keyframes moveBlob1 {
-    0% { transform: translate(0, 0); }
-    100% { transform: translate(10%, 10%); }
-}
-
-@keyframes moveBlob2 {
-    0% { transform: translate(0, 0); }
-    100% { transform: translate(-10%, -10%); }
-}
-
-@keyframes pulseBlob {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
-}
-
-/* --- Grille : texte à gauche, portrait à droite --- */
+/* Le texte reste aligné sur la grille du site, le visuel file jusqu'au
+   bord droit de l'écran. */
 .inner {
-    position: relative;
-    z-index: 1;
     width: 100%;
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 20px;
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 60px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    padding-left: var(--content-left);
 }
 
 .content {
+    align-self: center;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     min-width: 0;
+    padding: 64px 48px 96px 0;
 }
 
-.eyebrow {
-    display: inline-block;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 20px;
-}
-
+/* --- Titre : chaque ligne monte derrière un masque --- */
 .title {
-    font-size: clamp(2rem, 4.4vw, 3.5rem);
+    font-size: clamp(2.5rem, 4.9vw, 5rem);
     font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    margin-bottom: 24px;
-    background: linear-gradient(180deg, var(--text) 35%, rgba(var(--text-rgb), 0.72) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    margin-bottom: 36px;
+    color: var(--text);
+    text-wrap: balance;
 }
 
-.titleLine {
+.lineMask {
+    display: block;
+    overflow: hidden;
+    /* Laisse respirer les jambages sans qu'ils soient coupés. */
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+
+.line {
     display: block;
 }
 
-.subtitle {
-    font-size: 1.1rem;
-    line-height: 1.65;
-    color: var(--text-3);
-    max-width: min(56ch, 100%);
-    margin-bottom: 28px;
+.lineAccent {
+    color: var(--brand);
 }
 
-/* --- Badge de disponibilité --- */
-.badge {
+/* --- Rôle et domaines --- */
+.role {
+    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.services {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px;
+    font-size: 1.05rem;
+    color: var(--text-3);
+}
+
+.services li {
+    white-space: nowrap;
+}
+
+/* La barre termine la ligne au lieu de commencer la suivante. */
+.services li:not(:last-child)::after {
+    content: '/';
+    margin: 0 12px;
+    color: var(--text-4);
+}
+
+/* --- Disponibilité --- */
+.availability {
     display: inline-flex;
-    align-items: flex-start;
-    max-width: 100%;
+    align-items: center;
     gap: 10px;
-    padding: 10px 18px;
-    border-radius: var(--radius-pill);
-    background: var(--surface-2);
-    border: 1px solid var(--border-2);
+    font-size: 0.98rem;
     color: var(--text-2);
-    font-size: 0.92rem;
-    line-height: 1.4;
-    margin-bottom: 32px;
+    margin-bottom: 36px;
 }
 
 .dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: #22c55e;
     flex-shrink: 0;
-    margin-top: 5px;
-    animation: pulseDot 2.4s infinite;
-}
-
-@keyframes pulseDot {
-    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
-    70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 
 /* --- Boutons --- */
 .ctas {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
@@ -167,22 +117,32 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 14px 30px;
+    padding: 15px 28px;
     border-radius: var(--radius-pill);
     font-weight: 600;
     font-size: 1rem;
-    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
 }
 
 .btnPrimary {
-    background: var(--solid-bg);
-    color: var(--solid-text);
-    border: 1px solid var(--solid-bg);
+    background: var(--brand);
+    color: var(--on-brand);
+    border: 1px solid var(--brand);
 }
 
 .btnPrimary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px var(--solid-shadow);
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
 }
 
 .btnSecondary {
@@ -192,73 +152,67 @@
 }
 
 .btnSecondary:hover {
-    transform: translateY(-2px);
-    background: var(--surface-hover);
     border-color: var(--text);
 }
 
-/* --- Portrait --- */
-.photoWrap {
+/* --- Visuel : aplat de marque + portrait détouré --- */
+.visual {
     position: relative;
-    width: 100%;
-    max-width: 460px;
-    margin-left: auto;
-    aspect-ratio: 4 / 5;
-    border-radius: 28px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: var(--surface);
+    min-height: calc(100dvh - var(--header-height));
+}
+
+.panel {
+    position: absolute;
+    top: 30%;
+    right: 0;
+    bottom: 0;
+    left: 10%;
+    background: var(--brand);
+}
+
+.photoWrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 90%;
 }
 
 .photo {
-    object-fit: cover;
-    object-position: center 18%;
-}
-
-/* Fondu discret vers le bas, pour que la photo se pose sur le fond
-   au lieu d'être une vignette collée dessus. */
-.photoWrap::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 55%, rgba(var(--bg-rgb), 0.85) 100%);
-    pointer-events: none;
+    object-fit: contain;
+    object-position: center bottom;
 }
 
 /* --- Responsive --- */
 @media (max-width: 900px) {
-    .hero {
-        padding: 120px 0 70px;
-        min-height: auto;
-    }
-
     .inner {
         grid-template-columns: 1fr;
-        gap: 40px;
-        text-align: center;
-        justify-items: center;
+        padding: 0 var(--content-right) 0 var(--content-left);
     }
 
-    /* Portrait au-dessus du texte sur mobile */
-    .photoWrap {
+    /* Portrait au-dessus du texte, toujours coupé par les bords. */
+    .visual {
         order: -1;
-        max-width: 280px;
-        margin: 0 auto;
-        aspect-ratio: 1 / 1;
-        border-radius: 50%;
+        min-height: 0;
+        height: min(46dvh, 420px);
+        margin: 0 calc(-1 * var(--content-right)) 0 calc(-1 * var(--content-left));
     }
 
-    .photoWrap::after {
-        display: none;
+    .panel {
+        top: 26%;
+        left: 12%;
+    }
+
+    .photoWrap {
+        height: 94%;
     }
 
     .content {
-        align-items: center;
+        padding: 40px 0 72px;
     }
 
-    .ctas {
-        justify-content: center;
-        width: 100%;
+    .title {
+        margin-bottom: 28px;
     }
 }
 
@@ -267,8 +221,7 @@
         flex: 1 1 100%;
     }
 
-    .badge {
-        font-size: 0.85rem;
-        text-align: left;
+    .services {
+        font-size: 1rem;
     }
 }
