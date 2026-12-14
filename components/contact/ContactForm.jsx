@@ -7,19 +7,19 @@ import styles from './ContactForm.module.css';
 const TIMEOUT = 15000;
 
 /**
- * Formulaire de la page /contact. L'envoi passe par FormSubmit en arrière-plan :
- * le visiteur ne quitte pas le site. Sans JavaScript, le formulaire part
- * quand même, par l'envoi classique du navigateur.
- *
- * Point de bascule unique : pour passer à une route API + Resend, seul
- * l'appel de `send` change.
+ * Formulaire de la page /contact. L'envoi passe par la route /api/contact
+ * (Resend) en arrière-plan : le visiteur ne quitte pas le site. Sans
+ * JavaScript, le formulaire part quand même, par l'envoi classique du
+ * navigateur, et la route renvoie vers /contact avec `envoye=1` ou `erreur=1`.
  *
  * @param {object} props.entry { id, label, subject, placeholder }
+ * @param {'idle'|'sent'|'error'} props.initialStatus état lu dans l'adresse (envoi sans JavaScript)
  */
-export default function ContactForm({ email, entry, isHiring, projectTypes }) {
-    const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+export default function ContactForm({ email, entry, isHiring, projectTypes, initialStatus = 'idle' }) {
+    const [status, setStatus] = useState(initialStatus); // idle | sending | sent | error
     const [sender, setSender] = useState(null);
     const [draft, setDraft] = useState('');
+    const [errorCode, setErrorCode] = useState(null);
     const doneRef = useRef(null);
 
     // Le formulaire disparaît à la confirmation : on y déplace le focus.
@@ -31,15 +31,15 @@ export default function ContactForm({ email, entry, isHiring, projectTypes }) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), TIMEOUT);
         try {
-            const res = await fetch(`https://formsubmit.co/ajax/${email}`, {
+            const res = await fetch('/api/contact', {
                 method: 'POST',
-                headers: { Accept: 'application/json' },
-                body: new URLSearchParams(data),
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify(Object.fromEntries(data)),
                 signal: controller.signal,
             });
-            const json = await res.json();
-            // FormSubmit peut répondre 200 avec un échec : on ne confirme que sur un succès explicite.
-            if (!res.ok || String(json.success) !== 'true') throw new Error('refused');
+            const json = await res.json().catch(() => ({}));
+            // On ne confirme que sur un succès explicite.
+            if (!res.ok || json.ok !== true) throw new Error(json.error || 'refused');
         } finally {
             clearTimeout(timer);
         }
@@ -51,11 +51,13 @@ export default function ContactForm({ email, entry, isHiring, projectTypes }) {
         const data = new FormData(event.currentTarget);
         setStatus('sending');
         setDraft(String(data.get('message')));
+        setErrorCode(null);
         try {
             await send(data);
             setSender({ name: data.get('nom'), email: data.get('email') });
             setStatus('sent');
-        } catch {
+        } catch (error) {
+            setErrorCode(error.message);
             setStatus('error');
         }
     };
@@ -64,8 +66,12 @@ export default function ContactForm({ email, entry, isHiring, projectTypes }) {
         return (
             <div className={styles.done} ref={doneRef} tabIndex={-1} role="status">
                 <h2 className={styles.doneTitle}>Message envoyé.</h2>
-                <p>Merci {sender.name}. Je vous réponds à {sender.email}.</p>
-                <button type="button" className={styles.again} onClick={() => setStatus('idle')}>
+                {sender ? (
+                    <p>Merci {sender.name}. Je vous réponds à {sender.email}. Un accusé de réception vient de partir à cette adresse.</p>
+                ) : (
+                    <p>Merci. Je vous réponds à l&apos;adresse indiquée, où un accusé de réception vient de partir.</p>
+                )}
+                <button type="button" className={styles.again} onClick={() => { setSender(null); setStatus('idle'); }}>
                     Écrire un autre message
                 </button>
             </div>
@@ -77,17 +83,15 @@ export default function ContactForm({ email, entry, isHiring, projectTypes }) {
 
     return (
         <form
-            action={`https://formsubmit.co/${email}`}
+            action="/api/contact"
             method="POST"
             className={styles.form}
             onSubmit={onSubmit}
             aria-label={entry.label}
             aria-busy={sending}
         >
-            {/* Configuration FormSubmit */}
-            <input type="hidden" name="_subject" value={`Portfolio : ${entry.subject}`} />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="demande" value={entry.label} />
+            {/* Type de demande : le serveur en déduit le sujet et les champs attendus */}
+            <input type="hidden" name="pour" value={entry.id} />
             {/* Piège à robots : un humain ne remplit jamais ce champ */}
             <input type="text" name="_honey" className={styles.honey} tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
@@ -105,7 +109,7 @@ export default function ContactForm({ email, entry, isHiring, projectTypes }) {
                 ) : (
                     <div className={styles.field} key="type">
                         <label htmlFor="cf-type">Type de projet</label>
-                        <select id="cf-type" name="type de projet" defaultValue={projectTypes[0]}>
+                        <select id="cf-type" name="type" defaultValue={projectTypes[0]}>
                             {projectTypes.map((t) => <option key={t} value={t}>{t}</option>)}
                         </select>
                     </div>
@@ -124,7 +128,9 @@ export default function ContactForm({ email, entry, isHiring, projectTypes }) {
 
             {status === 'error' && (
                 <p className={styles.error} role="alert">
-                    L&apos;envoi n&apos;a pas abouti. Votre texte est toujours là : réessayez, ou{' '}
+                    {errorCode === 'rate_limited'
+                        ? <>Trop d&apos;envois en peu de temps. Attendez quelques minutes, ou{' '}</>
+                        : <>L&apos;envoi n&apos;a pas abouti. {draft ? 'Votre texte est toujours là : réessayez, ou' : 'Réessayez, ou'}{' '}</>}
                     <a href={mailto}>écrivez-moi directement par email</a>.
                 </p>
             )}

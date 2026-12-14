@@ -11,11 +11,15 @@ export const metadata = {
     alternates: { canonical: '/contact' },
 };
 
-/** `?pour=recrutement` ou `?pour=projet` ouvre directement la bonne entrée. */
+/**
+ * `?pour=recrutement` ou `?pour=projet` ouvre directement la bonne entrée.
+ * `envoye=1` ou `erreur=1` : retour d'un envoi sans JavaScript (route /api/contact).
+ */
 export default async function ContactPage({ searchParams }) {
-    const [{ pour }, profile, skills] = await Promise.all([searchParams, getProfile(), getSkills()]);
+    const [{ pour, envoye, erreur }, profile, skills] = await Promise.all([searchParams, getProfile(), getSkills()]);
     const { entries } = profile.contact;
     const initial = entries.some((e) => e.id === pour) ? pour : entries[0].id;
+    const initialStatus = envoye === '1' ? 'sent' : erreur === '1' ? 'error' : 'idle';
 
     return (
         <>
@@ -25,6 +29,7 @@ export default async function ContactPage({ searchParams }) {
                 <ContactEntries
                     key={initial}
                     initial={initial}
+                    initialStatus={initialStatus}
                     contact={profile.contact}
                     email={profile.email}
                     location={profile.location}

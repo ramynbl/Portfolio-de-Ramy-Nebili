@@ -48,8 +48,10 @@ export default function Confidentialite() {
                 <p>
                     Le formulaire de la page <a href="/contact">Contact</a> transmet les informations saisies (nom,
                     email, message, et selon la demande l'entreprise ou le type de projet) à Ramy Nebili par email, via
-                    le service FormSubmit. Elles servent uniquement à répondre. Pour les faire supprimer, il suffit
-                    d'écrire à l'adresse ci-dessous.
+                    le service d'envoi Resend (serveurs dans l'Union européenne, en Irlande). Un accusé de réception est
+                    envoyé à l'adresse saisie : il ne reprend pas le message. Ces informations servent uniquement à
+                    répondre et ne sont ni revendues ni utilisées pour de la prospection. Pour les faire supprimer, il
+                    suffit d'écrire à l'adresse ci-dessous.
                 </p>
 
                 <h2>Contact</h2>

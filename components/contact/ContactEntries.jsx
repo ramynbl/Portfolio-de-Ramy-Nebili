@@ -13,7 +13,7 @@ import styles from './ContactEntries.module.css';
  * flèches du clavier et lecteurs d'écran fonctionnent sans rien ajouter.
  */
 export default function ContactEntries({
-    initial, contact, email, location, formation, linkedin, cv, domains,
+    initial, initialStatus, contact, email, location, formation, linkedin, cv, domains,
 }) {
     const [active, setActive] = useState(initial);
     const index = contact.entries.findIndex((e) => e.id === active);
@@ -48,7 +48,7 @@ export default function ContactEntries({
             </div>
 
             <div className={styles.grid}>
-                <ContactForm email={email} entry={entry} isHiring={isHiring} projectTypes={contact.projectTypes} />
+                <ContactForm email={email} entry={entry} isHiring={isHiring} projectTypes={contact.projectTypes} initialStatus={initialStatus} />
 
                 <aside className={styles.aside} key={active} aria-label={isHiring ? 'L\'essentiel pour recruter' : 'Ce que je prends en charge'}>
                     {isHiring ? (
