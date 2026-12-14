@@ -65,6 +65,23 @@
     padding: 0;
 }
 
+.signature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    flex: none;
+    height: 22px;
+    width: auto;
+    color: var(--brand);
+}
+
+.brand .logo {
+    color: var(--on-brand);
+}
+
 .legalEnd {
     text-align: right;
 }

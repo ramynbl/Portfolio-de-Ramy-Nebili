@@ -12,7 +12,7 @@
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
-    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: background-color 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .header:hover {
@@ -72,7 +72,7 @@
     height: 12px;
     border-radius: 50%;
     background-color: var(--text-4);
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.3s ease;
     cursor: pointer;
     position: relative;
     display: block;
@@ -99,7 +99,7 @@
     font-weight: 500;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease;
     white-space: nowrap;
 }
 
@@ -124,14 +124,36 @@
 }
 
 .logo {
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: -0.5px;
     flex: 1;
     display: flex;
     justify-content: flex-start;
+    align-items: center;
+    color: var(--brand);
+}
+
+.logoMark {
+    display: block;
+    width: auto;
+    height: 30px;
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+    .logo:hover .logoMark {
+        transform: rotate(-6deg) scale(1.06);
+    }
+}
+
+.logo:focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logoMark {
+        transition: none;
+    }
 }
 
 .navList {
@@ -145,7 +167,7 @@
     font-family: var(--font-heading);
     font-size: 0.95rem;
     font-weight: 500;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease, background-color 0.3s ease;
     padding: 8px 16px;
     border-radius: 20px;
     display: inline-block;

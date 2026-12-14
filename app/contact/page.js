@@ -24,7 +24,7 @@ export default async function ContactPage({ searchParams }) {
     return (
         <>
             <Header />
-            <main className={styles.main}>
+            <main id="contenu" className={styles.main}>
                 {/* `key` : un lien vers l'autre entrée repart de l'adresse. */}
                 <ContactEntries
                     key={initial}

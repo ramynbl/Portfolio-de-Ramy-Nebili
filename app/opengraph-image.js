@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getSiteSettings, getProfile } from '@/lib/content';
+import { LOGO_PATH, LOGO_VIEWBOX } from '@/components/ui/Logo';
 
 // Image de partage (LinkedIn, Slack, iMessage), générée au build.
 export const alt = 'Ramy Nebili, chef de projet digital';
@@ -25,7 +26,10 @@ export default async function OpenGraphImage() {
                 }}
             >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontSize: 36, fontWeight: 700 }}>
-                    <div style={{ width: 56, height: 56, borderRadius: 28, background: '#fff', color: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28 }}>R</div>
+                    <svg width="56" height="55" viewBox={LOGO_VIEWBOX} fill="#e9b44c">
+                        <path d={LOGO_PATH} />
+                        <circle cx="1090.017" cy="964.767" r="91.914" />
+                    </svg>
                     {profile.fullName}
                 </div>
 

@@ -11,7 +11,7 @@ export const profile = {
     email: 'ramynebili@gmail.com',
 
     headline: 'Futur chef de projet digital',
-    availability: 'Disponible immédiatement pour une alternance de 2 ans, rythme 2 semaines en entreprise et 1 semaine à l\'école.',
+    availability: 'Disponible immédiatement pour une alternance de 2 ans, rythme 2 semaines en entreprise et 1 semaine en formation.',
 
     socials: {
         linkedin: 'https://www.linkedin.com/in/ramy-nebili/',
@@ -27,7 +27,7 @@ export const profile = {
         school: 'HETIC',
         schoolCity: 'Paris',
         rncp: 'Titre RNCP 42627, Chef de projet digital (niveau 6, Bac+3)',
-        rhythm: '2 semaines en entreprise, 1 semaine à l\'école',
+        rhythm: '2 semaines en entreprise, 1 semaine en formation',
         start: 'Immédiat',
         duration: '2 ans (2026 à 2028)',
         searching: 'Alternance en gestion de projet digital, produit et IA',
@@ -82,7 +82,7 @@ export const profile = {
         title: 'On en parle ?',
         availability: 'Disponible immédiatement, en alternance ou en mission.',
         links: [
-            { label: 'Me recruter', detail: 'En alternance, 2 semaines sur 3 en entreprise', href: '/contact?pour=recrutement' },
+            { label: 'Me recruter', detail: 'En alternance : 2 semaines en entreprise, 1 semaine en formation', href: '/contact?pour=recrutement' },
             { label: 'Lancer un projet', detail: 'Du cadrage à la mise en ligne', href: '/contact?pour=projet' },
         ],
         // Page /contact : deux entrées. `id` sert dans l'adresse (?pour=...).

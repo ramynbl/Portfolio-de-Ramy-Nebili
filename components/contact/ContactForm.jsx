@@ -117,7 +117,7 @@ export default function ContactForm({ email, entry, isHiring, projectTypes, init
 
                 <div className={`${styles.field} ${styles.full}`}>
                     <label htmlFor="cf-email">Email</label>
-                    <input id="cf-email" type="email" name="email" required maxLength={200} autoComplete="email" placeholder="vous@entreprise.fr" />
+                    <input id="cf-email" type="email" name="email" required maxLength={200} autoComplete="email" spellCheck={false} placeholder="vous@entreprise.fr" />
                 </div>
 
                 <div className={`${styles.field} ${styles.full}`}>

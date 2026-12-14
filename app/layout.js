@@ -20,6 +20,9 @@ const dmSans = DM_Sans({
     display: "swap",
 });
 
+// Couleur de la barre du navigateur mobile, alignée sur le fond du site.
+export const viewport = { themeColor: "#000000" };
+
 export async function generateMetadata() {
     const site = await getSiteSettings();
     return {
@@ -31,7 +34,6 @@ export async function generateMetadata() {
         description: site.description,
         keywords: site.keywords,
         authors: [{ name: site.name, url: site.url }],
-        icons: { icon: "/image/r-blanc.png" },
         openGraph: {
             type: "website",
             locale: "fr_FR",
@@ -53,6 +55,7 @@ export default function RootLayout({ children }) {
     return (
         <html lang="fr" className={`${lexend.variable} ${dmSans.variable}`}>
             <body>
+                <a href="#contenu" className="skip-link">Aller au contenu</a>
                 <Providers>
                     {children}
                 </Providers>

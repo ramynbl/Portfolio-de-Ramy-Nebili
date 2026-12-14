@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }) {
     return (
         <>
             <Header />
-            <main>
+            <main id="contenu">
                 <ProjectHero project={project} />
                 <ProjectGallery project={project} />
                 <ProjectNav prev={prev} next={next} />

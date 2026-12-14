@@ -200,3 +200,38 @@ video {
         --content-left: 20px;
     }
 }
+
+/* --- Lien d'évitement : visible seulement au focus clavier --- */
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--on-brand);
+    font-weight: 600;
+    transform: translateY(-160%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+    transform: none;
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+main:focus {
+    outline: none;
+}
+
+/* --- Toucher : pas de délai de double tap --- */
+a,
+button,
+label,
+input,
+select,
+textarea {
+    touch-action: manipulation;
+}

@@ -21,7 +21,7 @@ export default async function Home() {
     return (
         <>
             <Header />
-            <main>
+            <main id="contenu">
                 <div id="home">
                     <Hero
                         hero={profile.hero}

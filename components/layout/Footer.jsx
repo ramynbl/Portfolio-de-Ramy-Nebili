@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FiArrowUpRight, FiDownload } from 'react-icons/fi';
 import { getSiteSettings, getProfile } from '@/lib/content';
+import Logo from '@/components/ui/Logo';
 import styles from './Footer.module.css';
 
 /**
@@ -39,7 +40,8 @@ export default async function Footer({ tone = 'dark' }) {
                     )}
                 </div>
 
-                <p className={styles.legal}>
+                <p className={`${styles.legal} ${styles.signature}`}>
+                    <Logo className={styles.logo} />
                     © {new Date().getFullYear()} {profile.fullName}
                 </p>
                 <p className={`${styles.legal} ${styles.legalEnd}`}>

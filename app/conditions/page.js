@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function Conditions() {
     return (
-        <main className={styles.main}>
+        <main id="contenu" className={styles.main}>
             <div className={styles.wrap}>
                 <h1 className={styles.title}>Conditions d'utilisation</h1>
                 <p className={styles.date}>Application « Alfred » · mise à jour le 24 novembre 2026</p>

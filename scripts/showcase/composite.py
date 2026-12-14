@@ -2,6 +2,8 @@
 
 Usage : python3 scripts/showcase/composite.py  (depuis la racine du worktree)
 Coins mesurés avec detect.py sur les photos de assets-src/flow/.
+Depuis le 14 déc., aucun visuel ne passe plus par ce script : les mockups sont faits par Flow
+à partir des vraies captures (assets-src/flow/*-mockup-flow.jpg). Gardé comme outil de secours.
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
@@ -100,19 +102,6 @@ MAC = (0.035, 0.05, 0.035, 0.05)   # bords noirs autour de la dalle (gauche, hau
 PHONE = (0.06, 0.035, 0.06, 0.03)
 
 JOBS = [
-    dict(photo=f'{FLOW}/focus-defense-1-2k-miroir.jpg', quad=[(1348, 576), (2116, 564), (2024, 1200), (1224, 1112)],
-         seed=(0.61, 0.56), thr=40, capture=lambda: Image.open('public/projects/focus-defense/cover.webp').convert('RGB'),
-         aspect=1.6, pad=MAC, out=f'{OUT}/focus-defense/showcase.webp', erase=[((1554, 1132, 1636, 1160), ((1554, 1144), (1636, 1159)))]),
-    dict(photo=f'{FLOW}/arktic-1-2k-miroir.jpg', quad=[(1564, 604), (2288, 556), (2188, 1184), (1412, 1060)],
-         seed=(0.68, 0.54), thr=40, capture=lambda: Image.open('public/image/arktic.webp').convert('RGB'),
-         aspect=1.6, pad=MAC, out=f'{OUT}/arktic/showcase.webp'),
-    dict(photo=f'{FLOW}/study-ping-2-2k.jpg', quad=[(1208, 436), (2000, 456), (1928, 1056), (1108, 952)],
-         seed=(0.57, 0.48), thr=16,
-         capture=lambda: unwarp('public/image/bot.webp', [(892, 110), (1482, 104), (1482, 591), (890, 561)], (1600, 1000)),
-         aspect=1.6, pad=MAC, out=f'{OUT}/study-ping/showcase.webp'),
-    dict(photo=f'{FLOW}/wiki-learn-3.jpg', quad=[(1640, 248), (1980, 228), (2056, 1048), (1656, 1048)],
-         seed=(0.667, 0.42), thr=40, capture=lambda: Image.open('public/image/wiki-learn-mobile.webp').convert('RGB'),
-         aspect=0.46, pad=PHONE, out=f'{OUT}/wiki-learn/showcase.webp'),
 ]
 
 if __name__ == '__main__':

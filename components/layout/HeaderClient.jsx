@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaLinkedin, FaGithub, FaBars, FaTimes, FaDownload } from 'react-icons/fa';
 import SocialIcon from '../ui/SocialIcon';
+import Logo from '@/components/ui/Logo';
 import styles from './Header.module.css';
 
 export default function HeaderClient({ nav, anchors, socials, cv }) {
@@ -90,7 +91,7 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
                         transition={{ duration: 0.2 }}
                         className={`container ${styles.navContainer}`}
                     >
-                        <Link href="/" className={styles.logo} aria-label="Accueil">R.</Link>
+                        <Link href="/" className={styles.logo} aria-label="Accueil"><Logo className={styles.logoMark} /></Link>
 
                         <nav className={styles.desktopNav} aria-label="Navigation principale">
                             <ul className={styles.navList}>

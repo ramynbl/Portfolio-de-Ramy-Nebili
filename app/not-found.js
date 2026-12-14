@@ -12,7 +12,7 @@ export default function NotFound() {
     return (
         <>
             <Header />
-            <main className={styles.main}>
+            <main id="contenu" className={styles.main}>
                 <div className={styles.bigNumber} aria-hidden="true">404</div>
 
                 <div className={styles.content}>

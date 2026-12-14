@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { FiArrowRight, FiDownload } from 'react-icons/fi';
 import Header from '@/components/layout/Header';
@@ -31,7 +30,7 @@ export default async function AboutPage() {
     return (
         <>
             <Header />
-            <main className={styles.main}>
+            <main id="contenu" className={styles.main}>
                 {/* ---------- Ouverture ---------- */}
                 <section className={styles.hero}>
                     <div className={styles.heroContent}>
@@ -48,18 +47,7 @@ export default async function AboutPage() {
                             </Link>
                         </div>
                     </div>
-                    <div className={styles.visual}>
-                        <div className={styles.photoWrap}>
-                            <Image
-                                src={profile.images.portrait}
-                                alt={`Portrait de ${profile.fullName}`}
-                                fill
-                                sizes="(max-width: 900px) 90vw, 42vw"
-                                className={styles.photo}
-                                preload
-                            />
-                        </div>
-                    </div>
+                    {/* Colonne visuelle retirée le 14 déc. (photo sur photo) : à remplacer plus tard. */}
                 </section>
 
                 {/* ---------- Parcours ---------- */}
