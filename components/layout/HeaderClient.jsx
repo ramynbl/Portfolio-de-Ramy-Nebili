@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaLinkedin, FaGithub, FaBars, FaTimes, FaDownload } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaDownload } from 'react-icons/fa';
 import SocialIcon from '../ui/SocialIcon';
 import Logo from '@/components/ui/Logo';
+import MobileMenu from './MobileMenu';
 import styles from './Header.module.css';
 
 export default function HeaderClient({ nav, anchors, socials, cv }) {
@@ -17,9 +18,22 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
     const [onBrand, setOnBrand] = useState(false);
     const [activeSection, setActiveSection] = useState('');
 
+    const burgerRef = useRef(null);
     const toggleMenu = () => setIsOpen((v) => !v);
+    const closeMenu = useCallback(() => {
+        setIsOpen(false);
+        burgerRef.current?.focus({ preventScroll: true });
+    }, []);
 
-    // Capsule → sidebar à points après un écran de scroll (desktop uniquement)
+    // Changement de page : le menu se referme (ajusté pendant le rendu).
+    const [menuPath, setMenuPath] = useState(pathname);
+    if (menuPath !== pathname) {
+        setMenuPath(pathname);
+        setIsOpen(false);
+    }
+
+    // Capsule → sidebar à points après un écran de scroll (accueil et desktop uniquement :
+    // ailleurs, les points renverraient vers les ancres de l'accueil).
     useEffect(() => {
         let ticking = false;
         const handleScroll = () => {
@@ -27,7 +41,7 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
             ticking = true;
             window.requestAnimationFrame(() => {
                 const desktop = window.innerWidth > 768;
-                const sidebar = desktop && window.scrollY > window.innerHeight * 0.9;
+                const sidebar = isHome && desktop && window.scrollY > window.innerHeight * 0.9;
                 setIsSidebar(sidebar);
                 // Sur un aplat de marque, la barre latérale passe au noir.
                 const middle = window.innerHeight * 0.4;
@@ -49,7 +63,7 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
             window.removeEventListener('scroll', handleScroll);
             window.removeEventListener('resize', handleScroll);
         };
-    }, []);
+    }, [isHome]);
 
     // Section active (home uniquement, où vivent les ancres)
     useEffect(() => {
@@ -80,7 +94,7 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
     );
 
     return (
-        <header className={`${styles.header} ${isSidebar ? styles.sidebar : ''} ${isSidebar && onBrand ? styles.onBrand : ''}`}>
+        <header className={`${styles.header} ${isSidebar ? styles.sidebar : ''} ${isSidebar && onBrand ? styles.onBrand : ''} ${isOpen ? styles.menuOpen : ''}`}>
             <AnimatePresence mode="wait">
                 {!isSidebar ? (
                     <motion.div
@@ -113,12 +127,16 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
                                 {socialLinks(styles.headerSocialIcon)}
                             </div>
                             <button
-                                className={styles.burgerBtn}
+                                ref={burgerRef}
+                                type="button"
+                                className={`${styles.burgerBtn} ${isOpen ? styles.burgerOpen : ''}`}
                                 onClick={toggleMenu}
                                 aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
                                 aria-expanded={isOpen}
+                                aria-controls="menu-mobile"
                             >
-                                {isOpen ? <FaTimes /> : <FaBars />}
+                                <span className={styles.burgerLine} />
+                                <span className={styles.burgerLine} />
                             </button>
                         </div>
                     </motion.div>
@@ -150,31 +168,14 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
                 )}
             </AnimatePresence>
 
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.nav
-                        initial={{ x: '100%' }}
-                        animate={{ x: 0 }}
-                        exit={{ x: '100%' }}
-                        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                        className={styles.mobileMenu}
-                        aria-label="Menu mobile"
-                    >
-                        <ul className={styles.mobileNavList}>
-                            {nav.map((item) => (
-                                <li key={item.href}>
-                                    <Link href={item.href} className={styles.mobileNavLink} onClick={toggleMenu}>
-                                        {item.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                        <div className={styles.mobileSocials}>
-                            {socialLinks(styles.headerSocialIcon)}
-                        </div>
-                    </motion.nav>
-                )}
-            </AnimatePresence>
+            <MobileMenu
+                open={isOpen}
+                onClose={closeMenu}
+                nav={nav}
+                pathname={pathname}
+                socials={{ ...socials, cv: cv?.file }}
+                buttonRef={burgerRef}
+            />
         </header>
     );
 }

@@ -26,9 +26,13 @@ export default function Hero({ hero, photo, name }) {
     const photoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
     const panelY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 40]);
 
+    // En mouvement réduit, on pose quand même l'état final : le HTML serveur
+    // arrive avec l'état de départ (caché), il faut l'en sortir.
+    const still = (to) => ({ animate: to, transition: { duration: 0 } });
+
     const reveal = (delay) =>
         reduce
-            ? {}
+            ? still({ y: 0 })
             : {
                   initial: { y: '105%' },
                   animate: { y: 0 },
@@ -37,7 +41,7 @@ export default function Hero({ hero, photo, name }) {
 
     const fade = (delay) =>
         reduce
-            ? {}
+            ? still({ opacity: 1, y: 0 })
             : {
                   initial: { opacity: 0, y: 12 },
                   animate: { opacity: 1, y: 0 },
@@ -95,7 +99,7 @@ export default function Hero({ hero, photo, name }) {
                         style={{ y: panelY }}
                         aria-hidden="true"
                         {...(reduce
-                            ? {}
+                            ? still({ clipPath: 'inset(0% 0 0 0)' })
                             : {
                                   initial: { clipPath: 'inset(100% 0 0 0)' },
                                   animate: { clipPath: 'inset(0% 0 0 0)' },

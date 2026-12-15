@@ -46,13 +46,13 @@ export default async function OpenGraphImage() {
                             color: 'rgba(255,255,255,0.9)',
                         }}
                     >
-                        Chef de projet digital · Disponible immédiatement
+                        Chef de projet digital, produit et IA · Disponible immédiatement
                     </div>
                     <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, maxWidth: 1000 }}>
                         Votre web, de l’idée à la mise en ligne.
                     </div>
                     <div style={{ fontSize: 29, color: 'rgba(255,255,255,0.7)', lineHeight: 1.4, maxWidth: 980 }}>
-                        Sites web · Acquisition et SEO · UX · Stratégie
+                        Gestion de projet · Produit · UX · IA
                     </div>
                 </div>
 

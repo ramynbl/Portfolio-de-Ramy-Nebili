@@ -36,21 +36,24 @@ export default function ProjectCard({ project, size = 'standard', priority = fal
     const parallax = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-6%', '6%']);
 
     const reveal = reduce
-        ? { hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: 0.4 } } }
+        ? {
+              hidden: { opacity: 0, clipPath: 'inset(0% 0% 0% 0%)' },
+              shown: { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 0.4 } },
+          }
         : {
               hidden: { clipPath: 'inset(100% 0% 0% 0%)' },
               shown: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.1, ease: EASE } },
           };
 
     const settle = reduce
-        ? { hidden: {}, shown: {} }
+        ? { hidden: { scale: 1 }, shown: { scale: 1 } }
         : {
               hidden: { scale: 1.25 },
               shown: { scale: 1, transition: { duration: 1.4, ease: EASE } },
           };
 
     const rise = reduce
-        ? { hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: 0.4 } } }
+        ? { hidden: { opacity: 0, y: 0 }, shown: { opacity: 1, y: 0, transition: { duration: 0.4 } } }
         : {
               hidden: { opacity: 0, y: 24 },
               shown: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE, delay: 0.45 } },

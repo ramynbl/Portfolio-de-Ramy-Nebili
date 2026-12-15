@@ -46,8 +46,8 @@ export const profile = {
     // Hero éditorial de la home.
     hero: {
         title: ['Votre web,', 'de l\'idée à la mise en ligne.'],
-        role: 'Ramy Nebili, chef de projet digital.',
-        services: ['Sites web', 'Acquisition et SEO', 'UX', 'Stratégie'],
+        role: 'Ramy Nebili, chef de projet digital, produit et IA.',
+        services: ['Gestion de projet', 'Produit', 'UX', 'IA'],
         availability: 'Disponible immédiatement, en alternance ou en mission.',
         ctas: [
             { label: 'Me recruter en alternance', href: '/contact?pour=recrutement', variant: 'primary' },
@@ -60,18 +60,18 @@ export const profile = {
         // Manifeste de la home : les segments marqués `mark` reçoivent
         // le surlignage en aplat de la couleur de marque.
         manifesto: [
-            { text: 'Un site à refaire, des visites qui ne viennent pas ? Je m\'occupe de tout : l\'' },
+            { text: 'Avant le web, j\'ai passé huit ans entre gestion et relation client. Aujourd\'hui je cadre le besoin, je tiens le planning et je livre : l\'' },
             { text: 'audit', mark: true },
-            { text: ', la maquette, la ' },
+            { text: ', la ' },
+            { text: 'maquette', mark: true },
+            { text: ', la ' },
             { text: 'mise en ligne', mark: true },
-            { text: ', puis l\'' },
-            { text: 'acquisition', mark: true },
-            { text: '. Avant le web, j\'ai passé huit ans entre gestion et relation client. J\'en ai gardé l\'habitude de parler budget avant de parler design.' },
+            { text: '. J\'ai gardé l\'habitude de parler budget avant de parler design.' },
         ],
         milestones: [
-            { year: '2013', title: 'Graphiste en alternance', detail: 'Gobelins' },
+            { year: '2013', title: 'Graphiste en alternance', detail: 'De l\'autre côté du Périph' },
             { year: '2016', title: 'Relation client et gestion', detail: 'Attijariwafa Bank, Zara, Copytop' },
-            { year: '2025', title: 'Bachelor Webmarketing & UX', detail: 'HETIC' },
+            { year: '2025', title: 'Première année', detail: 'HETIC' },
             { year: '2026', title: 'Chef de projet UX/UI', detail: 'Freelance' },
         ],
     },
@@ -156,7 +156,7 @@ export const profile = {
         },
         {
             from: 2026.5, to: null, period: 'Depuis 2026',
-            title: 'Chargé de projet UX/UI',
+            title: 'Chef de projet UX/UI',
             org: 'Freelance, client du secteur défense',
             kind: 'experience',
             text: 'J\'ai audité le site existant, refait le design, monté un design system sur Figma, puis prototypé et intégré le nouveau site. Je gère la relation client en autonomie.',

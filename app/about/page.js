@@ -60,7 +60,8 @@ export default async function AboutPage() {
                 <section className={styles.search} aria-labelledby="recherche" data-on-brand>
                     <div className={styles.searchMain}>
                         <h2 id="recherche" className={styles.searchTitle}>
-                            <span>Je cherche</span> {formation.searching}
+                            <span>Je cherche une</span>{' '}
+                            {formation.searching.charAt(0).toLowerCase() + formation.searching.slice(1)}
                         </h2>
                         <Link href={aboutPage.searchCta.href} className={styles.searchCta}>
                             {aboutPage.searchCta.label} <FiArrowRight aria-hidden="true" />

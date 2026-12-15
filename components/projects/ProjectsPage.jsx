@@ -37,7 +37,7 @@ export default function ProjectsPage({ projects }) {
     const showFilters = projects.length >= FILTERS_FROM && options.length > 2;
 
     const line = reduce
-        ? { hidden: { opacity: 0 }, shown: { opacity: 1 } }
+        ? { hidden: { opacity: 0, y: '0%' }, shown: { opacity: 1, y: '0%' } }
         : {
               hidden: { y: '105%' },
               shown: { y: '0%', transition: { duration: 1, ease: EASE } },

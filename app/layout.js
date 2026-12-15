@@ -2,6 +2,7 @@ import { Lexend, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Providers from "@/components/providers/Providers";
+import PageTransition from "@/components/layout/PageTransition";
 import ColorTrial from "@/components/dev/ColorTrial"; // TEMPORAIRE
 import { getSiteSettings } from "@/lib/content";
 import "./globals.css";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }) {
                 <Providers>
                     {children}
                 </Providers>
+                <PageTransition />
                 {process.env.NEXT_PUBLIC_COLOR_TRIAL === "1" && <ColorTrial />}
                 <Analytics />
                 <SpeedInsights />

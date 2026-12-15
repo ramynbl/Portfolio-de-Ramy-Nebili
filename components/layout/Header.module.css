@@ -205,10 +205,6 @@
     display: none;
 }
 
-.mobileSocials {
-    display: none;
-}
-
 @media (max-width: 768px) {
     .navList {
         display: none;
@@ -229,55 +225,64 @@
     }
 
     .burgerBtn {
+        position: relative;
         display: block;
+        width: 44px;
+        height: 44px;
+        margin-left: 8px;
         background: none;
         border: none;
         color: var(--text);
-        font-size: 1.5rem;
         cursor: pointer;
-        z-index: 1001;
-        margin-left: 16px;
+        -webkit-tap-highlight-color: transparent;
     }
 
-    .mobileMenu {
-        position: fixed;
-        top: 0;
-        right: 0;
-        width: 100%;
-        height: 100dvh;
-        background-color: var(--bg);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 60px;
-        z-index: 999;
-        overflow-y: hidden;
+    .burgerLine {
+        position: absolute;
+        left: 11px;
+        width: 22px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .mobileNavList {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 40px;
-        text-align: center;
+    .burgerLine:first-child {
+        transform: translateY(-4px);
     }
 
-    .mobileNavLink {
-        font-family: var(--font-heading);
-        font-size: 2rem;
-        color: var(--text);
-        text-decoration: none;
-        font-weight: 700;
-        transition: opacity 0.3s;
+    .burgerLine:last-child {
+        transform: translateY(4px);
     }
 
-    .mobileNavLink:hover {
-        color: var(--brand);
+    /* Les deux traits se croisent en X. */
+    .burgerOpen .burgerLine:first-child {
+        transform: rotate(45deg);
     }
 
-    .mobileSocials {
-        display: flex;
-        gap: 20px;
+    .burgerOpen .burgerLine:last-child {
+        transform: rotate(-45deg);
+    }
+
+    .burgerBtn:focus-visible {
+        outline: 3px solid var(--brand);
+        outline-offset: 2px;
+        border-radius: 50%;
+    }
+
+    /* Menu ouvert : la capsule s'efface, logo et croix flottent sur le noir. */
+    .menuOpen,
+    .menuOpen:hover {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .burgerLine {
+        transition: none;
     }
 }

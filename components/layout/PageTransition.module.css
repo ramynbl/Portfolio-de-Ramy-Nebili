@@ -1,0 +1,40 @@
+/* Rideau de transition entre les pages (voir PageTransition.jsx).
+   Hors écran au repos ; au-dessus de tout pendant le passage. */
+.curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    background: var(--brand);
+    color: var(--on-brand);
+    transform: translateY(100%);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.curtain[data-active] {
+    visibility: visible;
+    pointer-events: auto;
+    will-change: transform;
+}
+
+.mark {
+    width: clamp(72px, 12vw, 132px);
+    height: auto;
+    overflow: visible;
+}
+
+.letter {
+    fill: currentColor;
+    fill-opacity: 0;
+    stroke: currentColor;
+    stroke-width: 28;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.dot {
+    fill: currentColor;
+}

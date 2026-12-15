@@ -217,6 +217,19 @@
 }
 
 @media (max-width: 480px) {
+    /* Portrait plus court : « Me recruter » doit tenir dans le premier écran. */
+    .visual {
+        height: min(34dvh, 300px);
+    }
+
+    .content {
+        padding: 24px 0 56px;
+    }
+
+    .title {
+        margin-bottom: 20px;
+    }
+
     .btn {
         flex: 1 1 100%;
     }
