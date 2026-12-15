@@ -6,6 +6,7 @@
 
 /* --- Ouverture : même construction que le hero de l'accueil --- */
 .hero {
+    position: relative;
     min-height: min(100dvh, 980px);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -16,7 +17,7 @@
 .heroContent {
     align-self: center;
     min-width: 0;
-    max-width: 1100px;
+    max-width: min(1100px, 54vw);
     padding: 56px 56px 72px 0;
 }
 
@@ -117,7 +118,7 @@
     margin-bottom: 44px;
 }
 
-.searchTitle span {
+.searchEyebrow {
     display: block;
     margin-bottom: 16px;
     font-size: clamp(1.2rem, 1.8vw, 1.6rem);
@@ -224,6 +225,10 @@
 }
 
 @media (max-width: 900px) {
+    .heroContent {
+        max-width: none;
+    }
+
     .hero {
         grid-template-columns: 1fr;
         min-height: 0;
@@ -231,7 +236,7 @@
     }
 
     .heroContent {
-        padding: 56px var(--content-right) 48px 0;
+        padding: 56px var(--content-right) 24px 0;
     }
 
 
