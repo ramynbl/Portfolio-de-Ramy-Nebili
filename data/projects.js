@@ -7,7 +7,16 @@
  *  category    libellé affiché sur les cartes
  *  tagline     une phrase d'accroche
  *  summary     2 à 3 phrases, **gras** autorisé (rendu par <RichText/>)
- *  sections    0 à 3 blocs courts { heading, body } pour la page détail
+ *  duration    durée de la mission (optionnel, affichée dans les repères)
+ *  team        avec qui (optionnel, affiché dans les repères)
+ *  process     étapes de l'audit à la livraison { step, body, media ou visual } ; visual : { type: 'audit' | 'design' | 'prototype' | 'integration' | 'delivery', ... } (composants de StepVisuals)
+ *              au scroll (remplace les chapitres quand il existe)
+ *  challenges  « Les difficultés », 2 à 3 lignes ; result : « Le résultat »
+ *  live        { mobileShot } : le vrai site (links.live) dans un MacBook et un iPhone ;
+ *              mobileShot = capture montrée sous 768 px à la place des iframes
+ *  sections    chapitres de la page détail { heading, body } : le contexte,
+ *              ce que j'ai fait, les difficultés, le résultat. Chaque chapitre
+ *              prend le média de la galerie de même rang
  *  cover       média principal { type: 'video'|'image', src, poster?, alt }
  *  coverMobile média alternatif affiché sous 768 px (optionnel)
  *  showcase    visuel plein écran de la vitrine de la home (optionnel, sinon cover).
@@ -36,75 +45,48 @@ export const projects = [
             'Audit de l\'existant, refonte graphique et **design system** sur Figma, prototype validé par le client, puis intégration du nouveau site avec un **CMS** pour qu\'il publie ses contenus sans développeur. Site **bilingue** allemand et anglais, 24 pages.',
         role: 'Audit UX/UI, direction artistique, intégration, relation client',
         services: ['Audit UX/UI', 'Refonte graphique', 'Design system', 'Prototypage', 'Intégration', 'CMS'],
-        sections: [
+        duration: 'Plus de 3 mois',
+        team: 'En binôme avec un chargé de contenu',
+        process: [
             {
-                heading: 'Le contexte',
-                body: 'Un cabinet de recrutement de dirigeants pour les secteurs de la défense et des infrastructures critiques. Le site en place, 24 pages statiques, ne pouvait plus être modifié sans développeur et ne reflétait pas le positionnement haut de gamme du cabinet.',
+                step: 'Audit',
+                body: 'L\'ancien site, 24 pages statiques, ne bougeait plus sans développeur et ne montrait pas le niveau du cabinet. Je l\'ai audité page par page avant de dessiner quoi que ce soit.',
+                visual: { type: 'audit', pages: 24 },
             },
             {
-                heading: 'Ce que j\'ai fait',
-                body: 'Audit de l\'existant page par page et recommandations UX. Refonte graphique sur Figma avec un **design system complet** (couleurs, typographies, composants). **Prototype interactif** validé par le client avant la moindre ligne de code, puis intégration et connexion à un CMS.',
+                step: 'Design',
+                body: 'Refonte graphique et **design system** sur Figma : couleurs, typographies, composants, pour toutes les pages.',
+                visual: {
+                    type: 'design',
+                    slides: ['start-0', 'angebot-1', 'aktuelles-0', 'start-3', 'kontakt-0', 'angebot-0', 'start-1', 'aktuelles-1', 'ueber-0', 'start-4', 'kontakt-1', 'angebot-2'].map((n) => `/projects/focus-defense/slide-${n}.webp`),
+                    phones: [1, 2, 3].map((n) => `/projects/focus-defense/figma-mobile-${n}.webp`),
+                },
             },
             {
-                heading: 'Le résultat',
-                body: 'Un site **bilingue** de 24 pages que le client administre lui-même, guides d\'utilisation à l\'appui. La migration a été vérifiée écran par écran, aux trois tailles d\'affichage, pour qu\'aucune page ne perde en qualité au passage.',
+                step: 'Prototype',
+                body: 'Un **prototype interactif**, version ordinateur et mobile, validé par le client avant la première ligne de code.',
+                visual: { type: 'prototype', src: '/projects/focus-defense/page-mobile.webp' },
+            },
+            {
+                step: 'Intégration',
+                body: 'Intégration du site et connexion au **CMS**, en allemand et en anglais.',
+                visual: { type: 'integration', before: '/projects/focus-defense/compare-figma.webp', after: '/projects/focus-defense/compare-live.webp' },
+            },
+            {
+                step: 'Livraison',
+                body: 'Mise en ligne, et un client qui publie seul ses actualités et ses articles.',
+                visual: { type: 'delivery', src: '/projects/focus-defense/delivery.webp', text: 'Un site bilingue que le client met à jour seul.' },
             },
         ],
+        challenges: 'Un **secteur sensible** : rester sobre et crédible, ne montrer que ce que le cabinet peut afficher, avec des photos de matériel utilisées avec l\'accord des industriels. Et des **validations client** en plusieurs allers-retours.',
+        result: 'Un site **bilingue**, allemand et anglais, que le client administre seul : il publie ses actualités et ses articles sans passer par un développeur.',
+        live: { mobileShot: '/projects/focus-defense/mobile-1.webp' },
         tools: ['Figma', 'Design system', 'Audit UX', 'Next.js', 'Sanity', 'CSS Modules', 'Docker'],
         cover: { type: 'image', src: '/projects/focus-defense/cover.webp', alt: 'Page d\'accueil du site Focus Defence' },
         showcase: { type: 'image', src: '/projects/focus-defense/showcase.webp', focus: 0.62, alt: 'Le site Focus Defence affiché sur un ordinateur portable, dans un bureau face à un port' },
         coverMobile: null,
         thumbnail: { src: '/projects/focus-defense/cover.webp', alt: 'Focus Defence' },
-        gallery: [
-            {
-                type: 'video',
-                src: '/projects/focus-defense/demo.mp4',
-                poster: '/projects/focus-defense/demo-poster.jpg',
-                alt: 'Parcours dans le prototype interactif',
-                caption: 'Prototype interactif présenté au client avant développement.',
-                span: 'full',
-            },
-            {
-                type: 'image',
-                src: '/projects/focus-defense/gallery-services.webp',
-                width: 1440, height: 860,
-                alt: 'Page des services du site Focus Defence',
-                caption: 'Page offre : une image pleine largeur et une accroche par service.',
-                span: 'half',
-            },
-            {
-                type: 'image',
-                src: '/projects/focus-defense/gallery-equipe.webp',
-                width: 1440, height: 860,
-                alt: 'Page de présentation de l\'équipe',
-                caption: 'Page équipe : portraits et parcours des consultants.',
-                span: 'half',
-            },
-            {
-                type: 'image',
-                src: '/projects/focus-defense/gallery-actualites.webp',
-                width: 1440, height: 1120,
-                alt: 'Page actualités du site',
-                caption: 'Espace actualités, alimenté par le client depuis le CMS.',
-                span: 'half',
-            },
-            {
-                type: 'image',
-                src: '/projects/focus-defense/gallery-contact.webp',
-                width: 1440, height: 1120,
-                alt: 'Page de contact du site',
-                caption: 'Page contact et prise de rendez-vous.',
-                span: 'half',
-            },
-            {
-                type: 'image',
-                src: '/projects/focus-defense/gallery-mobile.webp',
-                width: 1200, height: 760,
-                alt: 'Version mobile de la page d\'accueil',
-                caption: 'Chaque page a été reprise et vérifiée en version mobile.',
-                span: 'half',
-            },
-        ],
+        gallery: [],
         links: { live: 'https://new.focus-defence.de/', github: null },
         featured: true,
         archived: false,
