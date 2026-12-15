@@ -1,14 +1,12 @@
 // Scène three.js du logo « R » (hero de la page À propos).
 // Module chargé à la demande, jamais côté serveur : voir HeroLogo3D.jsx.
 import {
-    ACESFilmicToneMapping,
+    NeutralToneMapping,
     Box3,
-    Color,
     DirectionalLight,
     Group,
     MathUtils,
     Mesh,
-    MeshStandardMaterial,
     PerspectiveCamera,
     PMREMGenerator,
     Scene,
@@ -23,12 +21,12 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const MAX_DPR = 1.75;
 const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
-export async function createLogoScene(container, { url, color = '#e9b44c', reducedMotion = false, onReady }) {
+export async function createLogoScene(container, { url, reducedMotion = false, onReady }) {
     const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = SRGBColorSpace;
-    renderer.toneMapping = ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMapping = NeutralToneMapping;
+    renderer.toneMappingExposure = 0.9;
     container.appendChild(renderer.domElement);
     Object.assign(renderer.domElement.style, { width: '100%', height: '100%', display: 'block' });
 
@@ -40,25 +38,24 @@ export async function createLogoScene(container, { url, color = '#e9b44c', reduc
     const pmrem = new PMREMGenerator(renderer);
     const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTexture;
-    const rim = new DirectionalLight(0xffe2a8, 2.4);
+    const rim = new DirectionalLight(0xffe2a8, 1.6);
     rim.position.set(-3, 2.5, -2);
     scene.add(rim);
-    const key = new DirectionalLight(0xffffff, 1.6);
-    key.position.set(2.5, 3, 4);
+    const key = new DirectionalLight(0xffffff, 1.7);
+    key.position.set(-3, 3.5, 3);
     scene.add(key);
 
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
     const gltf = await loader.loadAsync(url);
 
-    const material = new MeshStandardMaterial({
-        color: new Color(color),
-        metalness: 0.92,
-        roughness: 0.3,
-        envMapIntensity: 1.15,
-    });
+    // Matériau mat d'origine du GLB conservé (rugosité 0,9, reflets très faibles).
+    const materials = new Set();
     gltf.scene.traverse((o) => {
-        if (o instanceof Mesh) o.material = material;
+        if (o instanceof Mesh) {
+            materials.add(o.material);
+            o.material.envMapIntensity = 0.15;
+        }
     });
 
     // Centre et normalise la taille : hauteur 2.4 unités.
@@ -173,7 +170,7 @@ export async function createLogoScene(container, { url, color = '#e9b44c', reduc
         window.removeEventListener('pointermove', onPointer);
         window.removeEventListener('scroll', onScroll);
         gltf.scene.traverse((o) => o instanceof Mesh && o.geometry.dispose());
-        material.dispose();
+        materials.forEach((m) => m.dispose());
         envTexture.dispose();
         pmrem.dispose();
         renderer.dispose();
