@@ -2,13 +2,14 @@
 // Module chargé à la demande, jamais côté serveur : voir HeroLogo3D.jsx.
 import {
     NeutralToneMapping,
+    AmbientLight,
     Box3,
+    Color,
     DirectionalLight,
     Group,
     MathUtils,
     Mesh,
     PerspectiveCamera,
-    PMREMGenerator,
     Scene,
     SRGBColorSpace,
     Vector3,
@@ -16,9 +17,10 @@ import {
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const MAX_DPR = 1.75;
+const AMBIENT = 1.6;
+const BRAND = '#e9b44c'; // = --brand (globals.css)
 const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
 export async function createLogoScene(container, { url, reducedMotion = false, onReady }) {
@@ -34,14 +36,12 @@ export async function createLogoScene(container, { url, reducedMotion = false, o
     const camera = new PerspectiveCamera(30, 1, 0.1, 50);
     camera.position.set(0, 0, 7.2);
 
-    // Reflets doux (PBR) + une lumière de rebord chaude pour dessiner la silhouette.
-    const pmrem = new PMREMGenerator(renderer);
-    const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = envTexture;
-    const rim = new DirectionalLight(0xffe2a8, 1.6);
+    // Matière mate : pas d'environnement, juste ambiance + lumière principale + rebord.
+    const rim = new DirectionalLight(0xffffff, 0.5);
     rim.position.set(-3, 2.5, -2);
     scene.add(rim);
-    const key = new DirectionalLight(0xffffff, 1.7);
+    scene.add(new AmbientLight(0xffffff, AMBIENT));
+    const key = new DirectionalLight(0xffffff, 3.1);
     key.position.set(-3, 3.5, 3);
     scene.add(key);
 
@@ -54,7 +54,9 @@ export async function createLogoScene(container, { url, reducedMotion = false, o
     gltf.scene.traverse((o) => {
         if (o instanceof Mesh) {
             materials.add(o.material);
-            o.material.envMapIntensity = 0.15;
+            // Jaune de la marque exact : couleur imposée, sans tone mapping ni reflets d'environnement.
+            o.material.color = new Color(BRAND);
+            o.material.toneMapped = false;
         }
     });
 
@@ -171,8 +173,6 @@ export async function createLogoScene(container, { url, reducedMotion = false, o
         window.removeEventListener('scroll', onScroll);
         gltf.scene.traverse((o) => o instanceof Mesh && o.geometry.dispose());
         materials.forEach((m) => m.dispose());
-        envTexture.dispose();
-        pmrem.dispose();
         renderer.dispose();
         renderer.domElement.remove();
     };
