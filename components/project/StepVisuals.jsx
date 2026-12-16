@@ -6,6 +6,7 @@ import { useReducedMotion } from 'framer-motion';
 import DeviceFrame from './DeviceFrame';
 import { LOGO_PATH, LOGO_VIEWBOX } from '@/components/ui/Logo';
 import { Loop, Carousel, Pages, Components } from './story/GameVisuals';
+import { Chat, Gauge, Admin, Cms } from './story/ArkticVisuals';
 import styles from './StepVisuals.module.css';
 
 /* eslint-disable @next/next/no-img-element -- images décoratives de montage, tailles libres */
@@ -152,6 +153,10 @@ export default function StepVisual({ step, active, title }) {
     if (v?.type === 'loop') return <Loop active={active} steps={v.steps} />;
     if (v?.type === 'carousel') return <Carousel shots={v.shots} />;
     if (v?.type === 'pages') return <Pages active={active} {...v} />;
+    if (v?.type === 'chat') return <Chat active={active} messages={v.messages} />;
+    if (v?.type === 'gauge') return <Gauge active={active} shot={v.shot} max={v.max} />;
+    if (v?.type === 'admin') return <Admin active={active} rows={v.rows} />;
+    if (v?.type === 'cms') return <Cms active={active} before={v.before} after={v.after} place={v.place} />;
     if (v?.type === 'components') return <Components active={active} shot={v.shot} parts={v.parts} />;
     if (!step.media) return null;
     return (

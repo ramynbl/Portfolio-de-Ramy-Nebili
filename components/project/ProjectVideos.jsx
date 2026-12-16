@@ -38,6 +38,26 @@ function LiveSite({ url, type, title }) {
 }
 
 /**
+ * Une capture pleine page dans l'écran : elle défile lentement jusqu'en bas
+ * au survol, puis remonte. Sert quand le site n'est plus en ligne.
+ */
+function ScrollShot({ src, alt, type }) {
+    const [sw, sh] = DEVICES[type].screen;
+    const [shift, setShift] = useState(0);
+    return (
+        // eslint-disable-next-line @next/next/no-img-element -- capture pleine page dans un écran mis à l'échelle
+        <img
+            src={src}
+            alt={alt}
+            loading="lazy"
+            className={styles.scrollShot}
+            onLoad={(e) => setShift(Math.max(0, (e.currentTarget.naturalHeight * sw) / e.currentTarget.naturalWidth - sh))}
+            style={{ '--shift': `${-shift}px`, '--time': `${Math.max(3, shift / 320)}s` }}
+        />
+    );
+}
+
+/**
  * Un appareil avec le vrai site. Un voile transparent laisse la page défiler
  * normalement ; la bulle suit la souris, et un clic rend la main au site.
  */
@@ -81,9 +101,34 @@ function Device({ type, url, title, wide, label = 'Visiter le site ici' }) {
  * Sur téléphone (le défilement serait piégé dans l'écran) : une capture
  * fixe dans l'iPhone et un lien vers le site.
  */
-export default function ProjectVideos({ url, title, mobileShot, devices = ['macbook', 'iphone'], note = 'Cliquez sur un écran pour visiter le site ici' }) {
+export default function ProjectVideos({ url, title, mobileShot, shots, devices = ['macbook', 'iphone'], note = 'Cliquez sur un écran pour visiter le site ici' }) {
     const phoneOnly = devices.length === 1 && devices[0] === 'iphone';
     const wide = useWide();
+    if (shots) {
+        return (
+            <section className={`container ${styles.section}`} aria-label="Le site">
+                <div className={`${styles.stage} ${styles.shots}`}>
+                    <p className={styles.note}>
+                        <FiMousePointer aria-hidden="true" /> {note}
+                    </p>
+                    <Reveal className={styles.desktop}>
+                        <div className={styles.device}>
+                            <DeviceFrame type="macbook">
+                                <ScrollShot src={shots.macbook} alt={`${title}, la page d'accueil sur ordinateur`} type="macbook" />
+                            </DeviceFrame>
+                        </div>
+                    </Reveal>
+                    <Reveal delay={0.12} className={styles.mobileShots}>
+                        <div className={styles.device}>
+                            <DeviceFrame type="iphone">
+                                <ScrollShot src={shots.iphone} alt={`${title}, la page d'accueil sur téléphone`} type="iphone" />
+                            </DeviceFrame>
+                        </div>
+                    </Reveal>
+                </div>
+            </section>
+        );
+    }
     if (!url) return null;
 
     return (

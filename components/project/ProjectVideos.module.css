@@ -164,3 +164,41 @@
 @media (prefers-reduced-motion: reduce) {
     .bubble { transition: none; }
 }
+
+/* Site hors ligne : captures pleine page qui défilent dans les écrans */
+.mobileShots {
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.28));
+}
+
+.scrollShot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    transition: transform var(--time, 6s) cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@media (hover: hover) {
+    .shots .device:hover .scrollShot { transform: translateY(var(--shift)); }
+}
+
+/* Sans survol (tactile) : la capture défile toute seule, aller et retour */
+@media (hover: none) {
+    .scrollShot { animation: scroll-shot var(--time, 6s) cubic-bezier(0.45, 0, 0.55, 1) 1.5s infinite alternate; }
+}
+
+@keyframes scroll-shot {
+    to { transform: translateY(var(--shift)); }
+}
+
+@media (max-width: 768px) {
+    .mobileShots { width: min(64vw, 260px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scrollShot { transition: none; animation: none; }
+    .shots .device:hover .scrollShot { transform: none; }
+}
