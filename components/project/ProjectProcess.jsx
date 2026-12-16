@@ -29,6 +29,9 @@ const CELLS = Array.from({ length: COLS * ROWS }, (_, i) => {
  * et hors de l'écran. Swipe sur téléphone. Clavier : flèches, Début, Fin.
  * En mouvement réduit : pas de lecture automatique ni de balayage.
  */
+// Visuels animés une seule fois : eux seuls ont besoin du bouton Rejouer.
+const ONE_SHOT = new Set(['audit', 'pages', 'components', 'chat', 'gauge', 'admin', 'cms']);
+
 export default function ProjectProcess({ steps, title, heading = 'De l\'audit à la livraison' }) {
     const [active, setActive] = useState(0); // chip sélectionnée
     const [shown, setShown] = useState(0); // visuel affiché (change sous le balayage)
@@ -144,7 +147,7 @@ export default function ProjectProcess({ steps, title, heading = 'De l\'audit à
                         </div>
                     ))}
 
-                    {!reduce && (
+                    {!reduce && ONE_SHOT.has(steps[shown]?.visual?.type) && (
                         <button
                             type="button"
                             className={styles.replay}
