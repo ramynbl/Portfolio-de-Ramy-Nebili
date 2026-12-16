@@ -67,9 +67,11 @@ export default class ShowcaseRenderer {
     /**
      * @param {HTMLElement} container élément qui reçoit le canvas
      * @param {(HTMLImageElement|HTMLVideoElement)[]} sources un média par projet
-     * @param {{ trail: boolean }} options
+     * @param {{ trail: boolean, pointerTarget?: HTMLElement, fadeIn?: boolean }} options
+     *   pointerTarget : élément qui écoute la souris (par défaut le conteneur), utile quand
+     *   du texte est posé par-dessus ; fadeIn : canvas invisible tant que l'image n'est pas prête.
      */
-    constructor(container, sources, { trail = true } = {}) {
+    constructor(container, sources, { trail = true, pointerTarget = container, fadeIn = false } = {}) {
         this.container = container;
         this.sources = sources;
         this.trailEnabled = trail;
@@ -83,6 +85,11 @@ export default class ShowcaseRenderer {
         this.gl = this.renderer.gl;
         this.gl.clearColor(0, 0, 0, 1);
         this.gl.canvas.setAttribute('aria-hidden', 'true');
+        if (fadeIn) {
+            this.gl.canvas.style.opacity = '0';
+            this.gl.canvas.style.transition = 'opacity 0.4s ease';
+        }
+        this.fadeIn = fadeIn;
         container.appendChild(this.gl.canvas);
 
         this.textures = sources.map(
@@ -114,10 +121,21 @@ export default class ShowcaseRenderer {
         this.onResize = this.resize.bind(this);
         this.onMove = this.move.bind(this);
         window.addEventListener('resize', this.onResize);
-        if (trail) container.addEventListener('pointermove', this.onMove);
+        this.pointerTarget = pointerTarget;
+        if (trail) pointerTarget.addEventListener('pointermove', this.onMove);
         this.resize();
         this.loop = this.loop.bind(this);
         this.raf = requestAnimationFrame(this.loop);
+    }
+
+    /** Met le rendu en pause (hors écran) et le relance. */
+    pause() {
+        cancelAnimationFrame(this.raf);
+        this.raf = 0;
+    }
+
+    resume() {
+        if (!this.raf) this.raf = requestAnimationFrame(this.loop);
     }
 
     resize() {
@@ -197,8 +215,9 @@ export default class ShowcaseRenderer {
         const toIndex = this.animating ? this.target : this.current;
         // En quittant la page, React retire les médias juste avant l'arrêt du rendu : on saute cette image.
         if (!this.sources[fromIndex] || !this.sources[toIndex]) return;
-        this.syncTexture(fromIndex);
-        this.syncTexture(toIndex);
+        const fromReady = this.syncTexture(fromIndex);
+        const toReady = this.syncTexture(toIndex);
+        if (this.fadeIn && !(fromReady && toReady)) return;
 
         const u = this.program.uniforms;
         u.tFrom.value = this.textures[fromIndex];
@@ -219,12 +238,13 @@ export default class ShowcaseRenderer {
         }
 
         this.renderer.render({ scene: this.mesh });
+        if (this.fadeIn && this.gl.canvas.style.opacity === '0') this.gl.canvas.style.opacity = '1';
     }
 
     destroy() {
         cancelAnimationFrame(this.raf);
         window.removeEventListener('resize', this.onResize);
-        this.container.removeEventListener('pointermove', this.onMove);
+        this.pointerTarget.removeEventListener('pointermove', this.onMove);
         this.gl.getExtension('WEBGL_lose_context')?.loseContext();
         this.gl.canvas.remove();
     }

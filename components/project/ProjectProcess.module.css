@@ -1,0 +1,183 @@
+.process {
+    padding-bottom: 140px;
+}
+
+.heading {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4.4vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+}
+
+/* Onglets : défilent de côté sur petit écran */
+.tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 32px;
+    padding-bottom: 4px;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+    position: relative;
+    flex: none;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--bg-alt);
+    color: var(--text-2);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    isolation: isolate;
+}
+
+.tab:hover { color: var(--text); }
+.tab:active { transform: scale(0.97); }
+
+.tab:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.on { color: var(--on-brand); }
+.on:hover { color: var(--on-brand); }
+
+.mark {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--brand);
+}
+
+.panel {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 56px;
+    align-items: center;
+}
+
+.stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-alt);
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.layer {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+}
+
+.shown { visibility: visible; }
+
+/* Balayage pixelisé : les cases couvrent le visuel de bas en haut,
+   le visuel change dessous, puis elles se retirent dans le même ordre. */
+.pixels {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    pointer-events: none;
+}
+
+.pixels span {
+    background: var(--brand);
+    transform: scale(0);
+    animation: pixel 1000ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes pixel {
+    0% { transform: scale(0); }
+    35%, 65% { transform: scale(1.02); }
+    100% { transform: scale(0); }
+}
+
+/* Barre de progression de la lecture automatique, dans la chip active */
+.progress {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 7px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.55;
+    transform-origin: left;
+    animation-name: progress;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+}
+
+@keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.stepTitle {
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+}
+
+.stepBody {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+.stepBody strong { font-weight: 600; }
+
+.next {
+    margin-top: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--brand);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+.next:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+    .panel {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .process { padding-bottom: 96px; }
+
+    /* Les onglets touchent le bord de l'écran pour inviter à glisser */
+    .tabs {
+        margin-right: -20px;
+        padding-right: 20px;
+    }
+
+    .text { min-height: 11em; }
+}
+
+

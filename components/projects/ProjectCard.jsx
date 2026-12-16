@@ -69,10 +69,11 @@ export default function ProjectCard({ project, size = 'standard', priority = fal
             <Link
                 href={`/projects/${project.slug}`}
                 className={styles.link}
+                data-morph
             >
                 <motion.div ref={mediaRef} className={styles.media} variants={reveal}>
                     <motion.div className={styles.parallax} style={{ y: parallax }}>
-                        <motion.div className={styles.zoom} variants={settle}>
+                        <motion.div className={styles.zoom} variants={settle} data-morph-source>
                             <Image
                                 src={visual.src}
                                 alt={visual.alt}

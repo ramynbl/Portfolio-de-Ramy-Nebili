@@ -7,9 +7,9 @@ import styles from './PageTransition.module.css';
 
 const EASE_IN = 'cubic-bezier(0.65, 0, 0.35, 1)';
 const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
-const COVER_MS = 400;
-const REVEAL_MS = 520;
-const MIN_HOLD_MS = 220; // le temps que le R se dessine
+const COVER_MS = 550;
+const REVEAL_MS = 650;
+const MIN_HOLD_MS = 700; // le temps que le R se dessine puis se remplisse
 const MAX_WAIT_MS = 2500; // filet de sécurité si la page tarde
 
 /**
@@ -20,6 +20,11 @@ const MAX_WAIT_MS = 2500; // filet de sécurité si la page tarde
  * Sans effet pour les liens externes, les ancres de la page courante, les
  * clics avec modificateur, les retours arrière du navigateur et quand le
  * visiteur demande moins de mouvement : la navigation reste alors directe.
+ *
+ * Liens marqués `data-morph` (cartes projet) : pas de rideau. Le visuel de
+ * la carte (`data-morph-source`) grandit jusqu'au visuel plein écran de la
+ * page détail, avec l'API View Transitions du navigateur. Sans elle, le
+ * rideau prend le relais.
  */
 export default function PageTransition() {
     const router = useRouter();
@@ -82,6 +87,31 @@ export default function PageTransition() {
             busy.current = false;
         };
 
+        const morph = (link, href) => {
+            busy.current = true;
+            // Un seul élément peut porter le nom : on le retire du visuel
+            // plein écran de la page courante (lien « Projet suivant »).
+            document.querySelectorAll('[data-morph-hero]').forEach((el) => {
+                el.style.viewTransitionName = 'none';
+            });
+            const source = link.querySelector('[data-morph-source]');
+            if (source) source.style.viewTransitionName = 'project-visual';
+
+            const vt = document.startViewTransition(
+                () =>
+                    new Promise((resolve) => {
+                        arrived.current = resolve;
+                        setTimeout(resolve, MAX_WAIT_MS);
+                        router.push(href);
+                    })
+            );
+            vt.finished.finally(() => {
+                arrived.current = null;
+                if (source) source.style.viewTransitionName = '';
+                busy.current = false;
+            });
+        };
+
         const onClick = (e) => {
             if (e.defaultPrevented || e.button !== 0) return;
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -98,6 +128,10 @@ export default function PageTransition() {
             if (reduce.matches || busy.current) return;
 
             e.preventDefault();
+            if (link.dataset.morph !== undefined && !samePath && typeof document.startViewTransition === 'function') {
+                morph(link, url.pathname + url.search + url.hash);
+                return;
+            }
             play(url.pathname + url.search + url.hash, samePath);
         };
 

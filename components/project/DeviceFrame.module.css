@@ -1,0 +1,16 @@
+.box {
+    position: relative;
+    width: 100%;
+}
+
+.device {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+}
+
+.screen {
+    overflow: hidden;
+    isolation: isolate;
+}

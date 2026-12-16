@@ -1,0 +1,117 @@
+'use client';
+
+import { useState, useSyncExternalStore } from 'react';
+import { FiArrowUpRight, FiMousePointer } from 'react-icons/fi';
+import DeviceFrame, { DEVICES } from './DeviceFrame';
+import Reveal from './Reveal';
+import styles from './ProjectVideos.module.css';
+
+const WIDE = '(min-width: 769px)';
+const subscribe = (cb) => {
+    const mq = window.matchMedia(WIDE);
+    mq.addEventListener('change', cb);
+    return () => mq.removeEventListener('change', cb);
+};
+
+/** Vrai seulement sur grand écran, côté navigateur : les iframes ne se chargent pas sur téléphone. */
+function useWide() {
+    return useSyncExternalStore(subscribe, () => window.matchMedia(WIDE).matches, () => false);
+}
+
+/**
+ * Le vrai site dans l'écran : chargé à sa largeur réelle (1440 px pour
+ * l'ordinateur, 390 px pour le téléphone), puis réduit à la taille de l'écran.
+ */
+function LiveSite({ url, type, title }) {
+    const [sw, sh] = DEVICES[type].screen;
+    const width = type === 'macbook' ? 1440 : sw;
+    const k = sw / width;
+    return (
+        <iframe
+            src={url}
+            title={`${title}, le site en ligne sur ${type === 'macbook' ? 'ordinateur' : 'téléphone'}`}
+            loading="lazy"
+            className={styles.frame}
+            style={{ width, height: sh / k, transform: `scale(${k})` }}
+        />
+    );
+}
+
+/**
+ * Un appareil avec le vrai site. Un voile transparent laisse la page défiler
+ * normalement ; la bulle suit la souris, et un clic rend la main au site.
+ */
+function Device({ type, url, title, wide, label = 'Visiter le site ici' }) {
+    const [cursor, setCursor] = useState(null);
+    const [active, setActive] = useState(false);
+
+    return (
+        <div className={styles.device}>
+            <DeviceFrame type={type}>
+                {wide && <LiveSite url={url} type={type} title={title} />}
+            </DeviceFrame>
+            {!active && (
+                <button
+                    type="button"
+                    className={styles.open}
+                    onClick={() => setActive(true)}
+                    onPointerMove={(e) => {
+                        if (e.pointerType !== 'mouse') return;
+                        const r = e.currentTarget.getBoundingClientRect();
+                        setCursor({ x: e.clientX - r.left, y: e.clientY - r.top });
+                    }}
+                    onPointerLeave={() => setCursor(null)}
+                    aria-label={`${label}, sur ${type === 'macbook' ? 'ordinateur' : 'téléphone'}`}
+                >
+                    <span
+                        className={`${styles.bubble} ${cursor ? styles.follow : ''}`}
+                        style={cursor ? { transform: `translate(${cursor.x}px, ${cursor.y}px) translate(-50%, -50%)` } : undefined}
+                        aria-hidden="true"
+                    >
+                        {label}
+                    </span>
+                </button>
+            )}
+        </div>
+    );
+}
+
+/**
+ * Le site en ligne, dans un MacBook et un iPhone, à faire défiler.
+ * Sur téléphone (le défilement serait piégé dans l'écran) : une capture
+ * fixe dans l'iPhone et un lien vers le site.
+ */
+export default function ProjectVideos({ url, title, mobileShot, devices = ['macbook', 'iphone'], note = 'Cliquez sur un écran pour visiter le site ici' }) {
+    const phoneOnly = devices.length === 1 && devices[0] === 'iphone';
+    const wide = useWide();
+    if (!url) return null;
+
+    return (
+        <section className={`container ${styles.section}`} aria-label="Le site en ligne">
+            <div className={`${styles.stage} ${phoneOnly ? styles.phoneOnly : ''}`}>
+                <p className={styles.note}>
+                    <FiMousePointer aria-hidden="true" /> {note}
+                </p>
+                {devices.includes('macbook') && (
+                    <Reveal className={styles.desktop}>
+                        <Device type="macbook" url={url} title={title} wide={wide} />
+                    </Reveal>
+                )}
+                <Reveal delay={0.12} className={styles.mobile}>
+                    <Device type="iphone" url={url} title={title} wide={wide} label={phoneOnly ? 'Jouer ici' : undefined} />
+                </Reveal>
+                {mobileShot && (
+                    <div className={styles.still}>
+                        <DeviceFrame type="iphone">
+                            {/* eslint-disable-next-line @next/next/no-img-element -- capture dans un écran mis à l'échelle */}
+                            <img src={mobileShot} alt={`${title}, la page d'accueil sur téléphone`} className={styles.shot} loading="lazy" />
+                        </DeviceFrame>
+                    </div>
+                )}
+            </div>
+            <a className={styles.visit} href={url} target="_blank" rel="noopener noreferrer">
+                Visiter le site <FiArrowUpRight aria-hidden="true" />
+            </a>
+        </section>
+    );
+}

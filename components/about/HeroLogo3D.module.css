@@ -1,0 +1,29 @@
+/* Plein cadre : c'est la scène 3D qui place le R (droite, puis centre au scroll). */
+.stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.canvas {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.stage[data-state='ready'] .canvas {
+    opacity: 1;
+}
+
+/* Repli image, placé là où le R apparaît : au centre, au-dessus des boutons. */
+.poster {
+    position: absolute;
+    top: var(--header-height);
+    left: 50%;
+    width: min(80%, 560px);
+    height: 62%;
+    transform: translateX(-50%);
+    object-fit: contain;
+    padding: 16px;
+}

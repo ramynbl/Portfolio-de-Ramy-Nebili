@@ -2,8 +2,14 @@ import { notFound } from 'next/navigation';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ProjectHero from '@/components/project/ProjectHero';
-import ProjectGallery from '@/components/project/ProjectGallery';
-import ProjectNav from '@/components/project/ProjectNav';
+import ProjectFacts from '@/components/project/ProjectFacts';
+import ProjectChapters from '@/components/project/ProjectChapters';
+import ProjectVideos from '@/components/project/ProjectVideos';
+import ProjectProcess from '@/components/project/ProjectProcess';
+import ProjectOutcome from '@/components/project/ProjectOutcome';
+import ProjectNext from '@/components/project/ProjectNext';
+import ScrollProgress from '@/components/project/ScrollProgress';
+import ProjectStory from '@/components/project/story/ProjectStory';
 import { getProjectBySlug, getProjectSlugs, getAdjacentProjects, getSiteSettings } from '@/lib/content';
 import { plainText } from '@/components/ui/RichText';
 
@@ -39,17 +45,33 @@ export default async function ProjectPage({ params }) {
     const project = await getProjectBySlug(slug);
     if (!project) notFound();
 
-    const { prev, next } = await getAdjacentProjects(slug);
+    const { next } = await getAdjacentProjects(slug);
 
     return (
         <>
             <Header />
             <main id="contenu">
-                <ProjectHero project={project} />
-                <ProjectGallery project={project} />
-                <ProjectNav prev={prev} next={next} />
+                <ProjectHero key={project.slug} project={project} />
+                <ProjectFacts project={project} />
+                {project.story ? (
+                    <ProjectStory project={project} />
+                ) : (
+                    <>
+                        {project.live && <ProjectVideos url={project.links?.live} title={project.title} mobileShot={project.live.mobileShot} />}
+                        {project.process?.length ? (
+                            <>
+                                <ProjectProcess steps={project.process} title={project.title} />
+                                <ProjectOutcome challenges={project.challenges} result={project.result} />
+                            </>
+                        ) : (
+                            <ProjectChapters project={project} />
+                        )}
+                    </>
+                )}
+                <ProjectNext project={next} />
             </main>
             <Footer />
+            <ScrollProgress />
         </>
     );
 }

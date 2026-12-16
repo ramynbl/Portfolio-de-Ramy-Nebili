@@ -3,12 +3,35 @@ import { getSiteSettings, getProfile } from '@/lib/content';
 import { LOGO_PATH, LOGO_VIEWBOX } from '@/components/ui/Logo';
 
 // Image de partage (LinkedIn, Slack, iMessage), générée au build.
-export const alt = 'Ramy Nebili, chef de projet digital';
+// Aplat or, grand R noir qui déborde en bas à droite (même place que dans le menu mobile).
+export const alt = 'Ramy Nebili, chef de projet digital, produit et IA';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
+const INK = '#0c0c0c';
+const GOLD = '#e9b44c';
+
+// Satori ne lit ni le woff2 ni les polices de next/font : on récupère le TTF de Google Fonts.
+// Si le réseau manque au build, l'image sort avec la police par défaut plutôt que d'échouer.
+async function loadFont(family, weight) {
+    try {
+        const css = await fetch(`https://fonts.googleapis.com/css2?family=${family}:wght@${weight}`).then((r) => r.text());
+        const url = css.match(/src: url\((.+?)\) format\('(?:truetype|opentype)'\)/)?.[1];
+        if (!url) return null;
+        return { name: family.replace(/\+/g, ' '), data: await fetch(url).then((r) => r.arrayBuffer()), weight, style: 'normal' };
+    } catch {
+        return null;
+    }
+}
+
 export default async function OpenGraphImage() {
-    const [site, profile] = await Promise.all([getSiteSettings(), getProfile()]);
+    const [site, profile, lexend, dmSans] = await Promise.all([
+        getSiteSettings(),
+        getProfile(),
+        loadFont('Lexend', 600),
+        loadFont('DM+Sans', 400),
+    ]);
+    const fonts = [lexend, dmSans].filter(Boolean);
 
     return new ImageResponse(
         (
@@ -18,50 +41,50 @@ export default async function OpenGraphImage() {
                     height: '100%',
                     display: 'flex',
                     flexDirection: 'column',
-                    justifyContent: 'space-between',
+                    position: 'relative',
                     padding: 72,
-                    background: '#0c0c0c',
-                    color: '#fff',
-                    fontFamily: 'sans-serif',
+                    background: GOLD,
+                    color: INK,
+                    fontFamily: 'DM Sans',
                 }}
             >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontSize: 36, fontWeight: 700 }}>
-                    <svg width="56" height="55" viewBox={LOGO_VIEWBOX} fill="#e9b44c">
-                        <path d={LOGO_PATH} />
-                        <circle cx="1090.017" cy="964.767" r="91.914" />
-                    </svg>
-                    {profile.fullName}
+                <svg
+                    width="640"
+                    height="629"
+                    viewBox={LOGO_VIEWBOX}
+                    fill={INK}
+                    style={{ position: 'absolute', right: -150, bottom: -110 }}
+                >
+                    <path d={LOGO_PATH} />
+                    <circle cx="1090.017" cy="964.767" r="91.914" />
+                </svg>
+
+                <div style={{ display: 'flex', fontFamily: 'Lexend', fontSize: 30, fontWeight: 600 }}>{profile.fullName}</div>
+
+                <div
+                    style={{
+                        display: 'flex',
+                        marginTop: 96,
+                        maxWidth: 720,
+                        fontFamily: 'Lexend',
+                        fontSize: 76,
+                        fontWeight: 600,
+                        lineHeight: 1,
+                        letterSpacing: -2.6,
+                    }}
+                >
+                    Votre web, de l’idée à la mise en ligne.
+                </div>
+                <div style={{ display: 'flex', marginTop: 26, fontSize: 30, color: 'rgba(12,12,12,0.75)' }}>
+                    Chef de projet digital, produit et IA
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-                    <div
-                        style={{
-                            display: 'flex',
-                            alignSelf: 'flex-start',
-                            padding: '10px 22px',
-                            borderRadius: 999,
-                            border: '1px solid rgba(255,255,255,0.25)',
-                            background: 'rgba(255,255,255,0.06)',
-                            fontSize: 26,
-                            color: 'rgba(255,255,255,0.9)',
-                        }}
-                    >
-                        Chef de projet digital, produit et IA · Disponible immédiatement
-                    </div>
-                    <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, maxWidth: 1000 }}>
-                        Votre web, de l’idée à la mise en ligne.
-                    </div>
-                    <div style={{ fontSize: 29, color: 'rgba(255,255,255,0.7)', lineHeight: 1.4, maxWidth: 980 }}>
-                        Gestion de projet · Produit · UX · IA
-                    </div>
-                </div>
-
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 26, color: 'rgba(255,255,255,0.55)' }}>
-                    <span>{site.url.replace(/^https?:\/\//, '')}</span>
-                    <span>{profile.location}</span>
+                <div style={{ display: 'flex', alignItems: 'center', position: 'absolute', left: 72, bottom: 64, fontSize: 24 }}>
+                    <div style={{ width: 14, height: 14, borderRadius: 7, background: INK, marginRight: 14 }} />
+                    Disponible immédiatement · {site.url.replace(/^https?:\/\//, '')}
                 </div>
             </div>
         ),
-        { ...size }
+        { ...size, ...(fonts.length ? { fonts } : {}) }
     );
 }

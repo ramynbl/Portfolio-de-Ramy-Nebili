@@ -1,0 +1,166 @@
+.section {
+    padding-bottom: 140px;
+}
+
+/* Plateau teinté : les appareils posés dessus, l'iPhone devant le MacBook */
+.stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(150px, 17vw, 240px);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: end;
+    padding: clamp(32px, 5vw, 72px) clamp(24px, 5vw, 80px) clamp(28px, 4vw, 56px);
+    border-radius: 24px;
+    background: var(--bg-alt);
+}
+
+.stage { position: relative; }
+
+/* Un seul téléphone (app mobile) : centré, plus grand */
+.phoneOnly {
+    grid-template-columns: clamp(240px, 24vw, 320px);
+    justify-content: center;
+    padding-top: clamp(72px, 7vw, 104px);
+}
+
+/* Mention en haut de la carte */
+.note {
+    position: absolute;
+    top: clamp(14px, 2vw, 24px);
+    left: clamp(16px, 2.4vw, 32px);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.note svg { color: var(--brand); }
+
+.desktop {
+    position: relative;
+    z-index: 1;
+}
+
+.mobile {
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.28));
+}
+
+.device {
+    position: relative;
+}
+
+.shot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.still { display: none; }
+
+.frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    transform-origin: 0 0;
+    background: #fff;
+}
+
+/* Tout l'appareil est cliquable ; la bulle suit la souris */
+.open {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: none;
+}
+
+.open:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 6px;
+    border-radius: 16px;
+}
+
+.bubble {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--on-brand);
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.6;
+    transition: opacity 0.2s ease, scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.follow {
+    opacity: 1;
+    scale: 1;
+}
+
+/* Sans souris (clavier), la bulle reste au centre quand le bouton a le focus */
+.open:focus-visible .bubble:not(.follow) {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    scale: 1;
+}
+
+.visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-top: 16px;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.visit:hover { color: var(--brand); }
+
+.visit:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .section { padding-bottom: 96px; }
+
+    .stage {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 40px 24px;
+    }
+
+    .desktop,
+    .mobile,
+    .note { display: none; }
+
+    .still {
+        display: block;
+        width: min(64vw, 260px);
+        filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.28));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bubble { transition: none; }
+}

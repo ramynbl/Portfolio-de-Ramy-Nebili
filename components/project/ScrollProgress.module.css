@@ -1,0 +1,19 @@
+.track {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    height: 4px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--text) 22%, transparent);
+    pointer-events: none;
+}
+
+.fill {
+    position: absolute;
+    inset: 0;
+    background: var(--brand);
+    transform-origin: 0 50%;
+}
+
