@@ -44,7 +44,7 @@ export function Words({ text, delay = 0, stagger = 0.055, immediate = false }) {
             <span style={srOnly}>{text}</span>
             {words.map((w, i) => (
                 <span key={i} aria-hidden="true">
-                    <span style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'bottom', paddingBottom: '0.14em', marginBottom: '-0.14em' }}>
+                    <span style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'bottom', padding: '0.22em 0.08em 0.32em', margin: '-0.22em -0.08em -0.32em' }}>
                         <motion.span
                             style={{ display: 'inline-block', willChange: 'transform' }}
                             variants={{ hidden: { y: '115%', rotate: 3 }, show: { y: '0%', rotate: 0 } }}
