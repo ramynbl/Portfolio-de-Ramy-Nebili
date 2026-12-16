@@ -1,0 +1,343 @@
+/* Visuels d'étape d'Arktic, aux couleurs du site : bleu nuit, bleu ciel, blanc. */
+.chat,
+.gauge,
+.admin,
+.cms {
+    --navy: #0b3a8c;
+    --sky: #1e88d6;
+    --ice: #eaf2fb;
+    position: absolute;
+    inset: 0;
+    background: var(--ice);
+    color: var(--navy);
+    font-size: clamp(11px, 1.05vw, 15px);
+}
+
+.shot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+/* --- Le problème : la conversation de groupe --- */
+.chat {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 6%;
+    padding: 0 8%;
+}
+
+.thread {
+    position: relative;
+    height: 84%;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, #000 22%);
+}
+
+.threadInner {
+    display: grid;
+    gap: 10px;
+    padding-top: 40%;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bubble {
+    justify-self: start;
+    max-width: 82%;
+    margin: 0;
+    padding: 0.7em 1em;
+    border-radius: 18px 18px 18px 4px;
+    background: #fff;
+    color: #1d2b44;
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mine {
+    justify-self: end;
+    border-radius: 18px 18px 4px 18px;
+    background: var(--sky);
+    color: #fff;
+}
+
+.in {
+    opacity: 1;
+    transform: none;
+}
+
+.tally {
+    display: grid;
+    gap: 4px;
+}
+
+.tallyLabel { font-weight: 600; }
+
+.tallyValue {
+    font-family: var(--font-heading);
+    font-size: clamp(56px, 8vw, 120px);
+    font-weight: 700;
+    line-height: 0.9;
+}
+
+.tallyNote { opacity: 0.75; }
+
+/* --- L'inscription : la jauge --- */
+.gauge {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 8%;
+    padding: 5% 9%;
+}
+
+.phone {
+    height: 100%;
+    aspect-ratio: 428 / 868;
+}
+
+.meter {
+    display: grid;
+    gap: 10px;
+}
+
+.meterLabel { font-weight: 600; }
+
+.meterValue {
+    font-family: var(--font-heading);
+    font-size: clamp(48px, 7vw, 104px);
+    font-weight: 700;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+}
+
+.bar {
+    height: 12px;
+    border-radius: 99px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: var(--sky);
+    transform-origin: left;
+    transition: transform 0.15s linear;
+}
+
+.full {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    padding: 0.45em 1em;
+    border-radius: 99px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fullOn {
+    opacity: 1;
+    transform: none;
+}
+
+/* --- L'admin --- */
+.admin {
+    display: grid;
+    place-items: center;
+    padding: 6%;
+}
+
+.panel {
+    width: 100%;
+    padding: 4% 4.5%;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.panelHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4%;
+    font-size: 1.25em;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    font-size: 0.72em;
+}
+
+.btn,
+.btnGhost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.55em 1em;
+    border-radius: 99px;
+    font-weight: 600;
+    transition: transform 0.15s ease;
+}
+
+.btn { background: var(--navy); color: #fff; }
+.btnGhost { background: var(--ice); }
+.pressed { transform: scale(0.92); }
+
+.row {
+    display: grid;
+    grid-template-columns: 1.6em 1fr 1.4fr 1fr;
+    align-items: center;
+    gap: 4%;
+    padding: 0.7em 0;
+    border-top: 1px solid #e3ebf5;
+}
+
+.rowHead {
+    border-top: 0;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.check {
+    display: grid;
+    place-items: center;
+    width: 1.3em;
+    height: 1.3em;
+    border-radius: 5px;
+    background: var(--ice);
+    color: #fff;
+    transition: background 0.2s ease;
+}
+
+.checked { background: var(--sky); }
+
+/* Données anonymisées : des barres floues à la place des noms */
+.blur {
+    height: 0.75em;
+    border-radius: 99px;
+    background: #c9d8ec;
+    filter: blur(1.5px);
+}
+
+.file {
+    position: absolute;
+    right: 7%;
+    bottom: 8%;
+    padding: 0.6em 1em;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* --- Le contenu à jour --- */
+.cms {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 4%;
+    padding: 0 7%;
+}
+
+.editor,
+.site {
+    display: grid;
+    gap: 10px;
+    padding: 9% 8%;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.editor { background: #101112; color: #fff; }
+
+.editorLabel { font-weight: 600; opacity: 0.7; }
+
+.field {
+    min-height: 2.6em;
+    padding: 0.7em 0.9em;
+    border-radius: 8px;
+    background: #23262a;
+    font-weight: 500;
+}
+
+.caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: currentColor;
+    animation: blink 0.8s steps(1) infinite;
+}
+
+.publish {
+    justify-self: start;
+    padding: 0.5em 1.1em;
+    border-radius: 8px;
+    background: #2276fc;
+    font-weight: 600;
+    transition: transform 0.15s ease;
+}
+
+.arrow {
+    width: 36px;
+    height: 3px;
+    background: var(--navy);
+    position: relative;
+}
+
+.arrow::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    top: -5px;
+    border: 6.5px solid transparent;
+    border-left: 9px solid var(--navy);
+    border-right: 0;
+}
+
+.siteTitle {
+    font-family: var(--font-heading);
+    font-size: 1.35em;
+    font-weight: 700;
+}
+
+.siteLine { opacity: 0.75; }
+
+.siteDate {
+    font-weight: 700;
+    color: var(--sky);
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@media (max-width: 600px) {
+    .chat,
+    .gauge,
+    .cms { padding: 0 5%; gap: 5%; }
+    .tallyNote { display: none; }
+    .row span:nth-child(4),
+    .rowHead span:nth-child(4) { display: none; }
+    .row { grid-template-columns: 1.6em 1fr 1.4fr; }
+    .actions .btnGhost { display: none; }
+    .arrow { width: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bubble,
+    .threadInner,
+    .full,
+    .bar span { transition: none; }
+    .caret { animation: none; }
+}

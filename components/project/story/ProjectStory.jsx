@@ -189,6 +189,7 @@ export default function ProjectStory({ project }) {
                     url={project.links?.live}
                     title={project.title}
                     mobileShot={project.live.mobileShot}
+                    shots={project.live.shots}
                     devices={project.live.devices}
                     note={project.live.note}
                 />

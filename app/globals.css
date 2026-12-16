@@ -113,6 +113,16 @@ html:has([data-pinned]) body {
     overflow-x: clip;
 }
 
+/* Pendant le loader ou la transition, le logo de la barre attend que celui qui vole arrive. */
+html[data-loader] [data-loader-logo] {
+    opacity: 0;
+}
+
+/* La transition se range sur le carré du hero : il doit déjà être entier. */
+html[data-loader='transit'] [data-loader-panel] {
+    clip-path: none !important;
+}
+
 /* Conteneur de défilement de la page. Framer Motion mesure les offsets de
    useScroll par rapport à lui et avertit s'il est en position statique. */
 html {

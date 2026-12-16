@@ -8,6 +8,7 @@ import Contact from "@/components/sections/Contact";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import Loader from "@/components/layout/Loader";
 import { getProfile, getProjects, getSkills } from "@/lib/content";
 
 export default async function Home() {
@@ -20,6 +21,7 @@ export default async function Home() {
 
     return (
         <>
+            <Loader />
             <Header />
             <main id="contenu">
                 <div id="home">

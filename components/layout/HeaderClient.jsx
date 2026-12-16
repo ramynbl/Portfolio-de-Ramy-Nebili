@@ -105,7 +105,7 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
                         transition={{ duration: 0.2 }}
                         className={`container ${styles.navContainer}`}
                     >
-                        <Link href="/" className={styles.logo} aria-label="Accueil"><Logo className={styles.logoMark} /></Link>
+                        <Link href="/" className={styles.logo} aria-label="Accueil" data-loader-logo=""><Logo className={styles.logoMark} /></Link>
 
                         <nav className={styles.desktopNav} aria-label="Navigation principale">
                             <ul className={styles.navList}>

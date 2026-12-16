@@ -1,0 +1,48 @@
+/* Loader de première arrivée (voir Loader.jsx). Invisible sauf si <html data-loader="play">. */
+.loader {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2100; /* au-dessus de la navbar et du rideau de transition */
+}
+
+:global(html[data-loader='play']) .loader {
+    display: block;
+}
+
+.veil {
+    position: absolute;
+    inset: 0;
+    background: var(--brand);
+}
+
+.mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(160px, 21vw, 300px);
+    aspect-ratio: 1160 / 1140;
+    margin-top: calc(clamp(160px, 21vw, 300px) / -2);
+    margin-left: calc(clamp(160px, 21vw, 300px) / -2);
+    overflow: visible;
+    color: var(--on-brand);
+    transform-origin: 0 0;
+}
+
+/* État de départ : tout est caché tant que l'animation n'a pas commencé. */
+.letter {
+    fill: currentColor;
+    fill-opacity: 0;
+    stroke: currentColor;
+    stroke-width: 28;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.dot {
+    fill: currentColor;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}

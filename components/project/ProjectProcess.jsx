@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { FiRotateCcw } from 'react-icons/fi';
 import RichText from '../ui/RichText';
 import Reveal from './Reveal';
 import StepVisual from './StepVisuals';
@@ -32,6 +33,7 @@ export default function ProjectProcess({ steps, title, heading = 'De l\'audit à
     const [active, setActive] = useState(0); // chip sélectionnée
     const [shown, setShown] = useState(0); // visuel affiché (change sous le balayage)
     const [wipe, setWipe] = useState(0); // relance l'animation des cases
+    const [replay, setReplay] = useState(0); // relance le visuel affiché
     const [hover, setHover] = useState(false);
     const [inView, setInView] = useState(false);
     const section = useRef(null);
@@ -138,9 +140,21 @@ export default function ProjectProcess({ steps, title, heading = 'De l\'audit à
                 >
                     {steps.map((s, i) => (
                         <div key={s.step} className={`${styles.layer} ${i === shown ? styles.shown : ''}`} aria-hidden={i !== shown}>
-                            <StepVisual step={s} active={i === shown && inView} title={title} />
+                            <StepVisual key={i === shown ? replay : 'idle'} step={s} active={i === shown && inView} title={title} />
                         </div>
                     ))}
+
+                    {!reduce && (
+                        <button
+                            type="button"
+                            className={styles.replay}
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onPointerUp={(e) => e.stopPropagation()}
+                            onClick={() => setReplay((r) => r + 1)}
+                        >
+                            <FiRotateCcw aria-hidden="true" /> Rejouer
+                        </button>
+                    )}
 
                     {!reduce && wipe > 0 && (
                         <div key={wipe} className={styles.pixels} aria-hidden="true">
