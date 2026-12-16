@@ -42,7 +42,7 @@ export const projects = [
         category: 'Mission freelance',
         tagline: 'Refonte complète d\'un site d\'executive search, de l\'audit à la mise en ligne.',
         summary:
-            'Audit de l\'existant, refonte graphique et **design system** sur Figma, prototype validé par le client, puis intégration du nouveau site avec un **CMS** pour qu\'il publie ses contenus sans développeur. Site **bilingue** allemand et anglais, 24 pages.',
+            '**Audit de l\'existant**, **refonte graphique** et **design system** sur Figma, prototype validé par le client, puis intégration du nouveau site avec un **CMS** pour qu\'il publie ses contenus sans développeur. Site **bilingue** allemand et anglais, 24 pages.',
         role: 'Audit UX/UI, direction artistique, intégration, relation client',
         services: ['Audit UX/UI', 'Refonte graphique', 'Design system', 'Prototypage', 'Intégration', 'CMS'],
         duration: 'Plus de 3 mois',
@@ -102,11 +102,13 @@ export const projects = [
         year: '2026',
         kind: 'school',
         category: 'Projet école',
+        duration: 'Hackathon de 72 h',
+        team: 'Groupe de 5',
         tagline: 'Rendre Wikipédia aussi addictif qu\'un jeu.',
         summary:
-            'Comment donner envie de lire une encyclopédie ? En empruntant les codes du jeu vidéo. **Direction artistique**, **gamification** et **sound design** pour transformer une navigation documentaire en parcours qu\'on a envie de finir.',
-        role: 'Direction artistique, UI design, intégration',
-        services: ['Direction artistique', 'UI design', 'Gamification', 'Intégration'],
+            'Un hackathon de 72 h et un brief : « Et si Wikipédia était un jeu ? ». J\'ai porté la **direction artistique**, le **concept de jeu** et la **gamification**, et participé au **développement React**. Le projet a obtenu la **meilleure note de la promo**.',
+        role: 'Direction artistique, design, concept de jeu et gamification, développement',
+        services: ['Direction artistique', 'UI design', 'Gamification', 'Développement'],
         sections: [],
         tools: ['Figma', 'Illustrator', 'Next.js', 'React', 'CSS Modules', 'Zustand', 'Framer Motion'],
         cover: { type: 'video', src: '/image/wiki-learn.mp4', poster: null, alt: 'Aperçu animé de Wiki.Learn' },
@@ -115,6 +117,109 @@ export const projects = [
         thumbnail: { src: '/image/wiki-learn-mobile.webp', alt: 'Wiki.Learn' },
         gallery: [],
         links: { live: 'https://wiki-learn.vercel.app/', github: 'https://github.com/ramynbl/wiki-learn' },
+        // App mobile : on joue au vrai jeu dans un iPhone, sur la page.
+        live: { devices: ['iphone'], note: 'Cliquez sur l\'écran pour jouer ici', mobileShot: '/projects/wiki-learn/ecran-accueil.webp' },
+        // Récit sur mesure (composant ProjectStory) à la place de la séquence audit > livraison.
+        process: [
+            {
+                step: 'Concept',
+                body: 'Une boucle courte, jouable en quelques minutes : choisir un thème, lire cinq cartes de cours, répondre au quiz, gagner des pages, remporter un livre. **Une erreur fait recommencer la question**, jusqu\'à trouver.',
+                visual: {
+                    type: 'loop',
+                    steps: [
+                        { label: 'Choisir un thème', shot: '/projects/wiki-learn/ecran-themes.webp' },
+                        { label: 'Lire cinq cartes', shot: '/projects/wiki-learn/ecran-cours-1.webp' },
+                        { label: 'Répondre au quiz', shot: '/projects/wiki-learn/ecran-quiz-bonne.webp' },
+                        { label: 'Gagner des pages', shot: '/projects/wiki-learn/ecran-pages.webp' },
+                        { label: 'Remporter un livre', shot: '/projects/wiki-learn/ecran-livre.webp' },
+                    ],
+                },
+            },
+            {
+                step: 'Design',
+                body: 'À partir de la DA, **Mina et Juliana ont décliné les écrans** : le cours en cartes, le quiz en quatre réponses, les écrans de victoire. Faites défiler pour les voir.',
+                visual: {
+                    type: 'carousel',
+                    shots: [
+                        { src: '/projects/wiki-learn/ecran-intro.webp', alt: 'Intro en pixel art dans une bibliothèque', caption: 'L\'intro' },
+                        { src: '/projects/wiki-learn/ecran-themes.webp', alt: 'Choix du thème', caption: 'Les thèmes' },
+                        { src: '/projects/wiki-learn/ecran-cours-3.webp', alt: 'Carte de cours sur l\'effet spaghetti', caption: 'Une carte de cours' },
+                        { src: '/projects/wiki-learn/ecran-quiz.webp', alt: 'Question du quiz', caption: 'La question' },
+                        { src: '/projects/wiki-learn/ecran-quiz-erreur.webp', alt: 'Mauvaise réponse en rouge', caption: 'Une erreur : on recommence' },
+                        { src: '/projects/wiki-learn/ecran-quiz-bonne.webp', alt: 'Bonne réponse en vert', caption: 'La bonne réponse' },
+                        { src: '/projects/wiki-learn/ecran-livre.webp', alt: 'Livre remporté', caption: 'Le livre remporté' },
+                        { src: '/projects/wiki-learn/ecran-fin.webp', alt: 'Fin de la leçon', caption: 'La fin de la leçon' },
+                    ],
+                },
+            },
+            {
+                step: 'Gamification',
+                body: 'Des **pages au lieu de points** : c\'est l\'XP du jeu. On en gagne à chaque leçon réussie, et au bout d\'un certain nombre on remporte un livre, l\'équivalent d\'un niveau. La boucle tourne pendant la partie, sans sauvegarde pour l\'instant.',
+                visual: {
+                    type: 'pages',
+                    page: '/projects/wiki-learn/icone-pages.webp',
+                    book: '/projects/wiki-learn/icone-livre.webp',
+                    burst: '/projects/wiki-learn/explosion.webp',
+                    counter: '+5 pages, un livre de plus',
+                },
+            },
+            {
+                step: 'Développement',
+                body: 'Une app **React**, imposée par le brief, avec Zustand pour l\'état de la partie et Framer Motion pour les animations. Chaque écran est découpé en composants réutilisables, comme ici celui du quiz.',
+                visual: {
+                    type: 'components',
+                    shot: '/projects/wiki-learn/ecran-quiz.webp',
+                    parts: [
+                        { name: 'ProgressBar', role: 'L\'avancée dans la leçon', box: [14, 94, 362, 28] },
+                        { name: 'Quiz', role: 'La question et son image', box: [16, 132, 358, 190] },
+                        { name: 'AnswerButton', role: 'Quatre réponses, en vert ou en rouge au clic', box: [18, 389, 354, 414] },
+                    ],
+                },
+            },
+        ],
+        challenges: '**72 heures** pour un jeu complet, à cinq. La gamification est arrivée tard dans le code, et personne n\'a pu tester l\'app avec de vrais joueurs. Avec du recul, je brancherais aussi l\'API Wikipédia dès le début.',
+        result: '**La meilleure note de la promo**, avec les félicitations. Un jeu jouable de bout en bout et en ligne, sans sauvegarde pour l\'instant.',
+        story: {
+            processHeading: 'Du brief au jeu',
+            art: {
+                title: 'Cartoon, pour dédramatiser',
+                body: 'Contours épais, beige papier, icônes rondes et une Terre qui sourit en mascotte : le ton d\'un jeu mobile, loin de l\'image austère d\'une encyclopédie. L\'intro passe en pixel art dans une bibliothèque, l\'accueil dans l\'espace. **J\'ai créé le logo et la direction artistique**, Mina et Juliana ont décliné les écrans.',
+                palette: [
+                    { name: 'Papier', hex: '#e6d5c3' },
+                    { name: 'Carte', hex: '#f7efe3' },
+                    { name: 'Encre', hex: '#141414' },
+                    { name: 'Ciel', hex: '#7cc0ee' },
+                    { name: 'Bonne réponse', hex: '#8fce7f' },
+                    { name: 'Erreur', hex: '#e05252' },
+                ],
+                phones: [
+                    { src: '/projects/wiki-learn/ecran-intro.webp', alt: 'Intro en pixel art dans une bibliothèque', label: 'L\'intro' },
+                    { src: '/projects/wiki-learn/ecran-accueil.webp', alt: 'Accueil de Wiki.Learn dans l\'espace', label: 'L\'accueil' },
+                    { src: '/projects/wiki-learn/ecran-cours-2.webp', alt: 'Carte de cours au style cartoon', label: 'Le jeu' },
+                ],
+                mascot: '/projects/wiki-learn/mascotte.webp',
+            },
+            roadmap: {
+                title: 'La suite, conçue mais pas encore codée',
+                body: 'Pensé pendant les 72 h, pas encore développé. Il manque aussi **un compte**, pour garder ses pages d\'une partie à l\'autre.',
+                items: [
+                    { kind: 'streak', title: 'Série de jours', text: 'Un compteur de jours d\'affilée, pour revenir chaque jour.', big: '5', small: 'jours d\'affilée' },
+                    { kind: 'badges', title: 'Badges et trophées', text: 'Des récompenses à collectionner au fil des livres.', icon: '/projects/wiki-learn/icone-livre.webp' },
+                    { kind: 'duel', title: 'Défis et classement', text: 'Un défi du jour, des quiz entre amis et un classement.', icon: '/projects/wiki-learn/mascotte.webp', small: 'Défi du jour' },
+                    { kind: 'wiki', title: 'Wikipédia en direct', text: 'Des cours tirés des vrais articles grâce à l\'API, au-delà des données préparées.', small: 'Nouveau cours' },
+                ],
+            },
+            team: {
+                title: 'L\'équipe',
+                members: [
+                    { name: 'Ramy', role: 'Direction artistique, design, stratégie, gamification, développement', me: true },
+                    { name: 'Mina', role: 'Design' },
+                    { name: 'Juliana', role: 'Design' },
+                    { name: 'Noé', role: 'Chef de groupe, son' },
+                    { name: 'Douglas', role: 'Écriture des cours et de l\'interface' },
+                ],
+            },
+        },
         featured: true,
         archived: false,
         order: 10,

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useReducedMotion } from 'framer-motion';
 import DeviceFrame from './DeviceFrame';
 import { LOGO_PATH, LOGO_VIEWBOX } from '@/components/ui/Logo';
+import { Loop, Carousel, Pages, Components } from './story/GameVisuals';
 import styles from './StepVisuals.module.css';
 
 /* eslint-disable @next/next/no-img-element -- images décoratives de montage, tailles libres */
@@ -148,6 +149,10 @@ export default function StepVisual({ step, active, title }) {
     if (v?.type === 'prototype') return <Prototype src={v.src} />;
     if (v?.type === 'integration') return <Integration before={v.before} after={v.after} />;
     if (v?.type === 'delivery') return <Delivery src={v.src} text={v.text} />;
+    if (v?.type === 'loop') return <Loop active={active} steps={v.steps} />;
+    if (v?.type === 'carousel') return <Carousel shots={v.shots} />;
+    if (v?.type === 'pages') return <Pages active={active} {...v} />;
+    if (v?.type === 'components') return <Components active={active} shot={v.shot} parts={v.parts} />;
     if (!step.media) return null;
     return (
         <Image

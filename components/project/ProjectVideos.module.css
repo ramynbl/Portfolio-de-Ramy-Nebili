@@ -15,6 +15,13 @@
 
 .stage { position: relative; }
 
+/* Un seul téléphone (app mobile) : centré, plus grand */
+.phoneOnly {
+    grid-template-columns: clamp(240px, 24vw, 320px);
+    justify-content: center;
+    padding-top: clamp(72px, 7vw, 104px);
+}
+
 /* Mention en haut de la carte */
 .note {
     position: absolute;

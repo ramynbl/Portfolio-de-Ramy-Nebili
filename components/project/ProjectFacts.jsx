@@ -1,5 +1,6 @@
 import { FiArrowUpRight } from 'react-icons/fi';
 import { FaGithub } from 'react-icons/fa';
+import Credits from './Credits';
 import MarkedSummary from './MarkedSummary';
 import Reveal from './Reveal';
 import styles from './Project.module.css';
@@ -33,7 +34,7 @@ export default function ProjectFacts({ project }) {
                 <Reveal delay={0.08}>
                     <MarkedSummary text={project.summary} />
                 </Reveal>
-                {(live || github) && (
+                {(live || github || project.story?.team) && (
                     <Reveal delay={0.16} className={styles.links}>
                         {live && (
                             <a href={live} target="_blank" rel="noopener noreferrer" className={`${styles.cta} ${styles.ctaPrimary}`}>
@@ -45,6 +46,7 @@ export default function ProjectFacts({ project }) {
                                 <FaGithub aria-hidden="true" /> Code source
                             </a>
                         )}
+                        {project.story?.team && <Credits team={project.story.team} className={styles.cta} />}
                     </Reveal>
                 )}
             </div>

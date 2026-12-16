@@ -9,6 +9,7 @@ import ProjectProcess from '@/components/project/ProjectProcess';
 import ProjectOutcome from '@/components/project/ProjectOutcome';
 import ProjectNext from '@/components/project/ProjectNext';
 import ScrollProgress from '@/components/project/ScrollProgress';
+import ProjectStory from '@/components/project/story/ProjectStory';
 import { getProjectBySlug, getProjectSlugs, getAdjacentProjects, getSiteSettings } from '@/lib/content';
 import { plainText } from '@/components/ui/RichText';
 
@@ -52,14 +53,20 @@ export default async function ProjectPage({ params }) {
             <main id="contenu">
                 <ProjectHero key={project.slug} project={project} />
                 <ProjectFacts project={project} />
-                {project.live && <ProjectVideos url={project.links?.live} title={project.title} mobileShot={project.live.mobileShot} />}
-                {project.process?.length ? (
-                    <>
-                        <ProjectProcess steps={project.process} title={project.title} />
-                        <ProjectOutcome challenges={project.challenges} result={project.result} />
-                    </>
+                {project.story ? (
+                    <ProjectStory project={project} />
                 ) : (
-                    <ProjectChapters project={project} />
+                    <>
+                        {project.live && <ProjectVideos url={project.links?.live} title={project.title} mobileShot={project.live.mobileShot} />}
+                        {project.process?.length ? (
+                            <>
+                                <ProjectProcess steps={project.process} title={project.title} />
+                                <ProjectOutcome challenges={project.challenges} result={project.result} />
+                            </>
+                        ) : (
+                            <ProjectChapters project={project} />
+                        )}
+                    </>
                 )}
                 <ProjectNext project={next} />
             </main>

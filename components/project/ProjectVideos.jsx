@@ -41,7 +41,7 @@ function LiveSite({ url, type, title }) {
  * Un appareil avec le vrai site. Un voile transparent laisse la page défiler
  * normalement ; la bulle suit la souris, et un clic rend la main au site.
  */
-function Device({ type, url, title, wide }) {
+function Device({ type, url, title, wide, label = 'Visiter le site ici' }) {
     const [cursor, setCursor] = useState(null);
     const [active, setActive] = useState(false);
 
@@ -61,14 +61,14 @@ function Device({ type, url, title, wide }) {
                         setCursor({ x: e.clientX - r.left, y: e.clientY - r.top });
                     }}
                     onPointerLeave={() => setCursor(null)}
-                    aria-label={`Visiter le site ici, sur ${type === 'macbook' ? 'ordinateur' : 'téléphone'}`}
+                    aria-label={`${label}, sur ${type === 'macbook' ? 'ordinateur' : 'téléphone'}`}
                 >
                     <span
                         className={`${styles.bubble} ${cursor ? styles.follow : ''}`}
                         style={cursor ? { transform: `translate(${cursor.x}px, ${cursor.y}px) translate(-50%, -50%)` } : undefined}
                         aria-hidden="true"
                     >
-                        Visiter le site ici
+                        {label}
                     </span>
                 </button>
             )}
@@ -81,21 +81,24 @@ function Device({ type, url, title, wide }) {
  * Sur téléphone (le défilement serait piégé dans l'écran) : une capture
  * fixe dans l'iPhone et un lien vers le site.
  */
-export default function ProjectVideos({ url, title, mobileShot }) {
+export default function ProjectVideos({ url, title, mobileShot, devices = ['macbook', 'iphone'], note = 'Cliquez sur un écran pour visiter le site ici' }) {
+    const phoneOnly = devices.length === 1 && devices[0] === 'iphone';
     const wide = useWide();
     if (!url) return null;
 
     return (
         <section className={`container ${styles.section}`} aria-label="Le site en ligne">
-            <div className={styles.stage}>
+            <div className={`${styles.stage} ${phoneOnly ? styles.phoneOnly : ''}`}>
                 <p className={styles.note}>
-                    <FiMousePointer aria-hidden="true" /> Cliquez sur un écran pour visiter le site ici
+                    <FiMousePointer aria-hidden="true" /> {note}
                 </p>
-                <Reveal className={styles.desktop}>
-                    <Device type="macbook" url={url} title={title} wide={wide} />
-                </Reveal>
+                {devices.includes('macbook') && (
+                    <Reveal className={styles.desktop}>
+                        <Device type="macbook" url={url} title={title} wide={wide} />
+                    </Reveal>
+                )}
                 <Reveal delay={0.12} className={styles.mobile}>
-                    <Device type="iphone" url={url} title={title} wide={wide} />
+                    <Device type="iphone" url={url} title={title} wide={wide} label={phoneOnly ? 'Jouer ici' : undefined} />
                 </Reveal>
                 {mobileShot && (
                     <div className={styles.still}>

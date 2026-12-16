@@ -28,7 +28,7 @@ const CELLS = Array.from({ length: COLS * ROWS }, (_, i) => {
  * et hors de l'écran. Swipe sur téléphone. Clavier : flèches, Début, Fin.
  * En mouvement réduit : pas de lecture automatique ni de balayage.
  */
-export default function ProjectProcess({ steps, title }) {
+export default function ProjectProcess({ steps, title, heading = 'De l\'audit à la livraison' }) {
     const [active, setActive] = useState(0); // chip sélectionnée
     const [shown, setShown] = useState(0); // visuel affiché (change sous le balayage)
     const [wipe, setWipe] = useState(0); // relance l'animation des cases
@@ -85,7 +85,7 @@ export default function ProjectProcess({ steps, title }) {
             onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHover(false)}
         >
             <Reveal as="h2" className={styles.heading}>
-                <span id="parcours">De l&apos;audit à la livraison</span>
+                <span id="parcours">{heading}</span>
             </Reveal>
 
             <Reveal delay={0.08}>
