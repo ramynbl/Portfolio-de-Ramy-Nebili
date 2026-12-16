@@ -11,6 +11,11 @@
     overflow: hidden;
 }
 
+/* Le R se tourne au doigt à l'horizontale, la page défile à la verticale. */
+.sticky[data-play] {
+    touch-action: pan-y pinch-zoom;
+}
+
 /* Mouvement réduit : pas d'épinglage. */
 .static {
     height: auto;

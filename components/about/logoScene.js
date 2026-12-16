@@ -105,6 +105,60 @@ export async function createLogoScene(container, { url, progressRef, reducedMoti
         pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
     };
 
+    // ---- Jouer avec le R : glisser pour le tourner, toucher pour un tour complet ----
+    // Ce décalage s'ajoute à l'animation de scroll et revient à zéro dès qu'on défile,
+    // le scénario reste donc intact.
+    const area = container.closest('[data-play]');
+    const drag = { id: null, x: 0, y: 0, t: 0, travel: 0, yaw: 0, pitch: 0, speed: 0, releasedAt: 0, popAt: -1000 };
+
+    const overLogo = (e) => {
+        const rect = container.getBoundingClientRect();
+        const c = root.position.clone().project(camera);
+        const x = rect.left + ((c.x + 1) / 2) * rect.width;
+        const y = rect.top + ((1 - c.y) / 2) * rect.height;
+        const radius = ((1.3 * root.scale.x) / halfH) * (rect.height / 2);
+        return Math.hypot(e.clientX - x, e.clientY - y) < radius;
+    };
+    const onDown = (e) => {
+        if (drag.id !== null || e.button > 0 || e.target.closest('a, button') || !overLogo(e)) return;
+        Object.assign(drag, { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, travel: 0, speed: 0 });
+        if (e.pointerType === 'mouse') {
+            e.preventDefault(); // pas de sélection de texte pendant qu'on tourne
+            area.style.cursor = 'grabbing';
+        }
+        area.setPointerCapture(e.pointerId);
+    };
+    const onDrag = (e) => {
+        if (drag.id === null) {
+            if (e.pointerType === 'mouse') area.style.cursor = overLogo(e) && !e.target.closest('a, button') ? 'grab' : '';
+            return;
+        }
+        if (e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.x;
+        const dy = e.clientY - drag.y;
+        const dt = Math.max((e.timeStamp - drag.t) / 1000, 0.008);
+        drag.yaw += dx * 0.012;
+        // Au doigt, le geste vertical reste réservé au défilement de la page.
+        if (e.pointerType !== 'touch') drag.pitch = MathUtils.clamp(drag.pitch + dy * 0.008, -0.9, 0.9);
+        drag.speed = MathUtils.clamp((dx * 0.012) / dt, -20, 20);
+        drag.travel += Math.hypot(dx, dy);
+        Object.assign(drag, { x: e.clientX, y: e.clientY, t: e.timeStamp });
+    };
+    const onRelease = (e) => {
+        if (e.pointerId !== drag.id) return;
+        drag.id = null;
+        drag.releasedAt = performance.now();
+        if (e.type === 'pointerup' && drag.travel < 6) {
+            drag.speed = Math.PI * 6; // avec l'amortissement ci-dessous : un tour exactement
+            drag.popAt = drag.releasedAt;
+        } else if (e.timeStamp - drag.t > 80) {
+            drag.speed = 0; // arrêté avant de lâcher : pas d'élan
+        }
+        area.style.cursor = '';
+    };
+    const events = { pointerdown: onDown, pointermove: onDrag, pointerup: onRelease, pointercancel: onRelease };
+    if (area) Object.entries(events).forEach(([type, fn]) => area.addEventListener(type, fn));
+
     // ---- Boucle, en pause hors écran ou onglet masqué ----
     let visible = true;
     let running = false;
@@ -135,12 +189,27 @@ export async function createLogoScene(container, { url, progressRef, reducedMoti
         const endX = narrow ? 0 : halfW * 0.59;
         const endY = narrow ? -halfH * 0.46 : -halfH * 0.07;
         const endS = narrow ? 0.72 : 0.82;
+        // Élan après le geste, puis retour face à l'écran (vite si on défile, sinon après 2,5 s).
+        if (drag.id === null) {
+            const scrolling = Math.abs(target - p) > 0.002;
+            drag.yaw += drag.speed * dt;
+            drag.speed *= Math.exp(-dt * 3);
+            if (scrolling || (now - drag.releasedAt > 2500 && Math.abs(drag.speed) < 0.2)) {
+                const back = 1 - Math.exp(-dt * (scrolling ? 8 : 2));
+                const home = Math.round(drag.yaw / (Math.PI * 2)) * Math.PI * 2;
+                drag.yaw += (home - drag.yaw) * back;
+                drag.pitch -= drag.pitch * back;
+                drag.speed = 0;
+            }
+        }
+        const pop = 1 + 0.08 * Math.sin(Math.min((now - drag.popAt) / 350, 1) * Math.PI);
+
         const idle = reducedMotion ? 0 : t;
-        root.rotation.y = (1 - intro) * -Math.PI * 1.6 + Math.sin(idle * 0.45) * 0.22 + pointer.x * 0.5 + m * Math.PI * 2;
-        root.rotation.x = pointer.y * 0.22 - Math.sin(m * Math.PI) * 0.15;
+        root.rotation.y = (1 - intro) * -Math.PI * 1.6 + Math.sin(idle * 0.45) * 0.22 + pointer.x * 0.5 + m * Math.PI * 2 + drag.yaw;
+        root.rotation.x = pointer.y * 0.22 - Math.sin(m * Math.PI) * 0.15 + drag.pitch;
         root.position.x = MathUtils.lerp(0, endX, m);
         root.position.y = MathUtils.lerp(startY, endY, m) + Math.sin(idle * 0.9) * 0.06;
-        const s = (0.55 + 0.45 * intro) * MathUtils.lerp(startS, endS, m);
+        const s = (0.55 + 0.45 * intro) * MathUtils.lerp(startS, endS, m) * pop;
         root.scale.setScalar(s);
 
         renderer.render(scene, camera);
@@ -182,6 +251,10 @@ export async function createLogoScene(container, { url, progressRef, reducedMoti
         ro.disconnect();
         document.removeEventListener('visibilitychange', onVisibility);
         window.removeEventListener('pointermove', onPointer);
+        if (area) {
+            Object.entries(events).forEach(([type, fn]) => area.removeEventListener(type, fn));
+            area.style.cursor = '';
+        }
             gltf.scene.traverse((o) => o instanceof Mesh && o.geometry.dispose());
         materials.forEach((m) => m.dispose());
         renderer.dispose();

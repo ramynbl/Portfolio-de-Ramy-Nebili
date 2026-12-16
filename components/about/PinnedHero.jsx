@@ -135,7 +135,7 @@ export default function PinnedHero({ title, lead, cv }) {
 
     return (
         <section ref={wrap} className={styles.wrap}>
-            <div className={styles.sticky}>
+            <div className={styles.sticky} data-play>
                 <HeroLogo3D progressRef={progressRef} onFail={() => setFailed(true)} />
 
                 <motion.div className={styles.intro} style={{ opacity: introOpacity, y: introY }} inert={left}>
