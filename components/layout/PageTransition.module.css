@@ -19,10 +19,29 @@
     will-change: transform;
 }
 
+/* Même R au même endroit, en couleur de marque : quand le rideau se retire,
+   la partie du R qu'il quitte passe du noir à l'ocre. */
+.ghost {
+    position: fixed;
+    inset: 0;
+    z-index: 1999; /* au-dessus de la navbar, sous le rideau */
+    display: grid;
+    place-items: center;
+    color: var(--brand);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.ghost[data-active] {
+    visibility: visible;
+}
+
 .mark {
     width: clamp(72px, 12vw, 132px);
     height: auto;
+    aspect-ratio: 1160 / 1140;
     overflow: visible;
+    transform-origin: 0 0;
 }
 
 .letter {

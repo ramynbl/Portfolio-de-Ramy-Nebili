@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { LOGO_PATH, LOGO_VIEWBOX } from '@/components/ui/Logo';
-import { LOADER_DONE, isLoaderPlaying } from '@/lib/loader';
+import { endLoader, flyTo, insetTo, isLoaderPlaying } from '@/lib/loader';
 import styles from './Loader.module.css';
 
 const EASE_MOVE = 'cubic-bezier(0.65, 0, 0.35, 1)';
@@ -37,8 +37,7 @@ export default function Loader() {
         const finish = () => {
             if (!isLoaderPlaying()) return;
             clearTimeout(timer);
-            document.documentElement.removeAttribute('data-loader');
-            window.dispatchEvent(new Event(LOADER_DONE));
+            endLoader();
         };
 
         // 1. Le R se dessine puis se remplit.
@@ -81,17 +80,13 @@ export default function Loader() {
             const target = logo.getBoundingClientRect();
             const from = mark.current.getBoundingClientRect();
             const { clientWidth: w, clientHeight: h } = root.current;
-            const inset = [to.top, w - to.right, h - to.bottom, to.left].map((v) => `${Math.max(v, 0)}px`);
 
-            run(veil.current, [{ clipPath: 'inset(0px 0px 0px 0px)' }, { clipPath: `inset(${inset.join(' ')})` }],
+            run(veil.current, [{ clipPath: 'inset(0px 0px 0px 0px)' }, { clipPath: insetTo(to, w, h) }],
                 { duration: MOVE_MS, easing: EASE_MOVE });
             const brand = getComputedStyle(document.documentElement).getPropertyValue('--brand').trim();
             const flight = run(mark.current, [
                 { transform: 'translate(0, 0) scale(1)', color: getComputedStyle(mark.current).color },
-                {
-                    transform: `translate(${target.left - from.left}px, ${target.top - from.top}px) scale(${target.width / from.width})`,
-                    color: brand,
-                },
+                { transform: flyTo(from, target), color: brand },
             ], { duration: MOVE_MS, easing: EASE_MOVE });
             flight.finished.then(finish, () => {});
         };

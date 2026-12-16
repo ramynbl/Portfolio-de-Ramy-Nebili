@@ -4,7 +4,7 @@ import { useRef, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { isLoaderPlaying, subscribeLoader } from '@/lib/loader';
+import { isHeroWaiting, subscribeLoader } from '@/lib/loader';
 import styles from './Hero.module.css';
 
 // Courbe de sortie exponentielle : départ franc, arrivée très douce.
@@ -18,8 +18,8 @@ const EASE_OUT = [0.22, 1, 0.36, 1];
 export default function Hero({ hero, photo, name }) {
     const sectionRef = useRef(null);
     const reduce = useReducedMotion();
-    // Pendant le loader, le texte et le portrait attendent : ils entrent quand il se range.
-    const waiting = useSyncExternalStore(subscribeLoader, isLoaderPlaying, () => false);
+    // Pendant le loader ou la transition, le texte et le portrait attendent que l'aplat se range.
+    const waiting = useSyncExternalStore(subscribeLoader, isHeroWaiting, () => false);
 
     // Parallaxe légère : le portrait glisse moins vite que la page.
     const { scrollYProgress } = useScroll({
