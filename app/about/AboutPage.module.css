@@ -1,87 +1,9 @@
 .main {
     background: var(--bg);
     color: var(--text);
-    overflow: hidden;
+    /* clip (et non hidden) : garde le hero épinglé en position: sticky. */
+    overflow: clip;
 }
-
-/* --- Ouverture : même construction que le hero de l'accueil --- */
-.hero {
-    position: relative;
-    min-height: min(100dvh, 980px);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: var(--header-height);
-    padding-left: var(--content-left);
-}
-
-.heroContent {
-    align-self: center;
-    min-width: 0;
-    max-width: min(1100px, 54vw);
-    padding: 56px 56px 72px 0;
-}
-
-.title {
-    font-size: clamp(2.35rem, 4.5vw, 4.6rem);
-    font-weight: 800;
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-    margin-bottom: 28px;
-}
-
-.lead {
-    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
-    line-height: 1.5;
-    color: var(--text-2);
-    margin-bottom: 36px;
-}
-
-.ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 15px 28px;
-    border: 1px solid var(--brand);
-    border-radius: var(--radius-pill);
-    font-weight: 600;
-    transition: background-color 0.25s ease, border-color 0.25s ease,
-        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.btn:active {
-    transform: scale(0.97);
-}
-
-.btnPrimary {
-    background: var(--brand);
-    color: var(--on-brand);
-}
-
-.btnPrimary:hover {
-    background: var(--brand-hover);
-    border-color: var(--brand-hover);
-}
-
-.btnSecondary {
-    border-color: var(--border-strong);
-}
-
-.btnSecondary:hover {
-    border-color: var(--text);
-}
-
-/* Portrait détouré sur l'aplat : la tête dépasse, comme dans le hero. */
-
-
-
 
 /* --- Titres de section --- */
 .heading {
@@ -225,20 +147,6 @@
 }
 
 @media (max-width: 900px) {
-    .heroContent {
-        max-width: none;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        min-height: 0;
-        padding-right: 0;
-    }
-
-    .heroContent {
-        padding: 56px var(--content-right) 24px 0;
-    }
-
 
     .search {
         grid-template-columns: 1fr;
@@ -246,8 +154,3 @@
     }
 }
 
-@media (max-width: 480px) {
-    .btn {
-        flex: 1 1 100%;
-    }
-}

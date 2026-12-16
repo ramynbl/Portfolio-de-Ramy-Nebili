@@ -1,0 +1,194 @@
+.wrap {
+    position: relative;
+    height: 360vh;
+}
+
+.sticky {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    min-height: 560px;
+    overflow: hidden;
+}
+
+/* Mouvement réduit : pas d'épinglage. */
+.static {
+    height: auto;
+}
+
+.static .sticky {
+    position: relative;
+    height: min(100dvh, 980px);
+}
+
+.copy {
+    position: absolute;
+    top: 0;
+    left: var(--content-left);
+    bottom: 0;
+    width: min(1100px, 54vw);
+    padding-top: var(--header-height);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.copy > * {
+    pointer-events: auto;
+}
+
+.title {
+    font-size: clamp(2.35rem, 4.5vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    margin-bottom: 28px;
+}
+
+.lead {
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    line-height: 1.5;
+    color: var(--text-2);
+    margin-bottom: 36px;
+}
+
+.lead > span {
+    display: inline;
+}
+
+.ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border: 1px solid var(--brand);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    transition: background-color 0.25s ease, border-color 0.25s ease,
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btnPrimary {
+    background: var(--brand);
+    color: var(--on-brand);
+}
+
+.btnPrimary:hover {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+}
+
+.btnSecondary {
+    border-color: var(--border-strong);
+    background: rgba(var(--bg-rgb), 0.55);
+}
+
+.btnSecondary:hover {
+    border-color: var(--text);
+}
+
+/* Scène finale : boutons en bas, sur le R centré. */
+.final {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(32px, 9vh, 90px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 0 20px;
+}
+
+.final .ctas {
+    justify-content: center;
+}
+
+.avail {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--text-2);
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 0 0 rgba(233, 180, 76, 0.6);
+    animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+    to {
+        box-shadow: 0 0 0 12px rgba(233, 180, 76, 0);
+    }
+}
+
+.hint {
+    position: absolute;
+    left: var(--content-left);
+    bottom: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dot {
+        animation: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .copy {
+        left: 0;
+        right: 0;
+        width: auto;
+        padding: calc(var(--header-height) + 16px) var(--content-right) 0 var(--content-right);
+        justify-content: flex-start;
+    }
+
+    .title {
+        font-size: clamp(2rem, 8.4vw, 2.8rem);
+        margin-bottom: 18px;
+    }
+
+    .lead {
+        margin-bottom: 24px;
+    }
+
+    .hint {
+        left: var(--content-right);
+    }
+
+    .static .sticky {
+        height: auto;
+        min-height: 100dvh;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn {
+        flex: 1 1 100%;
+    }
+}

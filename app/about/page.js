@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { FiArrowRight, FiDownload } from 'react-icons/fi';
+import { FiArrowRight } from 'react-icons/fi';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import CareerPlan from '@/components/about/CareerPlan';
-import HeroLogo3D from '@/components/about/HeroLogo3D';
-import { Words, Fade, PersonalLines } from '@/components/about/TextFx';
+import PinnedHero from '@/components/about/PinnedHero';
+import { Words, PersonalLines } from '@/components/about/TextFx';
 import { getProfile } from '@/lib/content';
 import styles from './AboutPage.module.css';
 
@@ -32,25 +32,9 @@ export default async function AboutPage() {
     return (
         <>
             <Header />
-            <main id="contenu" className={styles.main}>
+            <main id="contenu" className={styles.main} data-pinned>
                 {/* ---------- Ouverture ---------- */}
-                <section className={styles.hero}>
-                    <div className={styles.heroContent}>
-                        <h1 className={styles.title}><Words text={aboutPage.title} immediate delay={0.15} /></h1>
-                        <Fade as="p" immediate delay={0.7} className={styles.lead}>{aboutPage.lead}</Fade>
-                        <Fade immediate delay={0.95} className={styles.ctas}>
-                            {cv && (
-                                <a href={cv.file} download className={`${styles.btn} ${styles.btnPrimary}`}>
-                                    Télécharger mon CV <FiDownload aria-hidden="true" />
-                                </a>
-                            )}
-                            <Link href="/contact" className={`${styles.btn} ${styles.btnSecondary}`}>
-                                Me contacter
-                            </Link>
-                        </Fade>
-                    </div>
-                    <HeroLogo3D />
-                </section>
+                <PinnedHero title={aboutPage.title} lead={aboutPage.lead} cv={cv?.file} />
 
                 {/* ---------- Parcours ---------- */}
                 <section className={styles.path} aria-labelledby="parcours">

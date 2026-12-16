@@ -21,9 +21,14 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 const MAX_DPR = 1.75;
 const AMBIENT = 1.6;
 const BRAND = '#e9b44c'; // = --brand (globals.css)
+const smooth = (a, b, x) => {
+    const t = MathUtils.clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+};
 const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
-export async function createLogoScene(container, { url, reducedMotion = false, onReady }) {
+// progressRef.current : avancement 0 à 1 du hero épinglé (écrit par PinnedHero au scroll).
+export async function createLogoScene(container, { url, progressRef, reducedMotion = false, onReady }) {
     const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = SRGBColorSpace;
@@ -74,6 +79,9 @@ export async function createLogoScene(container, { url, reducedMotion = false, o
     scene.add(root);
 
     // ---- Taille, DPR plafonné ----
+    let halfH = 1;
+    let halfW = 1;
+    let narrow = false;
     function resize() {
         const w = container.clientWidth || 1;
         const h = container.clientHeight || 1;
@@ -83,21 +91,18 @@ export async function createLogoScene(container, { url, reducedMotion = false, o
         // Garde le R entier quand la zone devient étroite.
         camera.position.z = camera.aspect < 0.9 ? 7.2 / Math.max(camera.aspect, 0.55) * 0.9 : 7.2;
         camera.updateProjectionMatrix();
+        halfH = Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+        halfW = halfH * camera.aspect;
+        narrow = camera.aspect < 0.9;
         needsRender = true;
     }
 
     // ---- Entrées : souris (ou inclinaison douce) et scroll ----
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    let scrollP = 0;
     let scrollSmooth = 0;
     const onPointer = (e) => {
         pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
         pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
-    };
-    const onScroll = () => {
-        const h = container.parentElement?.clientHeight || window.innerHeight;
-        scrollP = MathUtils.clamp(window.scrollY / h, 0, 1);
-        needsRender = true;
     };
 
     // ---- Boucle, en pause hors écran ou onglet masqué ----
@@ -120,13 +125,23 @@ export async function createLogoScene(container, { url, reducedMotion = false, o
         const k = 1 - Math.exp(-dt * 4);
         pointer.x += (pointer.tx - pointer.x) * k;
         pointer.y += (pointer.ty - pointer.y) * k;
-        scrollSmooth += (scrollP - scrollSmooth) * (1 - Math.exp(-dt * 5));
+        const target = reducedMotion ? 0 : MathUtils.clamp(progressRef?.current ?? 0, 0, 1);
+        scrollSmooth += (target - scrollSmooth) * (1 - Math.exp(-dt * 6));
+        const p = scrollSmooth;
+        // Le R quitte sa place (droite, ou bas sur mobile) vers le centre, en grossissant.
+        const m = smooth(0.4, 0.8, p);
+        const baseX = narrow ? 0 : halfW * 0.55;
+        const baseY = narrow ? -halfH * 0.38 : -halfH * 0.09;
+        const baseS = narrow ? 0.85 : 0.92;
+        const endS = narrow ? 1.1 : 0.85;
+        const endY = halfH * 0.13;
 
         const idle = reducedMotion ? 0 : t;
-        root.rotation.y = (1 - intro) * -Math.PI * 1.6 + Math.sin(idle * 0.45) * 0.22 + pointer.x * 0.5 + scrollSmooth * Math.PI * 1.1;
-        root.rotation.x = pointer.y * 0.22 - scrollSmooth * 0.2;
-        root.position.y = Math.sin(idle * 0.9) * 0.06 - scrollSmooth * 0.5;
-        const s = (0.55 + 0.45 * intro) * (1 - scrollSmooth * 0.3);
+        root.rotation.y = (1 - intro) * -Math.PI * 1.6 + Math.sin(idle * 0.45) * 0.22 + pointer.x * 0.5 + p * Math.PI * 2;
+        root.rotation.x = pointer.y * 0.22 - Math.sin(p * Math.PI) * 0.15;
+        root.position.x = MathUtils.lerp(baseX, 0, m);
+        root.position.y = MathUtils.lerp(baseY, endY, m) + Math.sin(idle * 0.9) * 0.06;
+        const s = (0.55 + 0.45 * intro) * MathUtils.lerp(baseS, endS, m);
         root.scale.setScalar(s);
 
         renderer.render(scene, camera);
@@ -158,9 +173,7 @@ export async function createLogoScene(container, { url, reducedMotion = false, o
     const onVisibility = () => (document.hidden ? stop() : start());
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('pointermove', onPointer, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
     resize();
-    onScroll();
     start();
     onReady?.();
 
@@ -170,8 +183,7 @@ export async function createLogoScene(container, { url, reducedMotion = false, o
         ro.disconnect();
         document.removeEventListener('visibilitychange', onVisibility);
         window.removeEventListener('pointermove', onPointer);
-        window.removeEventListener('scroll', onScroll);
-        gltf.scene.traverse((o) => o instanceof Mesh && o.geometry.dispose());
+            gltf.scene.traverse((o) => o instanceof Mesh && o.geometry.dispose());
         materials.forEach((m) => m.dispose());
         renderer.dispose();
         renderer.domElement.remove();

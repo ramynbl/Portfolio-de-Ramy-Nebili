@@ -21,7 +21,7 @@ const staticOnly = () =>
     Boolean(navigator.connection?.saveData) ||
     !canUseWebGL();
 
-export default function HeroLogo3D() {
+export default function HeroLogo3D({ progressRef }) {
     const box = useRef(null);
     const [loadState, setState] = useState('loading'); // loading | ready | fallback
     const forceStatic = useSyncExternalStore(noop, staticOnly, () => false);
@@ -35,6 +35,7 @@ export default function HeroLogo3D() {
             .then(({ createLogoScene }) =>
                 createLogoScene(box.current, {
                     url: '/models/logo-r-gold.glb',
+                    progressRef,
                     onReady: () => !cancelled && setState('ready'),
                 })
             )
@@ -47,7 +48,7 @@ export default function HeroLogo3D() {
             cancelled = true;
             dispose?.();
         };
-    }, [forceStatic]);
+    }, [forceStatic, progressRef]);
 
     return (
         <div className={styles.stage} aria-hidden="true" data-state={state}>

@@ -106,6 +106,13 @@ body {
     color: var(--text);
 }
 
+/* Page avec section épinglée (position: sticky) : overflow-x: hidden sur html/body en ferait
+   le conteneur de défilement et empêcherait l'épinglage. clip coupe pareil, sans conteneur. */
+html:has([data-pinned]),
+html:has([data-pinned]) body {
+    overflow-x: clip;
+}
+
 /* Conteneur de défilement de la page. Framer Motion mesure les offsets de
    useScroll par rapport à lui et avertit s'il est en position statique. */
 html {

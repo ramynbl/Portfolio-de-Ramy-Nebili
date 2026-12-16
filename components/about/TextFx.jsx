@@ -12,7 +12,7 @@ const subscribe = (cb) => {
     mq.addEventListener('change', cb);
     return () => mq.removeEventListener('change', cb);
 };
-function useReduce() {
+export function useReduce() {
     return useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => false);
 }
 
