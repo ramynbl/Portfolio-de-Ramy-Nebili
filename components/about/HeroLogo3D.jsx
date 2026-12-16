@@ -21,11 +21,21 @@ const staticOnly = () =>
     Boolean(navigator.connection?.saveData) ||
     !canUseWebGL();
 
-export default function HeroLogo3D({ progressRef }) {
+// Vrai quand la 3D ne doit pas tourner (faux au rendu serveur).
+export function useStaticOnly() {
+    return useSyncExternalStore(noop, staticOnly, () => false);
+}
+
+export default function HeroLogo3D({ progressRef, onFail }) {
     const box = useRef(null);
+    const failRef = useRef(onFail);
     const [loadState, setState] = useState('loading'); // loading | ready | fallback
-    const forceStatic = useSyncExternalStore(noop, staticOnly, () => false);
+    const forceStatic = useStaticOnly();
     const state = forceStatic ? 'fallback' : loadState;
+
+    useEffect(() => {
+        failRef.current = onFail;
+    });
 
     useEffect(() => {
         if (forceStatic) return;
@@ -43,7 +53,11 @@ export default function HeroLogo3D({ progressRef }) {
                 if (cancelled) d?.();
                 else dispose = d;
             })
-            .catch(() => !cancelled && setState('fallback'));
+            .catch(() => {
+                if (cancelled) return;
+                setState('fallback');
+                failRef.current?.();
+            });
         return () => {
             cancelled = true;
             dispose?.();

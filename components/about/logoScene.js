@@ -128,20 +128,19 @@ export async function createLogoScene(container, { url, progressRef, reducedMoti
         const target = reducedMotion ? 0 : MathUtils.clamp(progressRef?.current ?? 0, 0, 1);
         scrollSmooth += (target - scrollSmooth) * (1 - Math.exp(-dt * 6));
         const p = scrollSmooth;
-        // Le R quitte sa place (droite, ou bas sur mobile) vers le centre, en grossissant.
-        const m = smooth(0.4, 0.8, p);
-        const baseX = narrow ? 0 : halfW * 0.55;
-        const baseY = narrow ? -halfH * 0.38 : -halfH * 0.09;
-        const baseS = narrow ? 0.85 : 0.92;
-        const endS = narrow ? 1.1 : 0.85;
-        const endY = halfH * 0.13;
-
+        // Temps 1 : au centre, au-dessus des boutons. Temps 2 : sur le côté (en bas sur mobile).
+        const m = smooth(0.06, 0.36, p);
+        const startY = narrow ? halfH * 0.14 : halfH * 0.1;
+        const startS = narrow ? 1.1 : 0.9;
+        const endX = narrow ? 0 : halfW * 0.59;
+        const endY = narrow ? -halfH * 0.46 : -halfH * 0.07;
+        const endS = narrow ? 0.72 : 0.82;
         const idle = reducedMotion ? 0 : t;
-        root.rotation.y = (1 - intro) * -Math.PI * 1.6 + Math.sin(idle * 0.45) * 0.22 + pointer.x * 0.5 + p * Math.PI * 2;
-        root.rotation.x = pointer.y * 0.22 - Math.sin(p * Math.PI) * 0.15;
-        root.position.x = MathUtils.lerp(baseX, 0, m);
-        root.position.y = MathUtils.lerp(baseY, endY, m) + Math.sin(idle * 0.9) * 0.06;
-        const s = (0.55 + 0.45 * intro) * MathUtils.lerp(baseS, endS, m);
+        root.rotation.y = (1 - intro) * -Math.PI * 1.6 + Math.sin(idle * 0.45) * 0.22 + pointer.x * 0.5 + m * Math.PI * 2;
+        root.rotation.x = pointer.y * 0.22 - Math.sin(m * Math.PI) * 0.15;
+        root.position.x = MathUtils.lerp(0, endX, m);
+        root.position.y = MathUtils.lerp(startY, endY, m) + Math.sin(idle * 0.9) * 0.06;
+        const s = (0.55 + 0.45 * intro) * MathUtils.lerp(startS, endS, m);
         root.scale.setScalar(s);
 
         renderer.render(scene, camera);

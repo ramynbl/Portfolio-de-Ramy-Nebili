@@ -1,6 +1,6 @@
 .wrap {
     position: relative;
-    height: 360vh;
+    height: 320vh;
 }
 
 .sticky {
@@ -21,12 +21,20 @@
     height: min(100dvh, 980px);
 }
 
-.copy {
+.static .manifesto {
+    position: static;
+    width: auto;
+    max-width: 1100px;
+    padding: 96px var(--content-right) 0 var(--content-left);
+}
+
+/* Temps 2 : le manifeste, à gauche du R. */
+.manifesto {
     position: absolute;
     top: 0;
     left: var(--content-left);
     bottom: 0;
-    width: min(1100px, 54vw);
+    width: min(960px, 50vw);
     padding-top: var(--header-height);
     display: flex;
     flex-direction: column;
@@ -34,28 +42,47 @@
     pointer-events: none;
 }
 
-.copy > * {
-    pointer-events: auto;
-}
-
 .title {
-    font-size: clamp(2.35rem, 4.5vw, 4.6rem);
+    font-size: clamp(2.35rem, 4.2vw, 4.2rem);
     font-weight: 800;
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
     margin-bottom: 28px;
 }
 
 .lead {
-    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
-    line-height: 1.5;
-    color: var(--text-2);
-    margin-bottom: 36px;
+    font-family: var(--font-heading), system-ui, sans-serif;
+    font-size: clamp(1.25rem, 2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
 }
 
-.lead > span {
+/* Aplat de marque derrière un mot-clé, dessiné de gauche à droite. */
+.mark {
     display: inline;
+    padding: 0 0.1em;
+    margin: 0 0.03em;
+    color: var(--on-brand);
+    background-image: linear-gradient(var(--brand), var(--brand));
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* Temps 1 : disponibilité et boutons, sous le R. */
+.intro {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(56px, 10vh, 100px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 0 20px;
 }
 
 .ctas {
@@ -100,23 +127,6 @@
     border-color: var(--text);
 }
 
-/* Scène finale : boutons en bas, sur le R centré. */
-.final {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: clamp(32px, 9vh, 90px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-    padding: 0 20px;
-}
-
-.final .ctas {
-    justify-content: center;
-}
-
 .avail {
     display: inline-flex;
     align-items: center;
@@ -142,12 +152,11 @@
 
 .hint {
     position: absolute;
-    left: var(--content-left);
-    bottom: 28px;
+    top: calc(100% + 14px);
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--text-4);
@@ -160,7 +169,7 @@
 }
 
 @media (max-width: 900px) {
-    .copy {
+    .manifesto {
         left: 0;
         right: 0;
         width: auto;
@@ -173,21 +182,16 @@
         margin-bottom: 18px;
     }
 
-    .lead {
-        margin-bottom: 24px;
-    }
-
-    .hint {
-        left: var(--content-right);
-    }
-
-    .static .sticky {
-        height: auto;
-        min-height: 100dvh;
+    .static .manifesto {
+        padding: 72px var(--content-right) 0;
     }
 }
 
 @media (max-width: 480px) {
+    .intro .ctas {
+        align-self: stretch;
+    }
+
     .btn {
         flex: 1 1 100%;
     }

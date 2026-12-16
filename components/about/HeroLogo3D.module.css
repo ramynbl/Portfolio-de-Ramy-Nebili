@@ -16,25 +16,14 @@
     opacity: 1;
 }
 
-/* Repli image, placé là où le R apparaît. */
+/* Repli image, placé là où le R apparaît : au centre, au-dessus des boutons. */
 .poster {
     position: absolute;
     top: var(--header-height);
-    right: 0;
-    bottom: 0;
-    width: min(52%, 760px);
-    height: calc(100% - var(--header-height));
+    left: 50%;
+    width: min(80%, 560px);
+    height: 62%;
+    transform: translateX(-50%);
     object-fit: contain;
-    padding: 8%;
-    opacity: 0.95;
-}
-
-@media (max-width: 900px) {
-    .poster {
-        top: auto;
-        left: 0;
-        width: 100%;
-        height: 46%;
-        padding: 4% 12%;
-    }
+    padding: 16px;
 }

@@ -4,81 +4,130 @@ import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
 import { FiArrowDown, FiDownload } from 'react-icons/fi';
-import HeroLogo3D from './HeroLogo3D';
+import HeroLogo3D, { useStaticOnly } from './HeroLogo3D';
 import { useReduce } from './TextFx';
 import styles from './PinnedHero.module.css';
 
-// Hero épinglé : ~3,5 écrans de scroll. Le texte s'allume mot par mot avec la molette,
-// le R 3D glisse au centre en grossissant, puis les boutons arrivent sur le R.
-const DIM = 'rgba(255, 255, 255, 0.22)';
+// Hero épinglé, en deux temps :
+// 1. le R 3D seul, avec la disponibilité et les boutons ;
+// 2. au scroll, le R glisse sur le côté et le manifeste arrive : les mots s'allument
+//    un à un et les mots-clés se surlignent (même effet que le manifeste de l'accueil).
 const KEYWORDS = new Set(['projets', 'clients', 'stocks', 'budgets']);
+// Avancement du scroll (0 à 1) : début et fin de l'allumage du titre puis du chapô.
+const TITLE_RANGE = [0.3, 0.64];
+const LEAD_RANGE = [0.64, 0.8];
 
-function ScrollWord({ word, progress, start, end }) {
-    const key = KEYWORDS.has(word.toLowerCase().replace(/[^a-zà-ÿ]/g, ''));
-    const color = useTransform(progress, [start, end], [DIM, key ? 'rgb(233, 180, 76)' : 'rgb(255, 255, 255)']);
-    return <motion.span style={{ color }}>{word}</motion.span>;
+// Sépare la ponctuation du mot-clé : l'aplat ne couvre que le mot.
+function splitKeyword(word) {
+    const [, core = '', tail = ''] = word.match(/^([\p{L}]+)(.*)$/u) ?? [];
+    return KEYWORDS.has(core.toLowerCase()) ? { core, tail } : null;
 }
 
-function ScrollText({ text, progress, from, to }) {
-    const words = text.split(' ');
-    const n = words.length;
-    return words.map((w, i) => {
-        const start = from + ((to - from) * i) / n;
+function LitWord({ word, progress, start }) {
+    const key = splitKeyword(word);
+    const opacity = useTransform(progress, [start, start + 0.05], [0.16, 1]);
+    const size = useTransform(progress, [start + 0.03, start + 0.1], ['0% 100%', '100% 100%']);
+    const color = useTransform(progress, [start + 0.03, start + 0.1], ['rgb(255, 255, 255)', 'rgb(20, 20, 20)']);
+
+    return (
+        <motion.span style={{ opacity }}>
+            {key ? (
+                <>
+                    <motion.span className={styles.mark} style={{ backgroundSize: size, color }}>{key.core}</motion.span>
+                    {key.tail}
+                </>
+            ) : (
+                word
+            )}
+        </motion.span>
+    );
+}
+
+// Texte entier, sans animation (mouvement réduit) : mots-clés déjà surlignés.
+function MarkedText({ text }) {
+    return text.split(' ').map((word, i) => {
+        const key = splitKeyword(word);
         return (
             <span key={i}>
-                <ScrollWord word={w} progress={progress} start={start} end={start + 0.07} />
-                {i < n - 1 ? ' ' : null}
+                {i > 0 ? ' ' : null}
+                {key ? (
+                    <>
+                        <span className={styles.mark}>{key.core}</span>
+                        {key.tail}
+                    </>
+                ) : (
+                    word
+                )}
             </span>
         );
     });
 }
 
-function Ctas({ cv, inert }) {
+function LitText({ text, progress, range: [from, to] }) {
+    const words = text.split(' ');
+    return words.map((word, i) => (
+        <span key={i}>
+            {i > 0 ? ' ' : null}
+            <LitWord word={word} progress={progress} start={from + ((to - from) * i) / words.length} />
+        </span>
+    ));
+}
+
+function Intro({ cv }) {
     return (
-        <div className={styles.ctas} inert={inert}>
-            {cv && (
-                <a href={cv} download className={`${styles.btn} ${styles.btnPrimary}`}>
-                    Télécharger mon CV <FiDownload aria-hidden="true" />
-                </a>
-            )}
-            <Link href="/contact" className={`${styles.btn} ${styles.btnSecondary}`}>
-                Me contacter
-            </Link>
-        </div>
+        <>
+            <p className={styles.avail}>
+                <span className={styles.dot} aria-hidden="true" /> Disponible immédiatement
+            </p>
+            <div className={styles.ctas}>
+                {cv && (
+                    <a href={cv} download className={`${styles.btn} ${styles.btnPrimary}`}>
+                        Télécharger mon CV <FiDownload aria-hidden="true" />
+                    </a>
+                )}
+                <Link href="/contact" className={`${styles.btn} ${styles.btnSecondary}`}>
+                    Me contacter
+                </Link>
+            </div>
+        </>
     );
 }
 
 export default function PinnedHero({ title, lead, cv }) {
     const reduce = useReduce();
+    const noThreeD = useStaticOnly();
+    const [failed, setFailed] = useState(false);
+    const isStatic = reduce || noThreeD || failed;
+
     const wrap = useRef(null);
     const progressRef = useRef(0);
-    const [late, setLate] = useState(false);
+    const [left, setLeft] = useState(false);
 
     const { scrollYProgress } = useScroll({ target: wrap, offset: ['start start', 'end end'] });
     const p = useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.4 });
     useMotionValueEvent(scrollYProgress, 'change', (v) => {
         progressRef.current = v;
-        setLate(v > 0.62);
+        setLeft(v > 0.14);
     });
 
-    const copyOpacity = useTransform(p, [0.4, 0.62], [1, 0]);
-    const copyY = useTransform(p, [0.4, 0.62], [0, -48]);
-    const copyBlur = useTransform(p, [0.4, 0.62], ['blur(0px)', 'blur(10px)']);
-    const finalOpacity = useTransform(p, [0.7, 0.86], [0, 1]);
-    const finalY = useTransform(p, [0.7, 0.86], [40, 0]);
-    const hintOpacity = useTransform(p, [0, 0.07], [1, 0]);
+    const introOpacity = useTransform(p, [0.04, 0.18], [1, 0]);
+    const introY = useTransform(p, [0.04, 0.18], [0, 40]);
+    const textOpacity = useTransform(p, [0.2, 0.32], [0, 1]);
+    const textY = useTransform(p, [0.2, 0.32], [48, 0]);
 
-    if (reduce) {
-        // Mouvement réduit : hero statique, texte entier, pas d'épinglage.
+    if (isStatic) {
+        // Mouvement réduit ou 3D indisponible : mêmes deux temps, sans épinglage.
         return (
-            <section className={`${styles.wrap} ${styles.static}`}>
+            <section ref={wrap} className={`${styles.wrap} ${styles.static}`}>
                 <div className={styles.sticky}>
                     <HeroLogo3D />
-                    <div className={styles.copy}>
-                        <h1 className={styles.title}>{title}</h1>
-                        <p className={styles.lead}>{lead}</p>
-                        <Ctas cv={cv} />
+                    <div className={styles.intro}>
+                        <Intro cv={cv} />
                     </div>
+                </div>
+                <div className={styles.manifesto}>
+                    <h1 className={styles.title}><MarkedText text={title} /></h1>
+                    <p className={styles.lead}><MarkedText text={lead} /></p>
                 </div>
             </section>
         );
@@ -87,27 +136,22 @@ export default function PinnedHero({ title, lead, cv }) {
     return (
         <section ref={wrap} className={styles.wrap}>
             <div className={styles.sticky}>
-                <HeroLogo3D progressRef={progressRef} />
+                <HeroLogo3D progressRef={progressRef} onFail={() => setFailed(true)} />
 
-                <motion.div className={styles.copy} style={{ opacity: copyOpacity, y: copyY, filter: copyBlur }}>
+                <motion.div className={styles.intro} style={{ opacity: introOpacity, y: introY }} inert={left}>
+                    <Intro cv={cv} />
+                    <span className={styles.hint} aria-hidden="true">
+                        Scroll <FiArrowDown />
+                    </span>
+                </motion.div>
+
+                <motion.div className={styles.manifesto} style={{ opacity: textOpacity, y: textY }}>
                     <h1 className={styles.title} aria-label={title}>
-                        <ScrollText text={title} progress={p} from={-0.1} to={0.3} />
+                        <LitText text={title} progress={p} range={TITLE_RANGE} />
                     </h1>
-                    <p className={styles.lead} aria-label={lead}>
-                        <ScrollText text={lead} progress={p} from={0.26} to={0.42} />
+                    <p className={styles.lead}>
+                        <LitText text={lead} progress={p} range={LEAD_RANGE} />
                     </p>
-                    <Ctas cv={cv} inert={late} />
-                </motion.div>
-
-                <motion.div className={styles.final} style={{ opacity: finalOpacity, y: finalY }} inert={!late}>
-                    <p className={styles.avail}>
-                        <span className={styles.dot} aria-hidden="true" /> Disponible immédiatement
-                    </p>
-                    <Ctas cv={cv} inert={!late} />
-                </motion.div>
-
-                <motion.div className={styles.hint} style={{ opacity: hintOpacity }} aria-hidden="true">
-                    Scroll <FiArrowDown />
                 </motion.div>
             </div>
         </section>
