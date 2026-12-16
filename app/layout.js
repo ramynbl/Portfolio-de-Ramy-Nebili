@@ -5,6 +5,7 @@ import Providers from "@/components/providers/Providers";
 import PageTransition from "@/components/layout/PageTransition";
 import ColorTrial from "@/components/dev/ColorTrial"; // TEMPORAIRE
 import { getSiteSettings } from "@/lib/content";
+import { LOADER_BOOT } from "@/lib/loader";
 import "./globals.css";
 
 // Titres : Lexend. Corps : DM Sans (géométrique, remplace l'ancien import
@@ -54,7 +55,11 @@ export async function generateMetadata() {
 
 export default function RootLayout({ children }) {
     return (
-        <html lang="fr" className={`${lexend.variable} ${dmSans.variable}`}>
+        // suppressHydrationWarning : LOADER_BOOT pose data-loader sur <html> avant React.
+        <html lang="fr" className={`${lexend.variable} ${dmSans.variable}`} suppressHydrationWarning>
+            <head>
+                <script dangerouslySetInnerHTML={{ __html: LOADER_BOOT }} />
+            </head>
             <body>
                 <a href="#contenu" className="skip-link">Aller au contenu</a>
                 <Providers>

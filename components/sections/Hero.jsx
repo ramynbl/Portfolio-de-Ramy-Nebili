@@ -1,9 +1,10 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { isLoaderPlaying, subscribeLoader } from '@/lib/loader';
 import styles from './Hero.module.css';
 
 // Courbe de sortie exponentielle : départ franc, arrivée très douce.
@@ -17,6 +18,8 @@ const EASE_OUT = [0.22, 1, 0.36, 1];
 export default function Hero({ hero, photo, name }) {
     const sectionRef = useRef(null);
     const reduce = useReducedMotion();
+    // Pendant le loader, le texte et le portrait attendent : ils entrent quand il se range.
+    const waiting = useSyncExternalStore(subscribeLoader, isLoaderPlaying, () => false);
 
     // Parallaxe légère : le portrait glisse moins vite que la page.
     const { scrollYProgress } = useScroll({
@@ -35,8 +38,8 @@ export default function Hero({ hero, photo, name }) {
             ? still({ y: 0 })
             : {
                   initial: { y: '105%' },
-                  animate: { y: 0 },
-                  transition: { duration: 0.9, ease: EASE_OUT, delay },
+                  animate: { y: waiting ? '105%' : 0 },
+                  transition: waiting ? { duration: 0 } : { duration: 0.9, ease: EASE_OUT, delay },
               };
 
     const fade = (delay) =>
@@ -44,8 +47,8 @@ export default function Hero({ hero, photo, name }) {
             ? still({ opacity: 1, y: 0 })
             : {
                   initial: { opacity: 0, y: 12 },
-                  animate: { opacity: 1, y: 0 },
-                  transition: { duration: 0.7, ease: EASE_OUT, delay },
+                  animate: waiting ? { opacity: 0, y: 12 } : { opacity: 1, y: 0 },
+                  transition: waiting ? { duration: 0 } : { duration: 0.7, ease: EASE_OUT, delay },
               };
 
     return (
@@ -96,6 +99,7 @@ export default function Hero({ hero, photo, name }) {
                 <div className={styles.visual}>
                     <motion.div
                         className={styles.panel}
+                        data-loader-panel=""
                         style={{ y: panelY }}
                         aria-hidden="true"
                         {...(reduce

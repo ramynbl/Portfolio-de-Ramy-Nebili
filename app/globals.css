@@ -113,6 +113,11 @@ html:has([data-pinned]) body {
     overflow-x: clip;
 }
 
+/* Pendant le loader, le logo de la barre attend que celui du loader arrive. */
+html[data-loader='play'] [data-loader-logo] {
+    opacity: 0;
+}
+
 /* Conteneur de défilement de la page. Framer Motion mesure les offsets de
    useScroll par rapport à lui et avertit s'il est en position statique. */
 html {
