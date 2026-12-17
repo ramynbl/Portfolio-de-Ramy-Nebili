@@ -1,0 +1,198 @@
+/* Visuels d'étape de Memories of Ghibli, dans le cadre 16:10 des étapes (fond --bg-alt). */
+
+.full {
+    position: absolute;
+    inset: 0;
+}
+
+.video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Repères posés en bas à gauche de la vidéo, un seul visible à la fois. */
+.notes {
+    position: absolute;
+    left: 4%;
+    bottom: 5%;
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.notes li {
+    grid-area: 1 / 1;
+    display: grid;
+    gap: 2px;
+    max-width: min(320px, 70%);
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.notes li.noteOn {
+    opacity: 1;
+    transform: none;
+}
+
+.notes strong {
+    font-size: clamp(13px, 1.1vw, 16px);
+    font-weight: 600;
+    color: var(--story-accent, var(--brand));
+}
+
+.notes code {
+    font-size: 0.9em;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.notes span {
+    font-size: clamp(12px, 0.9vw, 14px);
+    color: var(--text-1);
+}
+
+/* Repères empilés dans le vide à gauche du mockup (fond clair de la photo : encre sombre). */
+.notesLeft {
+    position: absolute;
+    top: 9%;
+    left: 5%;
+    display: grid;
+    gap: clamp(10px, 1.6vw, 22px);
+    width: 31%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.notesLeft li {
+    display: grid;
+    gap: 2px;
+}
+
+.notesLeft strong {
+    font-size: clamp(15px, 1.6vw, 24px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #1d2a19;
+}
+
+.notesLeft span {
+    font-size: clamp(12px, 1vw, 15px);
+    line-height: 1.35;
+    color: #34432f;
+}
+
+/* --- Les paliers --- */
+.milestones {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    gap: clamp(18px, 3vw, 36px);
+    padding: 6% 8%;
+}
+
+.counter {
+    margin: 0;
+    font-size: clamp(18px, 2vw, 26px);
+    color: var(--text-2);
+}
+
+.counter strong {
+    font-size: clamp(44px, 6vw, 88px);
+    line-height: 1;
+    color: var(--text-1);
+    font-variant-numeric: tabular-nums;
+}
+
+.track {
+    position: relative;
+    height: 12px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--text-1) 10%, transparent);
+}
+
+.fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    background: var(--story-accent, var(--brand));
+    transition: width 0.1s linear;
+}
+
+.tick {
+    position: absolute;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg-alt);
+    box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--text-1) 25%, transparent);
+    transform: translate(-50%, -50%);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tickOn {
+    background: var(--story-accent, var(--brand));
+    box-shadow: inset 0 0 0 3px var(--story-accent, var(--brand));
+}
+
+.rewards {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(8px, 1.5vw, 20px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rewards li {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    color: var(--text-3);
+    transition: color 0.3s ease;
+}
+
+.rewards img {
+    box-sizing: border-box;
+    width: clamp(40px, 4.6vw, 64px);
+    height: auto;
+    aspect-ratio: 1;
+    margin-bottom: 4px;
+    padding: 18%;
+    border-radius: 50%;
+    background: #efe6df; /* le beige papier du jeu, pour ses icônes noires */
+}
+
+.rewards strong {
+    font-size: clamp(13px, 1.2vw, 17px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.rewards span { font-size: 13px; }
+
+.rewards li.unlocked { color: var(--text-1); }
+
+@media (max-width: 600px) {
+    .notes li { padding: 6px 10px; }
+    .notes span { display: none; }
+    .notesLeft { top: 6%; gap: 6px; width: 40%; }
+    .notesLeft span { display: none; }
+    .rewards { grid-template-columns: repeat(5, 1fr); }
+    .rewards strong { font-size: 11px; }
+    .rewards span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fill,
+    .notes li { transition: none; }
+}

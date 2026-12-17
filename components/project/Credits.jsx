@@ -34,6 +34,17 @@ export default function Credits({ team, className = '' }) {
                             </div>
                         ))}
                     </dl>
+                    {team.note && (
+                        <p className={styles.note}>
+                            {team.note}
+                            {team.link && (
+                                <>
+                                    {' '}
+                                    <a href={team.link.href} target="_blank" rel="noopener noreferrer">{team.link.label}</a>
+                                </>
+                            )}
+                        </p>
+                    )}
                 </div>
             </dialog>
         </>
