@@ -85,6 +85,14 @@
         linear-gradient(to right, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 55%);
 }
 
+/* Lien qui couvre toute la photo, sous le texte et les boutons. */
+.cover {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    translate: 0 calc(var(--curtain, 0) * 100dvh);
+}
+
 /* --- Texte en bas à gauche --- */
 .info {
     position: absolute;

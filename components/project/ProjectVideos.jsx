@@ -103,6 +103,7 @@ function Device({ type, url, title, wide, label = 'Visiter le site ici' }) {
  */
 export default function ProjectVideos({ url, title, mobileShot, shots, devices = ['macbook', 'iphone'], note = 'Cliquez sur un écran pour visiter le site ici' }) {
     const phoneOnly = devices.length === 1 && devices[0] === 'iphone';
+    const macOnly = devices.length === 1 && devices[0] === 'macbook';
     const wide = useWide();
     if (shots) {
         return (
@@ -133,7 +134,7 @@ export default function ProjectVideos({ url, title, mobileShot, shots, devices =
 
     return (
         <section className={`container ${styles.section}`} aria-label="Le site en ligne">
-            <div className={`${styles.stage} ${phoneOnly ? styles.phoneOnly : ''}`}>
+            <div className={`${styles.stage} ${phoneOnly ? styles.phoneOnly : ''} ${macOnly ? styles.macOnly : ''}`}>
                 <p className={styles.note}>
                     <FiMousePointer aria-hidden="true" /> {note}
                 </p>
@@ -142,14 +143,17 @@ export default function ProjectVideos({ url, title, mobileShot, shots, devices =
                         <Device type="macbook" url={url} title={title} wide={wide} />
                     </Reveal>
                 )}
-                <Reveal delay={0.12} className={styles.mobile}>
-                    <Device type="iphone" url={url} title={title} wide={wide} label={phoneOnly ? 'Jouer ici' : undefined} />
-                </Reveal>
+                {!macOnly && (
+                    <Reveal delay={0.12} className={styles.mobile}>
+                        <Device type="iphone" url={url} title={title} wide={wide} label={phoneOnly ? 'Jouer ici' : undefined} />
+                    </Reveal>
+                )}
                 {mobileShot && (
                     <div className={styles.still}>
-                        <DeviceFrame type="iphone">
+                        {/* Une expérience sur ordinateur garde son MacBook, avec une capture fixe. */}
+                        <DeviceFrame type={macOnly ? 'macbook' : 'iphone'}>
                             {/* eslint-disable-next-line @next/next/no-img-element -- capture dans un écran mis à l'échelle */}
-                            <img src={mobileShot} alt={`${title}, la page d'accueil sur téléphone`} className={styles.shot} loading="lazy" />
+                            <img src={mobileShot} alt={macOnly ? `${title}, la scène du jeu` : `${title}, la page d'accueil sur téléphone`} className={styles.shot} loading="lazy" />
                         </DeviceFrame>
                     </div>
                 )}

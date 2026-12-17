@@ -79,6 +79,20 @@
     color: var(--text-2);
 }
 
+.note {
+    margin: 28px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-3);
+}
+
+.note a {
+    color: var(--text-2);
+    text-underline-offset: 3px;
+}
+
+.note a:hover { color: var(--text-1); }
+
 @keyframes rise {
     from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: none; }

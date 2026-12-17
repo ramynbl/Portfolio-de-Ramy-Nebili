@@ -30,7 +30,7 @@ const CELLS = Array.from({ length: COLS * ROWS }, (_, i) => {
  * En mouvement réduit : pas de lecture automatique ni de balayage.
  */
 // Visuels animés une seule fois : eux seuls ont besoin du bouton Rejouer.
-const ONE_SHOT = new Set(['audit', 'pages', 'components', 'chat', 'gauge', 'admin', 'cms']);
+const ONE_SHOT = new Set(['audit', 'pages', 'components', 'chat', 'gauge', 'admin', 'cms', 'milestones']);
 
 export default function ProjectProcess({ steps, title, heading = 'De l\'audit à la livraison' }) {
     const [active, setActive] = useState(0); // chip sélectionnée

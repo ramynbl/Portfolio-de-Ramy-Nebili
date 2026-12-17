@@ -38,7 +38,7 @@ export default function ProjectsShowcase({ projects }) {
             if (cancelled || !stageRef.current) return;
             try {
                 const fine = window.matchMedia('(pointer: fine)').matches;
-                rendererRef.current = new ShowcaseRenderer(stageRef.current, mediaRefs.current, { trail: fine });
+                rendererRef.current = new ShowcaseRenderer(stageRef.current, mediaRefs.current, { trail: fine, pointerTarget: sectionRef.current || stageRef.current });
                 setWebgl(true);
             } catch {
                 setWebgl(false);
@@ -355,6 +355,9 @@ export default function ProjectsShowcase({ projects }) {
             </div>
 
             <div className={styles.scrim} aria-hidden="true" />
+
+            {/* Toute la photo mène au projet ; les boutons gardent le clavier et les lecteurs d'écran. */}
+            <Link href={`/projects/${project.slug}`} className={styles.cover} aria-hidden="true" tabIndex={-1} />
 
             <div className={styles.info} key={project.slug} aria-live="polite">
                 <h3 className={styles.title}>{project.title}</h3>
