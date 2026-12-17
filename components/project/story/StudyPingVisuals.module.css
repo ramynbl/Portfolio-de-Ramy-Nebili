@@ -1,0 +1,48 @@
+.slides {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #1d1d1f;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+}
+
+.slide img {
+    object-fit: cover;
+}
+
+.dots {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+.dot,
+.dotOn {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.55);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.dotOn {
+    background: #fff;
+    transform: scale(1.25);
+}
+
+.dot:focus-visible,
+.dotOn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}

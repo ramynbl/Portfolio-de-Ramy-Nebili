@@ -447,3 +447,24 @@
         padding-bottom: 112px;
     }
 }
+
+/* Le film du projet (Study Ping) */
+.film {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 64px;
+    align-items: center;
+    padding-bottom: 160px;
+}
+
+.filmVideo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    background: #faf9f7;
+}
+
+@media (max-width: 900px) {
+    .film { grid-template-columns: 1fr; gap: 24px; padding-bottom: 96px; }
+}

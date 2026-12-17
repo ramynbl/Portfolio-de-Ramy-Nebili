@@ -420,15 +420,72 @@ export const projects = [
         tagline: 'Un bot qui fait gagner du temps à toute une promo.',
         summary:
             'Un bot Discord qui lit l\'emploi du temps de l\'école et envoie automatiquement rappels et résumés quotidiens. Utilisé au quotidien par les étudiants : une **automatisation** simple qui supprime une corvée répétitive.',
-        role: 'Conception, développement, déploiement',
+        role: 'Conception, développement, déploiement, identité visuelle',
         services: ['Automatisation', 'Intégration d\'API', 'Déploiement'],
         sections: [],
+        processHeading: 'Du rappel à la marque',
+        process: [
+            {
+                step: 'Le rappel 20 minutes avant',
+                body: 'Vingt minutes avant chaque cours, Study Ping poste un **rappel** dans le salon de la promo et mentionne les groupes concernés : l\'heure, la **salle** et la matière. Plus besoin d\'ouvrir l\'emploi du temps de l\'école pour savoir où aller.',
+                visual: {
+                    type: 'slideshow',
+                    slides: [
+                        { src: '/projects/study-ping/etape-rappel-notif.webp', label: 'notification', alt: 'Un téléphone posé sur une table à côté d\'un carnet : sur l\'écran verrouillé, 13:10, la notification Study Ping annonce le cours de 13:30 en salle R.21' },
+                    ],
+                },
+            },
+            {
+                step: 'Les commandes',
+                body: 'Pour voir plus loin, une **commande** suffit. **/prochain_cours** répond dans le salon avec le jour, l\'heure et la salle ; **/semaine** envoie tout le planning du lundi au vendredi **en message privé**. **/jour** et **/demain** font de même pour une seule journée.',
+                visual: {
+                    type: 'scene-video',
+                    src: '/projects/study-ping/etape-commandes-mockup.mp4',
+                    poster: '/projects/study-ping/etape-commandes-mockup.webp',
+                    alt: 'Reconstitution sur une tablette : /prochain_cours tapée puis la réponse du bot, /semaine, puis le planning reçu en message privé',
+                },
+            },
+            {
+                step: 'La lecture de l\'emploi du temps',
+                body: 'Le bot lit le **calendrier iCal** de l\'école et le recharge **toutes les heures**. Toutes les 30 secondes, il regarde si un cours commence dans 20 minutes, et garde en mémoire les rappels déjà envoyés pour ne jamais les doubler. Chaque soir à 18 h, un **résumé** du lendemain part dans le salon.',
+                visual: {
+                    type: 'scene-video',
+                    src: '/projects/study-ping/etape-ical.mp4',
+                    poster: '/projects/study-ping/etape-ical.webp',
+                    alt: 'Animation : un cours lu dans le fichier iCal devient un rappel Discord vingt minutes avant',
+                    notes: [
+                        { name: 'Toutes les heures', role: 'Le calendrier de l\'école est relu' },
+                        { name: 'Toutes les 30 s', role: 'Un cours dans 20 minutes ?' },
+                        { name: 'À 18 h', role: 'Le résumé du lendemain' },
+                    ],
+                },
+            },
+            {
+                step: 'L\'identité de marque',
+                body: 'J\'ai dessiné le **logo** et l\'**avatar pingouin** du bot, en déclinaisons claire et sombre, avec la typographie **Junegull** pour les titres et **Nunito** pour les textes. Ici, mis en situation : en stickers et en icône d\'application.',
+                visual: {
+                    type: 'slideshow',
+                    slides: [
+                        { src: '/projects/study-ping/identite-stickers-flow.webp', label: 'stickers', alt: 'Le logo Study Ping et l\'avatar pingouin en stickers sur le capot d\'un ordinateur portable' },
+                        { src: '/projects/study-ping/identite-icone-flow.webp', label: 'téléphone', alt: 'L\'avatar Study Ping en icône d\'application sur l\'écran verrouillé d\'un téléphone posé sur un bureau' },
+                        { src: '/projects/study-ping/identite-stickers-flow-2.webp', label: 'stickers, autre angle', alt: 'L\'avatar pingouin et le logo Study Ping en stickers sur un ordinateur portable fermé' },
+                    ],
+                },
+            },
+        ],
+        film: {
+            title: 'Le film',
+            body: 'Quarante secondes pour montrer Study Ping en situation : la salle oubliée, le rappel, puis la commande **/semaine**. Sous-titres en français.',
+            src: '/projects/study-ping/film.mp4',
+            poster: '/projects/study-ping/film-affiche.webp',
+            captions: '/projects/study-ping/film.fr.vtt',
+        },
         tools: ['Node.js', 'Discord.js', 'Node-Cron', 'iCal', 'Railway'],
-        cover: { type: 'image', src: '/image/bot.webp', alt: 'Interface du bot Study Ping' },
+        cover: { type: 'image', src: '/projects/study-ping/showcase.webp', alt: 'Le bot Study Ping dans Discord, sur un ordinateur portable posé sur un bureau de nuit, face à la ville' },
         showcase: { type: 'image', src: '/projects/study-ping/showcase.webp', focus: 0.66, alt: 'Le bot Study Ping dans Discord, sur un ordinateur portable posé sur un bureau de nuit, face à la ville' },
         device: 'image',
         coverMobile: null,
-        thumbnail: { src: '/image/bot.webp', alt: 'Study Ping' },
+        thumbnail: { src: '/projects/study-ping/showcase.webp', alt: 'Study Ping' },
         gallery: [],
         links: { live: null, github: 'https://github.com/ramynbl/hetic-bot' },
         featured: true,
