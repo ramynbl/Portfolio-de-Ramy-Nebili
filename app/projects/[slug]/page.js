@@ -5,6 +5,7 @@ import ProjectHero from '@/components/project/ProjectHero';
 import ProjectFacts from '@/components/project/ProjectFacts';
 import ProjectChapters from '@/components/project/ProjectChapters';
 import ProjectVideos from '@/components/project/ProjectVideos';
+import ProjectFilm from '@/components/project/ProjectFilm';
 import ProjectProcess from '@/components/project/ProjectProcess';
 import ProjectOutcome from '@/components/project/ProjectOutcome';
 import ProjectNext from '@/components/project/ProjectNext';
@@ -60,7 +61,8 @@ export default async function ProjectPage({ params }) {
                         {project.live && <ProjectVideos url={project.links?.live} title={project.title} mobileShot={project.live.mobileShot} />}
                         {project.process?.length ? (
                             <>
-                                <ProjectProcess steps={project.process} title={project.title} />
+                                <ProjectProcess steps={project.process} title={project.title} heading={project.processHeading} />
+                                <ProjectFilm film={project.film} />
                                 <ProjectOutcome challenges={project.challenges} result={project.result} />
                             </>
                         ) : (
