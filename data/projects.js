@@ -325,7 +325,7 @@ export const projects = [
                 ],
             },
         },
-        featured: true,
+        featured: false,
         archived: false,
         order: 10,
         theme: { accent: '#4facfe' },
@@ -500,6 +500,101 @@ export const projects = [
     // Leur page reste accessible par lien direct. Repasser `archived` à
     // false suffit à les réafficher.
     // ------------------------------------------------------------------
+
+    {
+        slug: 'stk',
+        title: 'STK Architecture',
+        client: 'STK Architecture',
+        year: '2026',
+        kind: 'school',
+        category: 'Projet école',
+        team: 'Groupe de 6',
+        tagline: 'Un jeu de cartes sur le biomimétisme, passé du papier au navigateur.',
+        summary:
+            'STK Architecture, agence d\'architecture bio-inspirée, avait un jeu de cartes physique : associer un élément du vivant à l\'innovation humaine qui s\'en inspire. Un projet HETIC à six pour l\'adapter au web, où j\'étais **chef de projet**, en charge du **développement**, de l\'**intégration** et des **animations**.',
+        role: 'Chef de projet, développement et intégration, animations',
+        services: ['Gestion de projet', 'Développement', 'Intégration', 'Animations'],
+        sections: [],
+        tools: ['React', 'Vite', 'Framer Motion', 'React Router', 'Figma'],
+        live: { devices: ['macbook'], note: 'Cliquez sur l\'écran pour jouer ici', mobileShot: '/projects/stk/etape-partie-v3.webp' },
+        process: [
+            {
+                step: 'Du jeu physique au web',
+                body: 'Le jeu existait en cartes. La demande : le mettre **en ligne**, pour s\'en servir en atelier, en événement ou en classe sans transporter de paquet. **21 paires**, chacune entre une carte **Inspiration** (le vivant) et une carte **Innovation** (ce que l\'humain en a tiré). Guillaume et Karen ont réalisé la direction artistique, le storyboard et les cartes.',
+                visual: {
+                    type: 'scene-video',
+                    src: '/projects/stk/etape-maquette-v2.mp4',
+                    poster: '/projects/stk/etape-maquette-v2.webp',
+                    alt: 'La maquette Figma du jeu STK sur une tablette posée à plat, entourée de cartes en papier',
+                },
+            },
+            {
+                step: 'Une partie, étape par étape',
+                body: 'Un écran d\'accueil, trois écrans pour comprendre le principe, puis le plateau : les cartes Inspiration à gauche, les cartes Innovation à droite. On en choisit une de chaque côté, elles s\'agrandissent au centre, et le bouton **Lier** valide la paire. **Pas de score, pas de chrono** : le jeu vise de 8 ans aux adultes.',
+                visual: {
+                    type: 'scene-video',
+                    src: '/projects/stk/etape-partie-v3.mp4',
+                    poster: '/projects/stk/etape-partie-v3.webp',
+                    alt: 'Vidéo du jeu : l\'accueil, les écrans d\'introduction, puis le choix d\'une carte sur le plateau',
+                },
+            },
+            {
+                step: 'Les animations de révélation',
+                body: 'Toute la pédagogie tient dans ce moment. Une mauvaise paire affiche une **piste d\'observation**, sans pénalité. La bonne paire révèle **le lien biomimétique** : pourquoi le vivant a trouvé cette solution, et comment on l\'a copiée. J\'ai réalisé ces **animations** avec **Framer Motion** : l\'explication arrive toujours après la découverte, jamais avant.',
+                visual: {
+                    type: 'scene-video',
+                    src: '/projects/stk/etape-revelation-v2.mp4',
+                    poster: '/projects/stk/etape-revelation-v2.webp',
+                    alt: 'Vidéo du jeu : martin-pêcheur et éoliennes donnent une piste d\'observation, puis martin-pêcheur et TGV japonais révèlent le lien biomimétique',
+                    notes: [
+                        { name: 'Mauvaise paire', role: 'Une piste pour regarder autrement' },
+                        { name: 'Bonne paire', role: 'Le lien biomimétique et sa source' },
+                    ],
+                },
+            },
+            {
+                step: 'Piloter l\'équipe et livrer',
+                body: 'Comme chef de projet, j\'ai réparti le travail entre six personnes et tenu le fil jusqu\'à la **mise en ligne**. Les 21 paires sont rangées en **trois séquences** (8, 8 puis 5) jouables chacune seule, pour adapter la durée à un atelier court ou à une séance en classe. Le jeu est **documenté** pour que l\'agence puisse le reprendre.',
+                visual: {
+                    type: 'delivery',
+                    src: '/projects/stk/etape-livraison-v3.webp',
+                    text: 'En ligne, sans compte.',
+                    lines: [
+                        { text: 'En ligne,', x: 26.7, y: 20.5 },
+                        { text: 'sans', x: 46.7, y: 28.5 },
+                        { text: 'compte.', x: 55.4, y: 36.5 },
+                    ],
+                },
+            },
+        ],
+        challenges: 'Garder ce qui fait marcher le jeu en cartes, **observer puis découvrir**, sans le transformer en quiz. Et faire avancer six personnes aux métiers différents vers une seule version en ligne.',
+        result: 'Un jeu **en ligne, jouable sans compte ni installation**, sur n\'importe quel navigateur.',
+        story: {
+            processHeading: 'Du jeu de cartes au navigateur',
+            team: {
+                title: 'L\'équipe',
+                members: [
+                    { name: 'Ramy', role: 'Chef de projet, développement et intégration, animations', me: true },
+                    { name: 'Guillaume', role: 'Direction artistique, storyboard, cartes' },
+                    { name: 'Karen', role: 'Cartes et visuels' },
+                    { name: 'Nassim', role: 'Développement front' },
+                    { name: 'Noé', role: 'Gamification, textes, recherche' },
+                    { name: 'Louis', role: 'Gamification, textes, recherche' },
+                ],
+            },
+        },
+        cover: { type: 'image', src: '/projects/stk/cover-v2.webp', alt: 'Le jeu STK sur une tablette posée sur un support, dans un atelier d\'architecture : le plateau avec le martin-pêcheur et les éoliennes' },
+        showcase: { type: 'image', src: '/projects/stk/cover-v2.webp', focus: 0.62, alt: 'Le jeu STK sur une tablette posée sur un support, dans un atelier d\'architecture : le plateau avec le martin-pêcheur et les éoliennes' },
+        coverMobile: null,
+        thumbnail: { src: '/projects/stk/cover-v2.webp', alt: 'STK Architecture' },
+        gallery: [],
+        links: { live: 'https://stk-card-game.vercel.app/', github: 'https://github.com/ramynbl/stk-card-game' },
+        featured: true,
+        archived: false,
+        order: 35,
+        theme: { accent: '#2fa89a' },
+        orientation: 'right',
+    },
 
     {
         slug: 'anime-finder',

@@ -1,235 +1,220 @@
 .section {
-    position: relative;
-    padding: 100px 0;
-    overflow: hidden;
-    background: var(--bg);
-}
-
-.container {
-    position: relative;
-    z-index: 1;
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 120px 20px 140px;
+}
+
+.title {
+    margin-bottom: 36px;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+.strips {
+    display: flex;
+    gap: 14px;
+    height: clamp(360px, 36vw, 480px);
+    list-style: none;
+}
+
+.strip {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--card-bg);
+    transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ouverte : la bande survolée ou focalisée ; sans survol, la première. */
+.strip:hover,
+.strip:focus-within,
+.strips:not(:hover):not(:focus-within) .strip:first-child {
+    flex-grow: 3.2;
+}
+
+.allStrip,
+.allStrip:hover,
+.allStrip:focus-within {
+    flex: 0 0 clamp(150px, 14vw, 200px);
+}
+
+.link {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: var(--text);
+}
+
+.link:focus-visible,
+.all:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: -4px;
+    border-radius: inherit;
+}
+
+.img {
+    object-fit: cover;
+    filter: grayscale(1) brightness(0.45);
+    transform: scale(1.06);
+    transition: filter 0.6s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Nom vertical, visible quand la bande est fermée */
+.closedName {
+    position: absolute;
+    left: 22px;
+    bottom: 24px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: opacity 0.3s;
+}
+
+/* Texte de la bande ouverte, sur un voile sombre pour la lisibilité */
+.info {
+    position: absolute;
+    inset: auto 0 0 0;
     display: flex;
     flex-direction: column;
+    gap: 6px;
+    padding: 60px 28px 26px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.35s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.titleSection {
-    margin-bottom: 40px;
+.name {
+    font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+}
+
+.tagline {
+    max-width: 46ch;
+    font-size: 1.05rem;
+}
+
+.meta {
+    color: var(--text-3);
+    font-size: 0.95rem;
+}
+
+.strip:hover .img,
+.strip:focus-within .img,
+.strips:not(:hover):not(:focus-within) .strip:first-child .img {
+    filter: none;
+    transform: scale(1);
+}
+
+.strip:hover .closedName,
+.strip:focus-within .closedName,
+.strips:not(:hover):not(:focus-within) .strip:first-child .closedName {
+    opacity: 0;
+}
+
+.strip:hover .info,
+.strip:focus-within .info,
+.strips:not(:hover):not(:focus-within) .strip:first-child .info {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.15s;
+}
+
+/* Dernière bande : vers la page de tous les projets */
+.allStrip {
+    background: var(--brand);
+}
+
+.all {
+    position: absolute;
+    inset: 0;
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-}
-
-.titleMain {
-    font-size: 3.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 24px;
+    color: var(--on-brand);
+    font-size: 1.4rem;
     font-weight: 700;
     line-height: 1.1;
-    color: var(--text);
+    letter-spacing: -0.01em;
 }
 
-.carouselWrapper {
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
-    position: relative;
-    padding: 20px 0;
+.all svg {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.carouselContainer {
-    display: flex;
-    gap: 30px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    padding: 0 calc(50vw - var(--max-width) / 2 + 20px);
+.allStrip:hover .all svg {
+    transform: translateX(6px);
 }
 
-.carouselContainer::-webkit-scrollbar {
-    display: none;
-}
+/* Téléphone et tactile : fiches empilées, image et texte toujours visibles */
+@media (max-width: 768px), (hover: none) {
+    .section {
+        padding: 80px 20px 100px;
+    }
 
-.projectCard {
-    flex: 0 0 calc(33.333% - 20px);
-    min-width: 350px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    overflow: hidden;
-    scroll-snap-align: start;
-    transition: transform 0.3s ease, border-color 0.3s ease;
-    display: flex;
-    flex-direction: column;
-}
+    .strips {
+        flex-direction: column;
+        height: auto;
+    }
 
-.projectCard:hover {
-    transform: translateY(-5px);
-    border-color: var(--border-strong);
-}
+    .strip,
+    .strip:hover,
+    .strip:focus-within,
+    .strips:not(:hover):not(:focus-within) .strip:first-child {
+        flex: none;
+        aspect-ratio: 16 / 11;
+    }
 
-.imageContainer {
-    position: relative;
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-    display: block;
-    background: var(--surface-2);
-}
+    .allStrip,
+    .allStrip:hover,
+    .allStrip:focus-within {
+        flex: none;
+        aspect-ratio: auto;
+        height: 96px;
+    }
 
-.projectImage {
-    object-fit: cover;
-    transition: transform 0.5s ease;
-    width: 100%;
-    height: 100%;
-}
+    .img {
+        filter: none;
+        transform: none;
+    }
 
-.projectCard:hover .projectImage {
-    transform: scale(1.04);
-}
+    .closedName {
+        display: none;
+    }
 
-.placeholderImage {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, var(--surface-2) 0%, transparent 100%);
-}
+    .info {
+        opacity: 1;
+        transform: none;
+        padding: 48px 20px 20px;
+    }
 
-.cardContent {
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-.category {
-    font-size: 0.85rem;
-    color: var(--text-3);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-    font-weight: 500;
-}
-
-.projectTitle {
-    font-size: 1.5rem;
-    color: var(--text);
-    margin-bottom: 12px;
-    font-weight: 600;
-}
-
-.description {
-    color: var(--text-3);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 0;
-}
-
-.cardActions {
-    margin-top: auto;
-    padding-top: 20px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.cardLinkLive {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--text);
-    font-size: 1rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.cardLinkLive:hover {
-    color: var(--accent);
-}
-
-.cardLinkLive:hover .ctaIcon {
-    transform: translateX(4px);
-}
-
-.cardLinkSecondary {
-    color: var(--text-3);
-    font-size: 0.95rem;
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-color: var(--border-strong);
-    text-underline-offset: 3px;
-    transition: color 0.3s ease;
-}
-
-.cardLinkSecondary:hover {
-    color: var(--text);
-}
-
-.ctaContainer {
-    display: flex;
-    justify-content: center;
-    margin-top: 60px;
-}
-
-.ctaButton {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 32px;
-    background: var(--solid-bg);
-    color: var(--solid-text);
-    border-radius: 30px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
-}
-
-.ctaButton:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px var(--solid-shadow);
-    opacity: 0.92;
-}
-
-.ctaIcon {
-    font-size: 1rem;
-    transition: transform 0.3s ease;
-}
-
-.ctaButton:hover .ctaIcon {
-    transform: translateX(5px);
-}
-
-@media (max-width: 1200px) {
-    .carouselContainer {
-        padding: 0 40px;
+    .all {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
     }
 }
 
-@media (max-width: 968px) {
-    .titleMain {
-        font-size: 3rem;
-    }
-
-    .projectCard {
-        flex: 0 0 calc(50% - 15px);
-        min-width: 300px;
-    }
-}
-
-@media (max-width: 768px) {
-    .titleMain {
-        font-size: 2.5rem;
-    }
-
-    .projectCard {
-        flex: 0 0 85vw;
-        min-width: auto;
-    }
-
-    .carouselContainer {
-        padding: 0 20px;
-        gap: 20px;
+@media (prefers-reduced-motion: reduce) {
+    .strip,
+    .img,
+    .info,
+    .closedName,
+    .all svg {
+        transition: none;
     }
 }

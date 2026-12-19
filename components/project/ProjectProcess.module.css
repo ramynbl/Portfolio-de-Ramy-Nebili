@@ -107,25 +107,48 @@
     100% { transform: scale(0); }
 }
 
-/* Barre de progression de la lecture automatique, dans la chip active */
-.progress {
-    position: absolute;
-    left: 16px;
-    right: 16px;
-    bottom: 7px;
-    height: 2px;
-    border-radius: 2px;
-    background: currentColor;
-    opacity: 0.55;
-    transform-origin: left;
-    animation-name: progress;
+/* Chrono rond de la lecture automatique : un cercle par chip, celui de la chip active se dessine. */
+.tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 16px;
+}
+
+.ring {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    transform: rotate(-90deg);
+}
+
+.ringTrack,
+.ringArc {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+}
+
+.ringTrack { opacity: 0.25; }
+
+.ringArc {
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation-name: ring;
     animation-timing-function: linear;
     animation-fill-mode: both;
 }
 
-@keyframes progress {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+@keyframes ring {
+    to { stroke-dashoffset: 0; }
+}
+
+.label {
+    position: relative;
+    z-index: 1;
 }
 
 .stepTitle {

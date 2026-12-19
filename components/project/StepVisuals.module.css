@@ -338,7 +338,7 @@
     align-items: center;
     overflow: hidden;
     padding-left: 7%;
-    background: #e4ae4b;
+    background: var(--brand);
 }
 
 .deliveryImg {
@@ -348,6 +348,25 @@
     height: 100%;
     object-fit: cover;
     object-position: 70% 40%;
+}
+
+.deliveryLines {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    margin: 0;
+}
+
+.deliveryLines span {
+    position: absolute;
+    transform: translateY(-82%);
+    white-space: nowrap;
+    font-family: var(--font-heading);
+    font-size: 9cqh;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #15130f;
 }
 
 .deliveryText {

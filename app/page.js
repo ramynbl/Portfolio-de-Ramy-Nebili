@@ -3,7 +3,7 @@ import About from "@/components/sections/About";
 // Ancien carrousel : remettre `import Skills from "@/components/sections/Skills";` (et son JSX dans le ScrollReveal) pour revenir en arrière.
 import SkillsFloors from "@/components/sections/SkillsFloors";
 import ProjectsShowcase from "@/components/sections/ProjectsShowcase";
-import AllProjects from "@/components/sections/AllProjects";
+import OtherProjects from "@/components/sections/OtherProjects";
 import Contact from "@/components/sections/Contact";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import Header from "@/components/layout/Header";
@@ -12,9 +12,10 @@ import Loader from "@/components/layout/Loader";
 import { getProfile, getProjects, getSkills } from "@/lib/content";
 
 export default async function Home() {
-    const [profile, featured, skillsData] = await Promise.all([
+    const [profile, featured, others, skillsData] = await Promise.all([
         getProfile(),
         getProjects({ featured: true }),
+        getProjects({ featured: false }),
         getSkills(),
     ]);
 
@@ -37,9 +38,7 @@ export default async function Home() {
                 {/* Pas de ScrollReveal ici : sa transformation casserait l'épinglage. */}
                 <ProjectsShowcase projects={featured} />
 
-                <ScrollReveal>
-                    <AllProjects />
-                </ScrollReveal>
+                <OtherProjects projects={others} />
 
                 {/* Hors ScrollReveal : sa transformation casserait l'épinglage. */}
                 <SkillsFloors domains={skillsData.domains} />
