@@ -135,11 +135,20 @@ function Integration({ before, after }) {
 }
 
 /** Livraison : la scène Flow (iPhone penché, home du site incrustée), le texte dans l'espace laissé libre. */
-function Delivery({ src, text }) {
+function Delivery({ src, text, lines }) {
     return (
         <div className={styles.delivery}>
             <img src={src} alt="" className={styles.deliveryImg} loading="lazy" />
-            <p className={styles.deliveryText}>{text}</p>
+            {lines ? (
+                // Phrase posée ligne par ligne sur la scène : x et y en % du cadre, y = ligne de base.
+                <p className={styles.deliveryLines}>
+                    {lines.map((l) => (
+                        <span key={l.text} style={{ left: `${l.x}%`, top: `${l.y}%` }}>{l.text}</span>
+                    ))}
+                </p>
+            ) : (
+                <p className={styles.deliveryText}>{text}</p>
+            )}
         </div>
     );
 }
@@ -151,7 +160,7 @@ export default function StepVisual({ step, active, title }) {
     if (v?.type === 'design') return <Design slides={v.slides} phones={v.phones} />;
     if (v?.type === 'prototype') return <Prototype src={v.src} />;
     if (v?.type === 'integration') return <Integration before={v.before} after={v.after} />;
-    if (v?.type === 'delivery') return <Delivery src={v.src} text={v.text} />;
+    if (v?.type === 'delivery') return <Delivery src={v.src} text={v.text} lines={v.lines} />;
     if (v?.type === 'loop') return <Loop active={active} steps={v.steps} />;
     if (v?.type === 'carousel') return <Carousel shots={v.shots} />;
     if (v?.type === 'pages') return <Pages active={active} {...v} />;

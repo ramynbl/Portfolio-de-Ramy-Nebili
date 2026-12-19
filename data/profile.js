@@ -182,7 +182,7 @@ export const profile = {
     images: {
         avatar: '/image/avatar-2.webp',
         portrait: '/portrait/ramy-costume.webp',
-        heroPortrait: '/portrait/ramy-casquette-1.webp',
+        heroPortrait: '/portrait/ramy-jean.webp',
         contactPortrait: '/portrait/ramy-casquette.webp',
         miniature: '/image/ramy-miniature.jpeg',
     },

@@ -20,7 +20,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const MAX_DPR = 1.75;
 const AMBIENT = 1.6;
-const BRAND = '#e9b44c'; // = --brand (globals.css)
+const BRAND = '#faaa0e'; // = --brand (globals.css)
 const smooth = (a, b, x) => {
     const t = MathUtils.clamp((x - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);

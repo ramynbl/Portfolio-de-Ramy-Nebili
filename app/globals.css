@@ -33,9 +33,9 @@
     --text-rgb: 255, 255, 255;
 
     /* --- Couleur de marque (provisoire, choix définitif en phase hero) --- */
-    --brand: #e9b44c;
-    --brand-hover: #f2c46c;
-    --brand-soft: rgba(233, 180, 76, 0.12);
+    --brand: #faaa0e;
+    --brand-hover: #ffbe3d;
+    --brand-soft: rgba(250, 170, 14, 0.12);
     --on-brand: #141414;
     --on-brand-rgb: 20, 20, 20;
 

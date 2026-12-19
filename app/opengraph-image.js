@@ -9,7 +9,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 const INK = '#0c0c0c';
-const GOLD = '#e9b44c';
+const GOLD = '#faaa0e';
 
 // Satori ne lit ni le woff2 ni les polices de next/font : on récupère le TTF de Google Fonts.
 // Si le réseau manque au build, l'image sort avec la police par défaut plutôt que d'échouer.

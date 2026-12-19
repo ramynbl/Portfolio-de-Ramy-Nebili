@@ -24,7 +24,7 @@ const CELLS = Array.from({ length: COLS * ROWS }, (_, i) => {
 
 /**
  * Le projet de l'audit à la livraison. Les chips filtrent les étapes ;
- * les étapes avancent seules (barre de progression dans la chip active),
+ * les étapes avancent seules (chrono rond dans la chip active),
  * avec un balayage pixelisé entre deux visuels. Pause au survol, au focus
  * et hors de l'écran. Swipe sur téléphone. Clavier : flèches, Début, Fin.
  * En mouvement réduit : pas de lecture automatique ni de balayage.
@@ -107,7 +107,6 @@ export default function ProjectProcess({ steps, title, heading = 'De l\'audit à
                             className={`${styles.tab} ${i === active ? styles.on : ''}`}
                             onClick={() => select(i)}
                         >
-                            {s.step}
                             {i === active && (
                                 <motion.span
                                     layoutId="process-mark"
@@ -115,15 +114,23 @@ export default function ProjectProcess({ steps, title, heading = 'De l\'audit à
                                     transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 36 }}
                                 />
                             )}
-                            {i === active && !reduce && (
-                                <span
-                                    key={`${active}-${wipe}`}
-                                    className={styles.progress}
-                                    style={{ animationDuration: `${AUTOPLAY_MS}ms`, animationPlayState: playing ? 'running' : 'paused' }}
-                                    onAnimationEnd={() => select(active + 1)}
-                                    aria-hidden="true"
-                                />
-                            )}
+                            {/* Chrono rond : chaque chip a son cercle, celui de l'étape active se dessine. */}
+                            <svg className={styles.ring} viewBox="0 0 16 16" aria-hidden="true">
+                                <circle cx="8" cy="8" r="6" className={styles.ringTrack} />
+                                {i === active && !reduce && (
+                                    <circle
+                                        key={`${active}-${wipe}`}
+                                        cx="8"
+                                        cy="8"
+                                        r="6"
+                                        pathLength="1"
+                                        className={styles.ringArc}
+                                        style={{ animationDuration: `${AUTOPLAY_MS}ms`, animationPlayState: playing ? 'running' : 'paused' }}
+                                        onAnimationEnd={() => select(active + 1)}
+                                    />
+                                )}
+                            </svg>
+                            <span className={styles.label}>{s.step}</span>
                         </button>
                     ))}
                 </div>
