@@ -20,7 +20,8 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const MAX_DPR = 1.75;
 const AMBIENT = 1.6;
-const BRAND = '#faaa0e'; // = --brand (globals.css)
+const BRAND = '#faaa0e'; // = --brand par défaut (globals.css) ; suit ensuite la pastille de couleur
+const currentBrand = () => getComputedStyle(document.documentElement).getPropertyValue('--brand').trim() || BRAND;
 const smooth = (a, b, x) => {
     const t = MathUtils.clamp((x - a) / (b - a), 0, 1);
     return t * t * (3 - 2 * t);
@@ -60,7 +61,7 @@ export async function createLogoScene(container, { url, progressRef, reducedMoti
         if (o instanceof Mesh) {
             materials.add(o.material);
             // Jaune de la marque exact : couleur imposée, sans tone mapping ni reflets d'environnement.
-            o.material.color = new Color(BRAND);
+            o.material.color = new Color(currentBrand());
             o.material.toneMapped = false;
         }
     });
@@ -241,6 +242,12 @@ export async function createLogoScene(container, { url, progressRef, reducedMoti
     const onVisibility = () => (document.hidden ? stop() : start());
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('pointermove', onPointer, { passive: true });
+    const onBrand = (e) => {
+        materials.forEach((m) => m.color.set(e.detail));
+        needsRender = true;
+        schedule();
+    };
+    window.addEventListener('brandchange', onBrand);
     resize();
     start();
     onReady?.();
@@ -251,6 +258,7 @@ export async function createLogoScene(container, { url, progressRef, reducedMoti
         ro.disconnect();
         document.removeEventListener('visibilitychange', onVisibility);
         window.removeEventListener('pointermove', onPointer);
+        window.removeEventListener('brandchange', onBrand);
         if (area) {
             Object.entries(events).forEach(([type, fn]) => area.removeEventListener(type, fn));
             area.style.cursor = '';

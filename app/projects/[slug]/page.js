@@ -6,6 +6,7 @@ import ProjectFacts from '@/components/project/ProjectFacts';
 import ProjectChapters from '@/components/project/ProjectChapters';
 import ProjectVideos from '@/components/project/ProjectVideos';
 import ProjectFilm from '@/components/project/ProjectFilm';
+import ProjectArt from '@/components/project/ProjectArt';
 import ProjectProcess from '@/components/project/ProjectProcess';
 import ProjectOutcome from '@/components/project/ProjectOutcome';
 import ProjectNext from '@/components/project/ProjectNext';
@@ -62,6 +63,7 @@ export default async function ProjectPage({ params }) {
                         {project.process?.length ? (
                             <>
                                 <ProjectProcess steps={project.process} title={project.title} heading={project.processHeading} />
+                                {project.art && <ProjectArt data={project.art} />}
                                 <ProjectFilm film={project.film} />
                                 <ProjectOutcome challenges={project.challenges} result={project.result} />
                             </>

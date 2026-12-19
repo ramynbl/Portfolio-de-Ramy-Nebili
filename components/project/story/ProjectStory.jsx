@@ -5,6 +5,7 @@ import DeviceFrame from '../DeviceFrame';
 import ProjectVideos from '../ProjectVideos';
 import ProjectProcess from '../ProjectProcess';
 import ProjectOutcome from '../ProjectOutcome';
+import ProjectArt from '../ProjectArt';
 import Reveal from '../Reveal';
 import RichText from '../../ui/RichText';
 import styles from './ProjectStory.module.css';
@@ -20,68 +21,6 @@ function Phone({ src, alt, className }) {
                 <img src={src} alt={alt} className={styles.shot} loading="lazy" />
             </DeviceFrame>
         </div>
-    );
-}
-
-/* La DA : trois univers en éventail, sur un aplat beige papier repris du jeu. */
-function Art({ data }) {
-    const reduce = useReducedMotion();
-    return (
-        <section className={styles.art} aria-labelledby="da-titre">
-            <div className={`container ${styles.artInner}`}>
-                <div className={styles.artText}>
-                    <Reveal>
-                        <h2 id="da-titre" className={styles.heading}>{data.title}</h2>
-                    </Reveal>
-                    <Reveal delay={0.08}>
-                        <RichText text={data.body} className={styles.body} />
-                    </Reveal>
-                    <ul className={styles.swatches} aria-label="Palette du jeu">
-                        {data.palette.map((c) => (
-                            <li key={c.hex} style={{ '--c': c.hex }}>
-                                <span className={styles.swatch} aria-hidden="true" />
-                                {c.name}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-                <motion.div
-                    className={styles.fan}
-                    initial={reduce ? 'open' : 'closed'}
-                    whileInView="open"
-                    whileHover={reduce ? undefined : 'wide'}
-                    viewport={{ once: true, amount: 0.4 }}
-                >
-                    {data.phones.map((p, i) => {
-                        const side = i - 1;
-                        return (
-                            <motion.div
-                                key={p.src}
-                                className={styles.fanPhone}
-                                style={{ zIndex: side === 0 ? 2 : 1 }}
-                                variants={{
-                                    closed: { x: 0, rotate: 0, y: 40, opacity: 0 },
-                                    open: { x: `${side * 52}%`, rotate: side * 9, y: Math.abs(side) * 24, opacity: 1 },
-                                    wide: { x: `${side * 68}%`, rotate: side * 13, y: Math.abs(side) * 34, opacity: 1 },
-                                }}
-                                transition={{ type: 'spring', stiffness: 140, damping: 18, delay: reduce ? 0 : Math.abs(side) * 0.12 }}
-                            >
-                                <Phone src={p.src} alt={p.alt} />
-                                <span className={styles.fanLabel}>{p.label}</span>
-                            </motion.div>
-                        );
-                    })}
-                    <motion.img
-                        src={data.mascot}
-                        alt=""
-                        aria-hidden="true"
-                        className={styles.mascot}
-                        animate={reduce ? undefined : { y: [0, -14, 0], rotate: [-4, 4, -4] }}
-                        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                    />
-                </motion.div>
-            </div>
-        </section>
     );
 }
 
@@ -192,10 +131,11 @@ export default function ProjectStory({ project }) {
                     shots={project.live.shots}
                     devices={project.live.devices}
                     note={project.live.note}
+                    sound={project.live.sound}
                 />
             )}
             {project.process?.length > 0 && <ProjectProcess steps={project.process} title={project.title} heading={s.processHeading} />}
-            {s.art && <Art data={s.art} />}
+            {(project.art || s.art) && <ProjectArt data={project.art || s.art} />}
             {s.roadmap && <Ghosts data={s.roadmap} />}
             <ProjectOutcome challenges={project.challenges} result={project.result} />
         </div>

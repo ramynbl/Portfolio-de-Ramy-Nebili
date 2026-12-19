@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useSyncExternalStore } from 'react';
-import { FiArrowUpRight, FiMousePointer } from 'react-icons/fi';
+import { FiArrowUpRight, FiMousePointer, FiVolume2, FiVolumeX } from 'react-icons/fi';
 import DeviceFrame, { DEVICES } from './DeviceFrame';
 import Reveal from './Reveal';
 import styles from './ProjectVideos.module.css';
@@ -61,15 +61,36 @@ function ScrollShot({ src, alt, type }) {
  * Un appareil avec le vrai site. Un voile transparent laisse la page défiler
  * normalement ; la bulle suit la souris, et un clic rend la main au site.
  */
-function Device({ type, url, title, wide, label = 'Visiter le site ici' }) {
+function Device({ type, url, title, wide, label = 'Visiter le site ici', sound = false }) {
     const [cursor, setCursor] = useState(null);
     const [active, setActive] = useState(false);
+    // Le jeu vient d'un autre site : le portfolio ne peut pas baisser son volume.
+    // « Couper le son » décharge donc la démo (silence complet) ; « Remettre le son » la relance.
+    // En changeant de page, le composant est démonté et tout repart à zéro.
+    const [paused, setPaused] = useState(false);
 
     return (
         <div className={styles.device}>
             <DeviceFrame type={type}>
-                {wide && <LiveSite url={url} type={type} title={title} />}
+                {wide && !paused && <LiveSite url={url} type={type} title={title} />}
+                {paused && (
+                    <div className={styles.paused}>
+                        <FiVolumeX aria-hidden="true" />
+                        <span>Démo en pause, son coupé</span>
+                    </div>
+                )}
             </DeviceFrame>
+            {sound && wide && active && (
+                <button
+                    type="button"
+                    className={styles.sound}
+                    onClick={() => setPaused((v) => !v)}
+                    aria-pressed={paused}
+                >
+                    {paused ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}
+                    {paused ? 'Remettre le son' : 'Couper le son'}
+                </button>
+            )}
             {!active && (
                 <button
                     type="button"
@@ -101,7 +122,7 @@ function Device({ type, url, title, wide, label = 'Visiter le site ici' }) {
  * Sur téléphone (le défilement serait piégé dans l'écran) : une capture
  * fixe dans l'iPhone et un lien vers le site.
  */
-export default function ProjectVideos({ url, title, mobileShot, shots, devices = ['macbook', 'iphone'], note = 'Cliquez sur un écran pour visiter le site ici' }) {
+export default function ProjectVideos({ url, title, mobileShot, shots, devices = ['macbook', 'iphone'], note = 'Cliquez sur un écran pour visiter le site ici', sound = false }) {
     const phoneOnly = devices.length === 1 && devices[0] === 'iphone';
     const macOnly = devices.length === 1 && devices[0] === 'macbook';
     const wide = useWide();
@@ -140,12 +161,12 @@ export default function ProjectVideos({ url, title, mobileShot, shots, devices =
                 </p>
                 {devices.includes('macbook') && (
                     <Reveal className={styles.desktop}>
-                        <Device type="macbook" url={url} title={title} wide={wide} />
+                        <Device type="macbook" url={url} title={title} wide={wide} sound={sound} />
                     </Reveal>
                 )}
                 {!macOnly && (
                     <Reveal delay={0.12} className={styles.mobile}>
-                        <Device type="iphone" url={url} title={title} wide={wide} label={phoneOnly ? 'Jouer ici' : undefined} />
+                        <Device type="iphone" url={url} title={title} wide={wide} sound={sound} label={phoneOnly ? 'Jouer ici' : undefined} />
                     </Reveal>
                 )}
                 {mobileShot && (

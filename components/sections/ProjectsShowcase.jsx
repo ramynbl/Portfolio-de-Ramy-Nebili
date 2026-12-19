@@ -240,8 +240,11 @@ export default function ProjectsShowcase({ projects }) {
                 else window.scrollTo(0, lockY);
             };
 
-            const lock = (at, dir) => {
+            const lock = (at, dir, trigger) => {
+                // Au retour sur la page, onEnter part pendant create(), avant que `st` soit assigné.
                 if (locked) return;
+                if (trigger) st = trigger;
+                if (!st || !sectionRef.current) return;
                 locked = true;
                 stopScroll();
                 lockY = Math.round(at);
@@ -270,6 +273,7 @@ export default function ProjectsShowcase({ projects }) {
             // Rend la main, juste après la section (ou juste avant) : la suite du geste fait défiler.
             const release = (dir) => {
                 unlock();
+                if (!st) return;
                 st.scroll(dir > 0 ? st.end + 1 : st.start - 1);
                 current = target = window.scrollY;
             };
@@ -287,10 +291,10 @@ export default function ProjectsShowcase({ projects }) {
                 // À l'intérieur : pile sur le bord, ScrollTrigger compterait une sortie.
                 // Un lien du menu qui saute par-dessus la section (arrivée loin derrière) ne la verrouille pas.
                 onEnter: (self) => {
-                    if (window.scrollY < self.end + window.innerHeight * 0.5) lock(self.start + 2, 1);
+                    if (window.scrollY < self.end + window.innerHeight * 0.5) lock(self.start + 2, 1, self);
                 },
                 onEnterBack: (self) => {
-                    if (window.scrollY > self.start - window.innerHeight * 0.5) lock(self.end - 2, -1);
+                    if (window.scrollY > self.start - window.innerHeight * 0.5) lock(self.end - 2, -1, self);
                 },
                 // Ancre du menu, barre de défilement : on libère sans résister.
                 onLeave: unlock,

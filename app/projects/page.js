@@ -5,7 +5,7 @@ import { getProjects } from "@/lib/content";
 
 export const metadata = {
     title: 'Projets',
-    description: 'Les projets de Ramy Nebili : refontes de sites, produits et outils, avec son rôle sur chacun.',
+    description: 'Les projets de Ramy Nebili, chef de projet digital, produit et IA : refontes de sites, jeux web, produits et outils, avec son rôle sur chacun.',
     alternates: { canonical: '/projects' },
 };
 

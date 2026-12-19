@@ -1,0 +1,95 @@
+.root {
+    position: relative;
+    display: inline-flex;
+}
+
+.trigger {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border-2);
+    border-radius: 50%;
+    background: var(--surface-2);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.trigger:hover {
+    transform: scale(1.06);
+}
+
+.trigger:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+}
+
+.dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--brand);
+    transition: background-color 0.3s ease;
+}
+
+.panel {
+    position: absolute;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: repeat(7, 28px);
+    gap: 10px;
+    padding: 14px;
+    border-radius: 18px;
+    background: #161616;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    animation: pop 0.18s ease-out;
+}
+
+.below {
+    top: calc(100% + 12px);
+    right: 0;
+}
+
+.right {
+    left: calc(100% + 14px);
+    top: 50%;
+    translate: 0 -50%;
+}
+
+.swatch {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.swatch:hover {
+    transform: scale(1.12);
+}
+
+.swatch[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px #161616, 0 0 0 4px #fff;
+}
+
+.swatch:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel {
+        animation: none;
+    }
+}

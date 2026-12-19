@@ -167,6 +167,7 @@ export default class ShowcaseRenderer {
      * `data-focus` (0 à 1) garde l'appareil dans le cadre quand l'écran est étroit.
      */
     cropFor(el) {
+        if (!el) return [1, 1, 0.5, 0.5];
         const w = el.videoWidth || el.naturalWidth || 16;
         const h = el.videoHeight || el.naturalHeight || 9;
         const media = w / h;

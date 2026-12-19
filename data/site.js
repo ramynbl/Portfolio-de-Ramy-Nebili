@@ -2,22 +2,31 @@
 export const site = {
     name: 'Ramy Nebili',
     url: 'https://ramynebili.fr',
-    title: 'Ramy Nebili, chef de projet digital',
+    title: 'Ramy Nebili, chef de projet digital, produit et IA',
     description:
-        'Chef de projet digital à Paris : sites web, acquisition et SEO, UX et stratégie. Disponible immédiatement, en alternance ou en mission.',
+        'Ramy Nebili, chef de projet digital, produit et IA à Paris. Disponible immédiatement en alternance, ou en freelance pour votre site web et son UX.',
+    // Indicatif pour Google (qui ignore cette balise) ; utile pour les autres moteurs.
+    // Cibles choisies par Ramy : alternance chef de projet digital, chef de projet IA et automatisation,
+    // freelance site web et UX, son nom.
     keywords: [
         'Ramy Nebili',
-        'alternance marketing digital',
-        'alternant marketing digital Paris',
         'chef de projet digital',
-        'webmarketing',
-        'SEO', 'SEA', 'Google Analytics', 'Google Tag Manager',
-        'growth marketing', 'traffic manager',
-        'UX design', 'design system', 'audit de site', 'benchmark concurrentiel',
-        'Webflow', 'no-code',
-        'HETIC', 'Bachelor Webmarketing & UX',
-        'Paris', 'disponible immédiatement',
+        'alternance chef de projet digital',
+        'alternance chef de projet digital Paris',
+        'alternant chef de projet web',
+        'chef de projet IA',
+        'automatisation IA',
+        'IA agentique',
+        'chef de projet produit',
+        'freelance site web Paris',
+        'création site web freelance',
+        'UX UI design',
+        'HETIC',
+        'Paris',
+        'disponible immédiatement',
     ],
+    // Code donné par Google Search Console (méthode « Balise HTML ») : seulement la valeur de content="…".
+    googleVerification: 'ZqgWzeh8pgevoJcOqg4puQEEXkToJ_ZJngHVQoYnMTA',
     nav: [
         { label: 'Accueil', href: '/' },
         { label: 'À propos', href: '/about' },

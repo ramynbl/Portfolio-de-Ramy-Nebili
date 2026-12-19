@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Providers from "@/components/providers/Providers";
 import PageTransition from "@/components/layout/PageTransition";
-import ColorTrial from "@/components/dev/ColorTrial"; // TEMPORAIRE
+import { BRAND_BOOT } from "@/lib/brandColors";
 import { getSiteSettings } from "@/lib/content";
 import { LOADER_BOOT } from "@/lib/loader";
 import "./globals.css";
@@ -50,6 +50,7 @@ export async function generateMetadata() {
             description: site.description,
         },
         robots: { index: true, follow: true },
+        ...(site.googleVerification && { verification: { google: site.googleVerification } }),
     };
 }
 
@@ -59,6 +60,7 @@ export default function RootLayout({ children }) {
         <html lang="fr" className={`${lexend.variable} ${dmSans.variable}`} suppressHydrationWarning>
             <head>
                 <script dangerouslySetInnerHTML={{ __html: LOADER_BOOT }} />
+                <script dangerouslySetInnerHTML={{ __html: BRAND_BOOT }} />
             </head>
             <body>
                 <a href="#contenu" className="skip-link">Aller au contenu</a>
@@ -66,7 +68,6 @@ export default function RootLayout({ children }) {
                     {children}
                 </Providers>
                 <PageTransition />
-                {process.env.NEXT_PUBLIC_COLOR_TRIAL === "1" && <ColorTrial />}
                 <Analytics />
                 <SpeedInsights />
             </body>

@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaLinkedin, FaGithub, FaDownload } from 'react-icons/fa';
 import SocialIcon from '../ui/SocialIcon';
 import Logo from '@/components/ui/Logo';
+import ColorPicker from '@/components/ui/ColorPicker';
 import MobileMenu from './MobileMenu';
 import styles from './Header.module.css';
 
@@ -123,6 +124,7 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
                         </nav>
 
                         <div className={styles.rightSection}>
+                            <ColorPicker className={styles.picker} />
                             <div className={styles.socials}>
                                 {socialLinks(styles.headerSocialIcon)}
                             </div>
@@ -150,18 +152,21 @@ export default function HeaderClient({ nav, anchors, socials, cv }) {
                         className={styles.sidebarContainer}
                     >
                         <nav className={styles.sidebarNav} aria-label="Sections">
-                            {anchors.map(({ id, label, href }) => (
+                            {anchors.map(({ id, label, href }, i) => (
                                 <Link
                                     key={id}
                                     href={href}
-                                    className={`${styles.navDot} ${activeSection === id ? styles.active : ''}`}
+                                    className={`${styles.navDot} ${i === 0 ? styles.navLogo : ''} ${activeSection === id ? styles.active : ''}`}
                                     aria-label={label}
                                     title={label}
-                                />
+                                >
+                                    {i === 0 && <Logo className={styles.navLogoMark} />}
+                                </Link>
                             ))}
                         </nav>
 
                         <div className={styles.sidebarSocials}>
+                            <ColorPicker placement="right" />
                             {socialLinks(styles.headerSocialIcon)}
                         </div>
                     </motion.div>

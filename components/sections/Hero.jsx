@@ -13,7 +13,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1];
 /**
  * Hero éditorial en deux colonnes : la promesse à gauche, le portrait
  * détouré à droite, posé sur un aplat de la couleur de marque et coupé
- * par le bord de l'écran. Un seul <h1>.
+ * par le bord de l'écran. Un seul <h1> : la ligne nom et métier, pour le référencement.
  */
 export default function Hero({ hero, photo, name }) {
     const sectionRef = useRef(null);
@@ -55,7 +55,8 @@ export default function Hero({ hero, photo, name }) {
         <section ref={sectionRef} className={styles.hero}>
             <div className={styles.inner}>
                 <div className={styles.content}>
-                    <h1 className={styles.title}>
+                    {/* Le slogan reste le plus gros texte, mais le h1 (lu par Google) porte le nom et le métier. */}
+                    <p className={styles.title}>
                         {hero.title.map((line, i) => (
                             <span key={line} className={styles.lineMask}>
                                 <motion.span
@@ -66,11 +67,11 @@ export default function Hero({ hero, photo, name }) {
                                 </motion.span>
                             </span>
                         ))}
-                    </h1>
+                    </p>
 
-                    <motion.p className={styles.role} {...fade(0.45)}>
+                    <motion.h1 className={styles.role} {...fade(0.45)}>
                         {hero.role}
-                    </motion.p>
+                    </motion.h1>
 
                     <motion.ul className={styles.services} aria-label="Ce que je fais" {...fade(0.55)}>
                         {hero.services.map((service) => (
