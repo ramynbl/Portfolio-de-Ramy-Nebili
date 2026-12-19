@@ -283,3 +283,30 @@
         transition: none;
     }
 }
+
+/* Pastille de couleur : à gauche des réseaux, et à côté du burger sur téléphone. */
+.picker {
+    margin-right: 15px;
+}
+
+/* Premier point de la barre latérale (l'accueil) : le petit logo R., toujours en couleur. */
+.navLogo,
+.navLogo:hover,
+.navLogo.active {
+    width: 16px;
+    height: 16px;
+    border-radius: 0;
+    background: none;
+    color: var(--brand);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.onBrand .navLogo {
+    color: var(--on-brand);
+}
+
+.navLogoMark {
+    display: block;
+    width: 100%;
+    height: 100%;
+}

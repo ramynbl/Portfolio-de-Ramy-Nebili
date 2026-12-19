@@ -9,10 +9,44 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Loader from "@/components/layout/Loader";
-import { getProfile, getProjects, getSkills } from "@/lib/content";
+import { getProfile, getProjects, getSkills, getSiteSettings } from "@/lib/content";
+
+export const metadata = {
+    title: { absolute: "Ramy Nebili, chef de projet digital, produit et IA" },
+    alternates: { canonical: "/" },
+};
+
+/** Fiche « qui est Ramy » lue par Google (données structurées schema.org). */
+function personJsonLd(site, profile) {
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": `${site.url}/#ramy`,
+                name: profile.fullName,
+                url: site.url,
+                image: `${site.url}${profile.images.heroPortrait}`,
+                jobTitle: "Chef de projet digital, produit et IA",
+                address: { "@type": "PostalAddress", addressLocality: profile.location, addressCountry: "FR" },
+                sameAs: Object.values(profile.socials),
+                knowsAbout: ["Gestion de projet digital", "Gestion de produit", "Intelligence artificielle", "Automatisation IA", "UX design", "UI design", "Marketing digital", "SEO"],
+            },
+            {
+                "@type": "WebSite",
+                "@id": `${site.url}/#site`,
+                url: site.url,
+                name: site.name,
+                inLanguage: "fr-FR",
+                publisher: { "@id": `${site.url}/#ramy` },
+            },
+        ],
+    };
+}
 
 export default async function Home() {
-    const [profile, featured, others, skillsData] = await Promise.all([
+    const [site, profile, featured, others, skillsData] = await Promise.all([
+        getSiteSettings(),
         getProfile(),
         getProjects({ featured: true }),
         getProjects({ featured: false }),
@@ -21,6 +55,10 @@ export default async function Home() {
 
     return (
         <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(site, profile)).replace(/</g, "\\u003c") }}
+            />
             <Loader />
             <Header />
             <main id="contenu">

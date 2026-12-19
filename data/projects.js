@@ -12,8 +12,11 @@
  *  process     étapes de l'audit à la livraison { step, body, media ou visual } ; visual : { type: 'audit' | 'design' | 'prototype' | 'integration' | 'delivery', ... } (composants de StepVisuals)
  *              au scroll (remplace les chapitres quand il existe)
  *  challenges  « Les difficultés », 2 à 3 lignes ; result : « Le résultat »
- *  live        { mobileShot } : le vrai site (links.live) dans un MacBook et un iPhone ;
+ *  live        { mobileShot, sound } (sound : la démo fait du bruit, un bouton « Couper le son » la met en pause) : le vrai site (links.live) dans un MacBook et un iPhone ;
  *              mobileShot = capture montrée sous 768 px à la place des iframes
+ *  art         la direction artistique (composant ProjectArt) : { title, body, palette: [{ name, hex }],
+ *              frame: 'phone' | 'card', items: [{ src, alt, label? }], mascot?, paper?, ink? }.
+ *              Pour chaque projet, sauf ceux du bac à sable. Qui a fait la DA : toujours demandé à Ramy
  *  sections    chapitres de la page détail { heading, body } : le contexte,
  *              ce que j'ai fait, les difficultés, le résultat. Chaque chapitre
  *              prend le média de la galerie de même rang
@@ -35,6 +38,25 @@
 export const projects = [
     {
         slug: 'memories-of-ghibli',
+        art: {
+            title: 'Un carnet d\'aquarelle',
+            body: 'Fond papier, traits noirs, vert prairie et une police manuscrite : le site rappelle les décors peints des films, en version interactive. **La direction artistique est de Guillaume**, je l\'ai aidé à la décliner.',
+            paper: '#e9e0db',
+            ink: '#000000',
+            palette: [
+                { name: 'Papier', hex: '#e9e0db' },
+                { name: 'Encre', hex: '#000000' },
+                { name: 'Prairie', hex: '#8ecc7f' },
+                { name: 'Coquelicot', hex: '#e35050' },
+                { name: 'Crème', hex: '#fffcf5' },
+            ],
+            frame: 'card',
+            items: [
+                { src: '/projects/memories-of-ghibli/etape-anecdotes.webp', alt: 'Une anecdote de film ouverte dans la scène, sur un ordinateur portable' },
+                { src: '/projects/memories-of-ghibli/scene.webp', alt: 'La scène 3D : prairie, table de pique-nique et lampadaire au bord de l\'eau' },
+                { src: '/projects/memories-of-ghibli/vitrine-appartement.webp', alt: 'Le site ouvert sur un ordinateur posé sur une table en bois, près d\'une fenêtre' },
+            ],
+        },
         title: 'Memories of Ghibli',
         client: null,
         year: '2026',
@@ -49,7 +71,7 @@ export const projects = [
         services: ['Interface et HUD', 'Gamification', 'Intégration d\'API', 'Modèles 3D'],
         sections: [],
         tools: ['Three.js', 'JavaScript', 'GSAP', 'Vite', 'API TMDB', 'Tripo', 'Figma'],
-        live: { devices: ['macbook'], note: 'Cliquez sur l\'écran pour jouer ici', mobileShot: '/projects/memories-of-ghibli/scene.webp' },
+        live: { devices: ['macbook'], note: 'Cliquez sur l\'écran pour jouer ici', sound: true, mobileShot: '/projects/memories-of-ghibli/scene.webp' },
         process: [
             {
                 step: 'Le monde et ses modèles 3D',
@@ -140,6 +162,25 @@ export const projects = [
 
     {
         slug: 'focus-defense',
+        art: {
+            title: 'Sobre, pour rassurer',
+            body: 'Beaucoup d\'air, peu d\'effets, la prune de la charte du client et des typos nettes (Inter, Plus Jakarta Sans). **J\'ai construit la direction artistique de la refonte** à partir de la charte du client.',
+            paper: '#2e0f2a',
+            ink: '#ffffff',
+            palette: [
+                { name: 'Prune', hex: '#491642' },
+                { name: 'Prune profonde', hex: '#2e0f2a' },
+                { name: 'Bouton', hex: '#632d59' },
+                { name: 'Encre', hex: '#1a1c1c' },
+                { name: 'Gris', hex: '#736e73' },
+                { name: 'Blanc', hex: '#ffffff' },
+            ],
+            items: [
+                { src: '/projects/focus-defense/figma-mobile-2.webp', alt: 'Maquette mobile : présentation de l\'executive search et avis clients' },
+                { src: '/projects/focus-defense/figma-mobile-1.webp', alt: 'Maquette mobile de l\'accueil : titre, chiffres clés et photo' },
+                { src: '/projects/focus-defense/figma-mobile-3.webp', alt: 'Maquette mobile des actualités' },
+            ],
+        },
         title: 'Focus Defence',
         client: 'Focus Defence, cabinet d\'executive search',
         year: '2026',
@@ -334,6 +375,22 @@ export const projects = [
 
     {
         slug: 'arktic',
+        art: {
+            title: 'Le froid du sommet',
+            body: 'Arktic, c\'est Arkose, le bar d\'escalade où l\'asso se retrouvait, croisé avec HETIC. D\'où le froid : deux bleus francs, du marine au glacier, pour rappeler l\'ascension et la montagne, et une typo géométrique, simple à tenir pour une asso qui fait vivre son site seule. **J\'ai fait la direction artistique.**',
+            paper: '#e8f3fa',
+            ink: '#07378c',
+            palette: [
+                { name: 'Marine', hex: '#07378c' },
+                { name: 'Glacier', hex: '#0a91cc' },
+                { name: 'Abysse', hex: '#0a5a8a' },
+                { name: 'Neige', hex: '#ffffff' },
+            ],
+            items: [
+                { src: '/projects/arktic/site-mobile.webp', alt: 'Le site Arktic sur téléphone : accueil' },
+                { src: '/projects/arktic/inscription-mobile.webp', alt: 'Le formulaire d\'inscription à une session d\'escalade, sur téléphone' },
+            ],
+        },
         title: 'Arktic',
         client: 'association Arktic',
         year: '2026',
@@ -412,6 +469,27 @@ export const projects = [
 
     {
         slug: 'study-ping',
+        art: {
+            title: 'Un bot qui a une tête',
+            body: 'Un avatar rond, des stickers et de l\'orange pour les rappels : le bot a une personnalité, pour qu\'on ait envie de lire ses messages au milieu de Discord. **J\'ai fait la direction artistique**, du logo aux stickers.',
+            paper: '#2a263f',
+            ink: '#ffffff',
+            palette: [
+                { name: 'Nuit', hex: '#2a263f' },
+                { name: 'Orange', hex: '#f48f18' },
+                { name: 'Miel', hex: '#f6b342' },
+                { name: 'Rose', hex: '#f2bab0' },
+                { name: 'Ardoise', hex: '#43567a' },
+                { name: 'Violet Discord', hex: '#5865f2' },
+            ],
+            frame: 'card',
+            items: [
+                { src: '/projects/study-ping/identite-stickers-flow.webp', alt: 'Sticker Study Ping et son pingouin collé sur un ordinateur portable' },
+                { src: '/projects/study-ping/identite-icone-flow.webp', alt: 'Notification Study Ping sur l\'écran verrouillé d\'un téléphone' },
+                { src: '/projects/study-ping/identite-stickers-flow-2.webp', alt: 'Les stickers Study Ping sur le capot d\'un ordinateur' },
+            ],
+            mascot: '/projects/study-ping/avatar.svg',
+        },
         title: 'Study Ping',
         client: null,
         year: '2025',
@@ -503,6 +581,26 @@ export const projects = [
 
     {
         slug: 'stk',
+        art: {
+            title: 'Une table d\'architecte',
+            body: 'Beige papier, verts sauge et une typo sans fioriture (Geist) : le jeu ressemble à une table de travail d\'architecte, posée et lisible. **La direction artistique est de Guillaume**, je l\'ai aidé à la mettre en place avec Karen.',
+            paper: '#f1eee7',
+            ink: '#1a1a1a',
+            palette: [
+                { name: 'Papier', hex: '#f1eee7' },
+                { name: 'Carton', hex: '#ece7dc' },
+                { name: 'Encre', hex: '#1a1a1a' },
+                { name: 'Sauge', hex: '#4f6750' },
+                { name: 'Lichen', hex: '#a8b8a3' },
+                { name: 'Terre cuite', hex: '#c87f6a' },
+            ],
+            frame: 'card',
+            items: [
+                { src: '/projects/stk/showcase.webp', alt: 'STK sur un ordinateur portable, sur fond vert sauge' },
+                { src: '/projects/stk/etape-revelation-v2.webp', alt: 'STK ouvert sur un ordinateur, dans un atelier d\'architecte' },
+                { src: '/projects/stk/etape-maquette-v2.webp', alt: 'Les cartes du jeu sur une tablette posée sur une table' },
+            ],
+        },
         title: 'STK Architecture',
         client: 'STK Architecture',
         year: '2026',
@@ -516,7 +614,7 @@ export const projects = [
         services: ['Gestion de projet', 'Développement', 'Intégration', 'Animations'],
         sections: [],
         tools: ['React', 'Vite', 'Framer Motion', 'React Router', 'Figma'],
-        live: { devices: ['macbook'], note: 'Cliquez sur l\'écran pour jouer ici', mobileShot: '/projects/stk/etape-partie-v3.webp' },
+        live: { devices: ['macbook'], note: 'Cliquez sur l\'écran pour jouer ici', sound: true, mobileShot: '/projects/stk/etape-partie-v3.webp' },
         process: [
             {
                 step: 'Du jeu physique au web',
