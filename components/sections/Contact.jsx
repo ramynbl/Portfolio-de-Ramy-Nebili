@@ -1,19 +1,19 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { FiArrowRight } from 'react-icons/fi';
+import Logo from '@/components/ui/Logo';
 import styles from './Contact.module.css';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
  * Final de la home : le hero inversé. L'aplat de marque arrive en colonne à
- * droite, comme dans le hero, puis s'étale sur tout l'écran pendant que la
+ * droite, comme dans le hero (le logo R y remplace le portrait), puis s'étale sur tout l'écran pendant que la
  * section monte. Le texte noir apparaît avec lui. Le formulaire vit sur
  * /contact, chaque lien ouvre la bonne entrée.
  * Sans épinglage ; en mouvement réduit, l'aplat est déjà en place.
@@ -22,7 +22,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  *
  * @param {object} props.contact { title, availability, links[{ label, detail, href }] }
  */
-export default function Contact({ contact, photo, name }) {
+export default function Contact({ contact }) {
     const sectionRef = useRef(null);
 
     useGSAP(
@@ -94,13 +94,7 @@ export default function Contact({ contact, photo, name }) {
 
                     <div className={styles.visual}>
                         <div className={styles.photoWrap} data-photo>
-                            <Image
-                                src={photo}
-                                alt={`Portrait de ${name}`}
-                                fill
-                                sizes="(max-width: 899px) 80vw, 44vw"
-                                className={styles.photo}
-                            />
+                            <Logo className={styles.logo} />
                         </div>
                     </div>
                 </div>

@@ -137,7 +137,7 @@
     color: var(--brand);
 }
 
-/* --- Portrait, posé sur le bord du pied de page --- */
+/* --- Logo R, centré dans la colonne de droite --- */
 .visual {
     position: relative;
     min-width: 0;
@@ -145,12 +145,18 @@
 
 .photoWrap {
     position: absolute;
-    inset: 0 0 0 -6%;
+    inset: 0;
+    display: grid;
+    place-items: center;
 }
 
-.photo {
-    object-fit: contain;
-    object-position: center bottom;
+/* Noir sur l'aplat, comme le texte. */
+.logo {
+    display: block;
+    width: min(78%, 440px);
+    height: auto;
+    overflow: visible; /* la queue du R dépasse un peu de sa boîte */
+    color: var(--on-brand);
 }
 
 @media (max-width: 899px) {
@@ -169,7 +175,7 @@
         height: min(104vw, 520px);
     }
 
-    .photoWrap {
-        inset: 0;
+    .logo {
+        width: min(64%, 300px);
     }
 }

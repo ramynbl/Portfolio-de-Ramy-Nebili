@@ -82,11 +82,7 @@ export default async function Home() {
                 <SkillsFloors domains={skillsData.domains} />
 
                 {/* Hors ScrollReveal : son aplat se cale sur la position de la page. */}
-                <Contact
-                    contact={profile.contact}
-                    photo={profile.images.contactPortrait}
-                    name={profile.fullName}
-                />
+                <Contact contact={profile.contact} />
             </main>
             <Footer tone="brand" />
         </>
