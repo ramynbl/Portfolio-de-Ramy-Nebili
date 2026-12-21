@@ -1,4 +1,5 @@
 import { Renderer, Program, Mesh, Triangle, Texture, Flowmap, Vec2 } from 'ogl';
+import { createSlowGuard, hasFastWebGL } from '@/lib/webgl';
 
 /*
  * Rendu WebGL de la vitrine des projets (ogl) :
@@ -67,11 +68,14 @@ export default class ShowcaseRenderer {
     /**
      * @param {HTMLElement} container élément qui reçoit le canvas
      * @param {(HTMLImageElement|HTMLVideoElement)[]} sources un média par projet
-     * @param {{ trail: boolean, pointerTarget?: HTMLElement, fadeIn?: boolean }} options
+     * @param {{ trail: boolean, pointerTarget?: HTMLElement, fadeIn?: boolean, onSlow?: () => void }} options
      *   pointerTarget : élément qui écoute la souris (par défaut le conteneur), utile quand
-     *   du texte est posé par-dessus ; fadeIn : canvas invisible tant que l'image n'est pas prête.
+     *   du texte est posé par-dessus ; fadeIn : canvas invisible tant que l'image n'est pas prête ;
+     *   onSlow : appelé si le rendu reste trop lent, même en basse résolution (l'appelant détruit).
      */
-    constructor(container, sources, { trail = true, pointerTarget = container, fadeIn = false } = {}) {
+    constructor(container, sources, { trail = true, pointerTarget = container, fadeIn = false, onSlow } = {}) {
+        // Sans vraie carte graphique, chaque image coûterait 100 à 200 ms : l'appelant garde les médias HTML.
+        if (!hasFastWebGL()) throw new Error('WebGL logiciel');
         this.container = container;
         this.sources = sources;
         this.trailEnabled = trail;
@@ -124,6 +128,16 @@ export default class ShowcaseRenderer {
         this.pointerTarget = pointerTarget;
         if (trail) pointerTarget.addEventListener('pointermove', this.onMove);
         this.resize();
+        // Machine trop lente : d'abord la résolution baisse, puis le rendu s'arrête (onSlow).
+        this.checkCost = createSlowGuard((step) => {
+            if (step === 1 && this.renderer.dpr > 1) {
+                this.renderer.dpr = 1;
+                this.resize();
+                return;
+            }
+            this.pause();
+            onSlow?.();
+        });
         this.loop = this.loop.bind(this);
         this.raf = requestAnimationFrame(this.loop);
     }
@@ -238,7 +252,9 @@ export default class ShowcaseRenderer {
             this.flowmap.update();
         }
 
+        const before = performance.now();
         this.renderer.render({ scene: this.mesh });
+        this.checkCost(performance.now() - before);
         if (this.fadeIn && this.gl.canvas.style.opacity === '0') this.gl.canvas.style.opacity = '1';
     }
 

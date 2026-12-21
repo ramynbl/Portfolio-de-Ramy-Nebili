@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { hasFastWebGL } from '@/lib/webgl';
+import { LOGO_MODEL_URL } from '@/lib/aboutPreload';
 import styles from './HeroLogo3D.module.css';
 
 // Logo « R » en 3D. Rendu côté client seulement, module three chargé à la demande
@@ -8,28 +10,11 @@ import styles from './HeroLogo3D.module.css';
 // Repli image : mouvement réduit, économie de données, WebGL absent ou erreur,
 // rendu logiciel (pas de carte graphique : chaque image coûterait ~200 ms),
 // ou machine trop lente une fois la 3D lancée (onSlow, mesuré par logoScene).
-let webglOk; // calculé une fois : getSnapshot est appelé à chaque rendu
-function canUseWebGL() {
-    if (webglOk !== undefined) return webglOk;
-    try {
-        const c = document.createElement('canvas');
-        const gl = c.getContext('webgl2') || c.getContext('webgl');
-        if (!gl) return (webglOk = false);
-        const info = gl.getExtension('WEBGL_debug_renderer_info');
-        const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
-        webglOk = !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
-        gl.getExtension('WEBGL_lose_context')?.loseContext();
-    } catch {
-        webglOk = false;
-    }
-    return webglOk;
-}
-
 const noop = () => () => {};
 const staticOnly = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
     Boolean(navigator.connection?.saveData) ||
-    !canUseWebGL();
+    !hasFastWebGL();
 
 // Lance la 3D une fois la page chargée et le navigateur au repos :
 // le texte et les boutons sont utilisables tout de suite, l'image fixe du R patiente.
@@ -80,7 +65,7 @@ export default function HeroLogo3D({ progressRef, onFail }) {
             import('./logoScene')
                 .then(({ createLogoScene }) =>
                     createLogoScene(box.current, {
-                        url: '/models/logo-r-gold.glb',
+                        url: LOGO_MODEL_URL,
                         progressRef,
                         onReady: () => !cancelled && setState('ready'),
                         onSlow: fail,

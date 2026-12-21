@@ -37,8 +37,8 @@ export default function Hero({ hero, photo, name }) {
         reduce
             ? still({ y: 0 })
             : {
-                  initial: { y: '105%' },
-                  animate: { y: waiting ? '105%' : 0 },
+                  initial: { y: '125%' },
+                  animate: { y: waiting ? '125%' : 0 },
                   transition: waiting ? { duration: 0 } : { duration: 0.9, ease: EASE_OUT, delay },
               };
 

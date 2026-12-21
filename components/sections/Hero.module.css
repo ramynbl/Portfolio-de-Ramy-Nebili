@@ -47,9 +47,10 @@
 .lineMask {
     display: block;
     overflow: hidden;
-    /* Laisse respirer les jambages sans qu'ils soient coupés. */
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
+    /* Laisse respirer les jambages (le g de « ligne ») sans qu'ils soient coupés,
+       sans changer l'écart entre les lignes. */
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
 }
 
 .line {
