@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { hasFastWebGL } from '@/lib/webgl';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -37,16 +38,39 @@ export default function ProjectsShowcase({ projects }) {
     const [webgl, setWebgl] = useState(false);
     const count = projects.length;
 
-    // Rendu WebGL, chargé à la demande pour ne pas alourdir la page.
+    // Rendu WebGL, chargé à la demande pour ne pas alourdir la page. Sans vraie carte
+    // graphique, ou si le rendu reste trop lent, on garde le fondu simple entre les visuels.
+    // Hors écran, le rendu s'arrête.
     useEffect(() => {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce) return undefined;
+        if (reduce || !hasFastWebGL()) return undefined;
         let cancelled = false;
+        let observer = null;
+        const stop = () => {
+            observer?.disconnect();
+            observer = null;
+            rendererRef.current?.destroy();
+            rendererRef.current = null;
+        };
         import('../webgl/ShowcaseRenderer').then(({ default: ShowcaseRenderer }) => {
             if (cancelled || !stageRef.current) return;
             try {
                 const fine = window.matchMedia('(pointer: fine)').matches;
-                rendererRef.current = new ShowcaseRenderer(stageRef.current, mediaRefs.current, { trail: fine, pointerTarget: sectionRef.current || stageRef.current });
+                const renderer = new ShowcaseRenderer(stageRef.current, mediaRefs.current, {
+                    trail: fine,
+                    pointerTarget: sectionRef.current || stageRef.current,
+                    onSlow: () => {
+                        stop();
+                        setWebgl(false);
+                    },
+                });
+                rendererRef.current = renderer;
+                renderer.goTo(activeRef.current);
+                observer = new IntersectionObserver(([entry]) => {
+                    if (entry.isIntersecting) renderer.resume();
+                    else renderer.pause();
+                });
+                observer.observe(stageRef.current);
                 setWebgl(true);
             } catch {
                 setWebgl(false);
@@ -54,8 +78,7 @@ export default function ProjectsShowcase({ projects }) {
         });
         return () => {
             cancelled = true;
-            rendererRef.current?.destroy();
-            rendererRef.current = null;
+            stop();
         };
     }, []);
 

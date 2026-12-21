@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { LOGO_PATH, LOGO_VIEWBOX } from '@/components/ui/Logo';
 import { endLoader, flyTo, insetTo, isLoaderPlaying } from '@/lib/loader';
+import { preloadAbout3D } from '@/lib/aboutPreload';
 import styles from './Loader.module.css';
 
 const EASE_MOVE = 'cubic-bezier(0.65, 0, 0.35, 1)';
@@ -13,7 +14,8 @@ const MOVE_MS = 700;
  * Première arrivée sur l'accueil : sur l'aplat de marque, le R se dessine et se
  * remplit (comme la transition entre pages), son point rebondit avec deux autres,
  * puis l'aplat rétrécit jusqu'au carré derrière le portrait et le R rejoint la
- * barre de navigation. Un clic, un toucher, une touche ou un défilement le passe.
+ * barre de navigation. Il ne se passe pas ; pendant qu'il joue, le navigateur télécharge
+ * la 3D de l'About (preloadAbout3D) pour qu'elle démarre tout de suite sur cette page.
  */
 export default function Loader() {
     const root = useRef(null);
@@ -33,6 +35,11 @@ export default function Loader() {
             return animation;
         };
         let timer = 0;
+
+        // Le loader occupe l'écran : le moment de précharger la 3D de l'About, au repos.
+        const preload = 'requestIdleCallback' in window
+            ? window.requestIdleCallback(preloadAbout3D, { timeout: 1000 })
+            : setTimeout(preloadAbout3D, 300);
 
         const finish = () => {
             if (!isLoaderPlaying()) return;
@@ -94,10 +101,12 @@ export default function Loader() {
         if (window.scrollY > 10) finish();
         else timer = setTimeout(move, MOVE_AT);
 
-        // Le « passer » est géré par LOADER_BOOT ; un redimensionnement fausserait l'arrivée.
+        // Un redimensionnement fausserait l'arrivée : on termine tout de suite.
         window.addEventListener('resize', finish);
         return () => {
             clearTimeout(timer);
+            if ('cancelIdleCallback' in window) window.cancelIdleCallback(preload);
+            else clearTimeout(preload);
             animations.forEach((animation) => animation.cancel());
             window.removeEventListener('resize', finish);
         };

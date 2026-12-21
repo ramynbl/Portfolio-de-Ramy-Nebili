@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect } from 'react';
+import { hasFastWebGL } from '@/lib/webgl';
 
 /**
  * Traînée liquide de l'accueil (même shader : ShowcaseRenderer) posée sur un seul visuel.
- * Seulement avec une vraie souris et sans mouvement réduit ; le rendu s'arrête hors écran.
+ * Seulement avec une vraie souris, une vraie carte graphique et sans mouvement réduit ;
+ * le rendu s'arrête hors écran, et pour de bon s'il reste trop lent.
  * Sinon, le média HTML reste affiché tel quel.
  *
  * @param {React.RefObject<HTMLElement>} stageRef conteneur qui reçoit le canvas
@@ -15,7 +17,7 @@ export default function useLiquidTrail(stageRef, mediaRef, pointerRef) {
     useEffect(() => {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        if (reduce || !fine) return undefined;
+        if (reduce || !fine || !hasFastWebGL()) return undefined;
 
         let renderer = null;
         let observer = null;
@@ -30,6 +32,12 @@ export default function useLiquidTrail(stageRef, mediaRef, pointerRef) {
                     trail: true,
                     pointerTarget: pointerRef?.current || stage,
                     fadeIn: true,
+                    // Trop lent : on retire la traînée, le média HTML reste affiché.
+                    onSlow: () => {
+                        observer?.disconnect();
+                        renderer?.destroy();
+                        renderer = null;
+                    },
                 });
             } catch {
                 return;
