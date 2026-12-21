@@ -5,7 +5,7 @@ import { getProfile, getSkills } from '@/lib/content';
 import styles from './ContactPage.module.css';
 
 export const metadata = {
-    title: 'Contact',
+    title: 'Contact, alternance ou freelance site web et UX',
     description:
         'Vous recrutez en alternance ou vous avez un projet web ? Écrivez à Ramy Nebili, chef de projet digital à Paris, disponible immédiatement.',
     alternates: { canonical: '/contact' },

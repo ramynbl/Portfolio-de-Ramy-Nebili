@@ -129,6 +129,7 @@ export default function ProjectStory({ project }) {
                     title={project.title}
                     mobileShot={project.live.mobileShot}
                     shots={project.live.shots}
+                    posters={project.live.posters}
                     devices={project.live.devices}
                     note={project.live.note}
                     sound={project.live.sound}

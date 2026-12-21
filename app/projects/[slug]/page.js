@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ProjectHero from '@/components/project/ProjectHero';
@@ -25,15 +26,16 @@ export async function generateMetadata({ params }) {
     const [project, site] = await Promise.all([getProjectBySlug(slug), getSiteSettings()]);
     if (!project) return { title: 'Projet introuvable' };
 
-    const description = plainText(project.tagline || project.summary);
+    const description = project.seo?.description || plainText(project.tagline || project.summary);
+    const seoTitle = project.seo?.title || project.title;
     const image = project.thumbnail?.src || (project.cover?.type === 'image' ? project.cover.src : project.cover?.poster);
 
     return {
-        title: project.title,
+        title: seoTitle,
         description,
         alternates: { canonical: `${site.url}/projects/${project.slug}` },
         openGraph: {
-            title: `${project.title} | ${site.name}`,
+            title: `${seoTitle} | ${site.name}`,
             description,
             url: `${site.url}/projects/${project.slug}`,
             type: 'article',
@@ -59,7 +61,7 @@ export default async function ProjectPage({ params }) {
                     <ProjectStory project={project} />
                 ) : (
                     <>
-                        {project.live && <ProjectVideos url={project.links?.live} title={project.title} mobileShot={project.live.mobileShot} />}
+                        {project.live && <ProjectVideos url={project.links?.live} title={project.title} mobileShot={project.live.mobileShot} posters={project.live.posters} />}
                         {project.process?.length ? (
                             <>
                                 <ProjectProcess steps={project.process} title={project.title} heading={project.processHeading} />
@@ -73,6 +75,9 @@ export default async function ProjectPage({ params }) {
                     </>
                 )}
                 <ProjectNext project={next} />
+                <p className="container" style={{ padding: '1.5rem 0 3rem', opacity: 0.8 }}>
+                    <Link href="/about">Le parcours de Ramy Nebili</Link> · <Link href="/contact">Alternance ou projet web : me contacter</Link>
+                </p>
             </main>
             <Footer />
             <ScrollProgress />

@@ -29,7 +29,7 @@ const smooth = (a, b, x) => {
 const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
 // progressRef.current : avancement 0 à 1 du hero épinglé (écrit par PinnedHero au scroll).
-export async function createLogoScene(container, { url, progressRef, reducedMotion = false, onReady }) {
+export async function createLogoScene(container, { url, progressRef, reducedMotion = false, onReady, onSlow }) {
     const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = SRGBColorSpace;
@@ -80,13 +80,14 @@ export async function createLogoScene(container, { url, progressRef, reducedMoti
     scene.add(root);
 
     // ---- Taille, DPR plafonné ----
+    let maxDpr = MAX_DPR; // ramené à 1 si la machine rame (garde-fou plus bas)
     let halfH = 1;
     let halfW = 1;
     let narrow = false;
     function resize() {
         const w = container.clientWidth || 1;
         const h = container.clientHeight || 1;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_DPR));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         // Garde le R entier quand la zone devient étroite.
@@ -168,6 +169,31 @@ export async function createLogoScene(container, { url, progressRef, reducedMoti
     const t0 = performance.now();
     let last = t0;
 
+    // Garde-fou : on mesure le coût de chaque image côté processeur (pas l'écart entre
+    // deux images, que le navigateur ralentit seul quand la fenêtre est masquée).
+    // Sans carte graphique, une image coûte 100 ms et plus et fige la page : on passe
+    // d'abord en résolution 1x, puis on rend la main à l'image fixe.
+    const slow = { samples: [], lowered: false, done: !onSlow };
+    function watch(cost) {
+        if (slow.done) return;
+        slow.samples.push(cost);
+        if (slow.samples.length < 24) return;
+        const sorted = [...slow.samples].sort((a, b) => a - b);
+        const median = sorted[sorted.length >> 1];
+        slow.samples = [];
+        if (median < 30) {
+            slow.done = true;
+        } else if (!slow.lowered && renderer.getPixelRatio() > 1) {
+            slow.lowered = true;
+            maxDpr = 1;
+            resize();
+        } else {
+            slow.done = true;
+            stop();
+            onSlow();
+        }
+    }
+
     function frame(now) {
         raf = 0;
         if (!running) return;
@@ -213,7 +239,10 @@ export async function createLogoScene(container, { url, progressRef, reducedMoti
         const s = (0.55 + 0.45 * intro) * MathUtils.lerp(startS, endS, m) * pop;
         root.scale.setScalar(s);
 
+        const before = performance.now();
         renderer.render(scene, camera);
+        // Les premières images (compilation des shaders) ne comptent pas.
+        if (now - t0 > 600) watch(performance.now() - before);
         needsRender = false;
         schedule();
     }
