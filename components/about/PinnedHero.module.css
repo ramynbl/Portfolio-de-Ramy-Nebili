@@ -145,13 +145,23 @@
     height: 9px;
     border-radius: 50%;
     background: var(--brand);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 60%, transparent);
+    position: relative;
+}
+
+/* Onde autour du point : transform et opacité seulement (animation composée par le GPU). */
+.dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--brand) 60%, transparent);
     animation: pulse 2s ease-out infinite;
 }
 
 @keyframes pulse {
     to {
-        box-shadow: 0 0 0 12px transparent;
+        transform: scale(3.6);
+        opacity: 0;
     }
 }
 
@@ -168,8 +178,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .dot {
+    .dot::after {
         animation: none;
+        opacity: 0;
     }
 }
 

@@ -65,13 +65,14 @@ export const projects = [
         duration: 'Environ 2 mois',
         team: 'Groupe de 4',
         tagline: 'Un jeu de mémoire en 3D dans l\'univers des films de Miyazaki.',
+        seo: { title: 'Memories of Ghibli, jeu de mémoire 3D', description: 'Jeu de mémoire en 3D dans l\'univers de Miyazaki. Interface, progression, quiz et API TMDB par Ramy Nebili.' },
         summary:
             'Des objets des films de Miyazaki sont cachés dans une scène en 3D : on les trouve, on devine leur film, on débloque une anecdote. Un projet HETIC à quatre, où j\'ai porté l\'**interface et le HUD**, le **système de progression** et l\'**intégration du quiz et de l\'API TMDB**.',
         role: 'Interface et HUD, progression et gamification, quiz et API TMDB, modèles 3D générés',
         services: ['Interface et HUD', 'Gamification', 'Intégration d\'API', 'Modèles 3D'],
         sections: [],
         tools: ['Three.js', 'JavaScript', 'GSAP', 'Vite', 'API TMDB', 'Tripo', 'Figma'],
-        live: { devices: ['macbook'], note: 'Cliquez sur l\'écran pour jouer ici', sound: true, mobileShot: '/projects/memories-of-ghibli/scene.webp' },
+        live: { devices: ['macbook'], note: 'Cliquez sur l\'écran pour jouer ici', sound: true, mobileShot: '/projects/memories-of-ghibli/scene.webp', posters: { macbook: '/projects/memories-of-ghibli/scene.webp' } },
         process: [
             {
                 step: 'Le monde et ses modèles 3D',
@@ -187,6 +188,7 @@ export const projects = [
         kind: 'client',
         category: 'Mission freelance',
         tagline: 'Refonte complète d\'un site d\'executive search, de l\'audit à la mise en ligne.',
+        seo: { title: 'Focus Defence, refonte de site et UX', description: 'Refonte complète d\'un site d\'executive search, de l\'audit à la mise en ligne. Audit UX/UI, direction artistique et relation client par Ramy Nebili.' },
         summary:
             '**Audit de l\'existant**, **refonte graphique** et **design system** sur Figma, prototype validé par le client, puis intégration du nouveau site avec un **CMS** pour qu\'il publie ses contenus sans développeur. Site **bilingue** allemand et anglais, 24 pages.',
         role: 'Audit UX/UI, direction artistique, intégration, relation client',
@@ -226,7 +228,7 @@ export const projects = [
         ],
         challenges: 'Un **secteur sensible** : rester sobre et crédible, ne montrer que ce que le cabinet peut afficher, avec des photos de matériel utilisées avec l\'accord des industriels. Et des **validations client** en plusieurs allers-retours.',
         result: 'Un site **bilingue**, allemand et anglais, que le client administre seul : il publie ses actualités et ses articles sans passer par un développeur.',
-        live: { mobileShot: '/projects/focus-defense/mobile-1.webp' },
+        live: { mobileShot: '/projects/focus-defense/mobile-1.webp', posters: { macbook: '/projects/focus-defense/cover.webp', iphone: '/projects/focus-defense/mobile-1.webp' } },
         tools: ['Figma', 'Design system', 'Audit UX', 'Next.js', 'Sanity', 'CSS Modules', 'Docker'],
         cover: { type: 'image', src: '/projects/focus-defense/cover.webp', alt: 'Page d\'accueil du site Focus Defence' },
         showcase: { type: 'image', src: '/projects/focus-defense/showcase.webp', focus: 0.62, alt: 'Le site Focus Defence affiché sur un ordinateur portable, dans un bureau face à un port' },
@@ -251,6 +253,7 @@ export const projects = [
         duration: 'Hackathon de 72 h',
         team: 'Groupe de 5',
         tagline: 'Rendre Wikipédia aussi addictif qu\'un jeu.',
+        seo: { title: 'Wiki.Learn, jeu d\'apprentissage gamifié', description: 'Rendre Wikipédia aussi addictif qu\'un jeu. Direction artistique, design, gamification et développement par Ramy Nebili.' },
         summary:
             'Un hackathon de 72 h et un brief : « Et si Wikipédia était un jeu ? ». J\'ai porté la **direction artistique**, le **concept de jeu** et la **gamification**, et participé au **développement React**. Le projet a obtenu la **meilleure note de la promo**.',
         role: 'Direction artistique, design, concept de jeu et gamification, développement',
@@ -264,7 +267,7 @@ export const projects = [
         gallery: [],
         links: { live: 'https://wiki-learn.vercel.app/', github: 'https://github.com/ramynbl/wiki-learn' },
         // App mobile : on joue au vrai jeu dans un iPhone, sur la page.
-        live: { devices: ['iphone'], note: 'Cliquez sur l\'écran pour jouer ici', mobileShot: '/projects/wiki-learn/ecran-accueil.webp' },
+        live: { devices: ['iphone'], note: 'Cliquez sur l\'écran pour jouer ici', mobileShot: '/projects/wiki-learn/ecran-accueil.webp', posters: { iphone: '/projects/wiki-learn/ecran-accueil.webp' } },
         // Récit sur mesure (composant ProjectStory) à la place de la séquence audit > livraison.
         process: [
             {
@@ -399,6 +402,7 @@ export const projects = [
         kind: 'client',
         category: 'Projet communauté HETIC',
         tagline: 'Une vitrine et un outil d\'inscription pour une association sportive.',
+        seo: { title: 'Arktic, site et inscriptions d\'une association', description: 'Vitrine et outil d\'inscription pour une association sportive. Design, développement et admin par Ramy Nebili.' },
         summary:
             'Le site d\'**Arktic**, une association étudiante qui mêle code et escalade. Avant, les inscriptions se faisaient **à la main**, dans les messages. Le site les prend en ligne, avec une **jauge de places**, un espace admin et un contenu que l\'asso met à jour seule. Résultat : **au moins cinq sessions complètes**.',
         role: 'Design, développement, inscriptions et admin, mise en ligne',
@@ -496,6 +500,7 @@ export const projects = [
         kind: 'personal',
         category: 'Projet personnel',
         tagline: 'Un bot qui fait gagner du temps à toute une promo.',
+        seo: { title: 'Study Ping, bot Discord pour une promo', description: 'Un bot qui fait gagner du temps à toute une promo. Conception, développement, déploiement et identité par Ramy Nebili.' },
         summary:
             'Un bot Discord qui lit l\'emploi du temps de l\'école et envoie automatiquement rappels et résumés quotidiens. Utilisé au quotidien par les étudiants : une **automatisation** simple qui supprime une corvée répétitive.',
         role: 'Conception, développement, déploiement, identité visuelle',
@@ -608,13 +613,14 @@ export const projects = [
         category: 'Projet école',
         team: 'Groupe de 6',
         tagline: 'Un jeu de cartes sur le biomimétisme, passé du papier au navigateur.',
+        seo: { title: 'STK Architecture, jeu de cartes web', description: 'Jeu de cartes sur le biomimétisme, passé du papier au navigateur. Projet HETIC en équipe de six.' },
         summary:
             'STK Architecture, agence d\'architecture bio-inspirée, avait un jeu de cartes physique : associer un élément du vivant à l\'innovation humaine qui s\'en inspire. Un projet HETIC à six pour l\'adapter au web, où j\'étais **chef de projet**, en charge du **développement**, de l\'**intégration** et des **animations**.',
         role: 'Chef de projet, développement et intégration, animations',
         services: ['Gestion de projet', 'Développement', 'Intégration', 'Animations'],
         sections: [],
         tools: ['React', 'Vite', 'Framer Motion', 'React Router', 'Figma'],
-        live: { devices: ['macbook'], note: 'Cliquez sur l\'écran pour jouer ici', sound: true, mobileShot: '/projects/stk/etape-partie-v3.webp' },
+        live: { devices: ['macbook'], note: 'Cliquez sur l\'écran pour jouer ici', sound: true, mobileShot: '/projects/stk/etape-partie-v3.webp', posters: { macbook: '/projects/stk/etape-partie-v3.webp' } },
         process: [
             {
                 step: 'Du jeu physique au web',

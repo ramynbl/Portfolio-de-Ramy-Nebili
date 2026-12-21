@@ -22,7 +22,7 @@ function useWide() {
  * Le vrai site dans l'écran : chargé à sa largeur réelle (1440 px pour
  * l'ordinateur, 390 px pour le téléphone), puis réduit à la taille de l'écran.
  */
-function LiveSite({ url, type, title }) {
+function LiveSite({ url, type, title, onLoad }) {
     const [sw, sh] = DEVICES[type].screen;
     const width = type === 'macbook' ? 1440 : sw;
     const k = sw / width;
@@ -30,8 +30,8 @@ function LiveSite({ url, type, title }) {
         <iframe
             src={url}
             title={`${title}, le site en ligne sur ${type === 'macbook' ? 'ordinateur' : 'téléphone'}`}
-            loading="lazy"
             className={styles.frame}
+            onLoad={onLoad}
             style={{ width, height: sh / k, transform: `scale(${k})` }}
         />
     );
@@ -60,10 +60,17 @@ function ScrollShot({ src, alt, type }) {
 /**
  * Un appareil avec le vrai site. Un voile transparent laisse la page défiler
  * normalement ; la bulle suit la souris, et un clic rend la main au site.
+ * Avec une capture (`poster`), le vrai site ne se charge qu'au survol, au focus
+ * ou au clic : la page reste légère et finit de charger (Google compris).
+ * La capture reste posée jusqu'au clic : un jeu 3D peut être « chargé » bien avant
+ * d'afficher sa scène, et l'écran resterait blanc.
  */
-function Device({ type, url, title, wide, label = 'Visiter le site ici', sound = false }) {
+function Device({ type, url, title, wide, poster, label = 'Visiter le site ici', sound = false }) {
     const [cursor, setCursor] = useState(null);
     const [active, setActive] = useState(false);
+    const [wanted, setWanted] = useState(!poster);
+    const [loaded, setLoaded] = useState(false);
+    const want = () => setWanted(true);
     // Le jeu vient d'un autre site : le portfolio ne peut pas baisser son volume.
     // « Couper le son » décharge donc la démo (silence complet) ; « Remettre le son » la relance.
     // En changeant de page, le composant est démonté et tout repart à zéro.
@@ -72,7 +79,11 @@ function Device({ type, url, title, wide, label = 'Visiter le site ici', sound =
     return (
         <div className={styles.device}>
             <DeviceFrame type={type}>
-                {wide && !paused && <LiveSite url={url} type={type} title={title} />}
+                {wide && wanted && !paused && <LiveSite url={url} type={type} title={title} onLoad={() => setLoaded(true)} />}
+                {poster && !paused && (
+                    // eslint-disable-next-line @next/next/no-img-element -- capture dans un écran mis à l'échelle
+                    <img src={poster} alt="" className={`${styles.poster} ${active && loaded ? styles.posterGone : ''}`} loading="lazy" decoding="async" />
+                )}
                 {paused && (
                     <div className={styles.paused}>
                         <FiVolumeX aria-hidden="true" />
@@ -95,7 +106,12 @@ function Device({ type, url, title, wide, label = 'Visiter le site ici', sound =
                 <button
                     type="button"
                     className={styles.open}
-                    onClick={() => setActive(true)}
+                    onClick={() => {
+                        want();
+                        setActive(true);
+                    }}
+                    onPointerEnter={want}
+                    onFocus={want}
                     onPointerMove={(e) => {
                         if (e.pointerType !== 'mouse') return;
                         const r = e.currentTarget.getBoundingClientRect();
@@ -122,7 +138,7 @@ function Device({ type, url, title, wide, label = 'Visiter le site ici', sound =
  * Sur téléphone (le défilement serait piégé dans l'écran) : une capture
  * fixe dans l'iPhone et un lien vers le site.
  */
-export default function ProjectVideos({ url, title, mobileShot, shots, devices = ['macbook', 'iphone'], note = 'Cliquez sur un écran pour visiter le site ici', sound = false }) {
+export default function ProjectVideos({ url, title, mobileShot, shots, posters = {}, devices = ['macbook', 'iphone'], note = 'Cliquez sur un écran pour visiter le site ici', sound = false }) {
     const phoneOnly = devices.length === 1 && devices[0] === 'iphone';
     const macOnly = devices.length === 1 && devices[0] === 'macbook';
     const wide = useWide();
@@ -161,12 +177,12 @@ export default function ProjectVideos({ url, title, mobileShot, shots, devices =
                 </p>
                 {devices.includes('macbook') && (
                     <Reveal className={styles.desktop}>
-                        <Device type="macbook" url={url} title={title} wide={wide} sound={sound} />
+                        <Device type="macbook" url={url} title={title} wide={wide} sound={sound} poster={posters.macbook} />
                     </Reveal>
                 )}
                 {!macOnly && (
                     <Reveal delay={0.12} className={styles.mobile}>
-                        <Device type="iphone" url={url} title={title} wide={wide} sound={sound} label={phoneOnly ? 'Jouer ici' : undefined} />
+                        <Device type="iphone" url={url} title={title} wide={wide} sound={sound} poster={posters.iphone} label={phoneOnly ? 'Jouer ici' : undefined} />
                     </Reveal>
                 )}
                 {mobileShot && (

@@ -9,7 +9,7 @@ import { getProfile } from '@/lib/content';
 import styles from './AboutPage.module.css';
 
 export const metadata = {
-    title: 'À propos',
+    title: 'À propos, chef de projet digital et IA',
     description:
         'Ramy Nebili, chef de projet digital, produit et IA à Paris. Son parcours, de la gestion et de la relation client aux projets web, et l\'alternance recherchée, disponible immédiatement.',
     alternates: { canonical: '/about' },

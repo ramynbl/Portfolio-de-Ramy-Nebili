@@ -12,6 +12,14 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /** Visuel plein écran d'un projet : `showcase` s'il existe, sinon la couverture. */
 const visualOf = (project) => project.showcase || project.cover;
 
+// Images de vitrine (2560 px) : versions 1280 et 1920 à côté du fichier (même nom, suffixe -largeur).
+// L'image couvre l'écran en 16:9, d'où une largeur affichée de max(100vw, 178vh).
+const SHOWCASE_SIZES = 'max(100vw, 178vh)';
+const srcSetOf = (project, src) =>
+    project.showcase && /\.webp$/.test(src)
+        ? `${src.replace(/\.webp$/, '-1280.webp')} 1280w, ${src.replace(/\.webp$/, '-1920.webp')} 1920w, ${src} 2560w`
+        : undefined;
+
 /**
  * Vitrine des projets en plein écran. La section se fige : un cran de molette,
  * de trackpad, un swipe ou une flèche du clavier passe au projet suivant
@@ -350,6 +358,8 @@ export default function ProjectsShowcase({ projects }) {
                             key={p.slug}
                             {...common}
                             src={media.src}
+                            srcSet={srcSetOf(p, media.src)}
+                            sizes={srcSetOf(p, media.src) ? SHOWCASE_SIZES : undefined}
                             alt={media.alt || ''}
                             loading={i === 0 ? 'eager' : 'lazy'}
                             decoding="async"
