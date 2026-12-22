@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { track } from '@/lib/analytics';
 import styles from './ContactForm.module.css';
 
 const TIMEOUT = 15000;
@@ -56,6 +57,7 @@ export default function ContactForm({ email, entry, isHiring, projectTypes, init
             await send(data);
             setSender({ name: data.get('nom'), email: data.get('email') });
             setStatus('sent');
+            track('contact_click', { method: 'formulaire', placement: 'page' });
         } catch (error) {
             setErrorCode(error.message);
             setStatus('error');

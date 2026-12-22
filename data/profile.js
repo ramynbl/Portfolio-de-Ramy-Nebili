@@ -50,8 +50,8 @@ export const profile = {
         services: ['Gestion de projet', 'Produit', 'UX', 'IA'],
         availability: 'Disponible immédiatement, en alternance ou en mission.',
         ctas: [
-            { label: 'Me recruter en alternance', href: '/contact?pour=recrutement', variant: 'primary' },
-            { label: 'Lancer un projet', href: '/contact?pour=projet', variant: 'secondary' },
+            { label: 'Voir mes projets', href: '/projects', variant: 'primary' },
+            { label: 'Dites-moi tout', href: '/contact', variant: 'secondary' },
         ],
     },
 
@@ -82,8 +82,8 @@ export const profile = {
         title: 'On en parle ?',
         availability: 'Disponible immédiatement, en alternance ou en mission.',
         links: [
-            { label: 'Me recruter', detail: 'En alternance : 2 semaines en entreprise, 1 semaine en formation', href: '/contact?pour=recrutement' },
-            { label: 'Lancer un projet', detail: 'Du cadrage à la mise en ligne', href: '/contact?pour=projet' },
+            { label: 'Vous recrutez ?', detail: 'En alternance : 2 semaines en entreprise, 1 semaine en formation', href: '/contact?pour=recrutement' },
+            { label: 'Vous avez un projet ?', detail: 'Du cadrage à la mise en ligne', href: '/contact?pour=projet' },
         ],
         // Page /contact : deux entrées. `id` sert dans l'adresse (?pour=...).
         question: 'Vous venez pour quoi ?',
@@ -100,7 +100,7 @@ export const profile = {
     aboutPage: {
         title: 'Avant les projets web, j\'ai géré des clients, des stocks et des budgets.',
         lead: 'Aujourd\'hui, je suis chef de projet digital, produit et IA.',
-        searchCta: { label: 'Me recruter', href: '/contact?pour=recrutement' },
+        searchCta: { label: 'Dites-moi tout', href: '/contact?pour=recrutement' },
     },
 
     // Parcours, dans l'ordre du planning de la page À propos.

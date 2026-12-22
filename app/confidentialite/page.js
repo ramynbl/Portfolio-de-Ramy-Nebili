@@ -1,3 +1,4 @@
+import CookieButton from '@/components/analytics/CookieButton';
 import styles from '../_legal/Legal.module.css';
 
 export const metadata = {
@@ -52,6 +53,23 @@ export default function Confidentialite() {
                     envoyé à l'adresse saisie : il ne reprend pas le message. Ces informations servent uniquement à
                     répondre et ne sont ni revendues ni utilisées pour de la prospection. Pour les faire supprimer, il
                     suffit d'écrire à l'adresse ci-dessous.
+                </p>
+
+                <h2 id="mesure">Mesure d'audience du site</h2>
+                <p>
+                    Ramy Nebili mesure la fréquentation de ramynebili.fr pour savoir quelles pages sont lues et
+                    améliorer le site. Vercel Analytics et Speed Insights comptent les visites et la vitesse des pages
+                    sans déposer de cookie.
+                </p>
+                <p>
+                    Google Analytics n'est chargé qu'après votre accord. Il dépose alors des cookies (13 mois au plus)
+                    et enregistre les pages vues et quelques actions : clic de contact, téléchargement du CV, lancement
+                    d'une démo, ouverture d'un projet ou d'un de ses liens. Les données sont traitées par Google, qui
+                    peut les transférer hors de l'Union européenne, et conservées 14 mois. La publicité et les signaux
+                    Google sont désactivés. Votre choix est redemandé au bout de six mois.
+                </p>
+                <p>
+                    Vous pouvez changer d'avis à tout moment : <CookieButton />.
                 </p>
 
                 <h2>Contact</h2>

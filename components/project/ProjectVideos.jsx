@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from 'react';
 import { FiArrowUpRight, FiMousePointer, FiVolume2, FiVolumeX } from 'react-icons/fi';
 import DeviceFrame, { DEVICES } from './DeviceFrame';
 import Reveal from './Reveal';
+import { track } from '@/lib/analytics';
 import styles from './ProjectVideos.module.css';
 
 const WIDE = '(min-width: 769px)';
@@ -65,7 +66,7 @@ function ScrollShot({ src, alt, type }) {
  * La capture reste posée jusqu'au clic : un jeu 3D peut être « chargé » bien avant
  * d'afficher sa scène, et l'écran resterait blanc.
  */
-function Device({ type, url, title, wide, poster, label = 'Visiter le site ici', sound = false }) {
+function Device({ type, url, title, wide, poster, label = 'Visiter le site ici', sound = false, demo = false }) {
     const [cursor, setCursor] = useState(null);
     const [active, setActive] = useState(false);
     const [wanted, setWanted] = useState(!poster);
@@ -109,6 +110,7 @@ function Device({ type, url, title, wide, poster, label = 'Visiter le site ici',
                     onClick={() => {
                         want();
                         setActive(true);
+                        if (demo) track('demo_start', { project: title });
                     }}
                     onPointerEnter={want}
                     onFocus={want}
@@ -142,6 +144,7 @@ export default function ProjectVideos({ url, title, mobileShot, shots, posters =
     const phoneOnly = devices.length === 1 && devices[0] === 'iphone';
     const macOnly = devices.length === 1 && devices[0] === 'macbook';
     const wide = useWide();
+    const demo = /jouer/i.test(note); // un jeu à essayer, pas un site à visiter
     if (shots) {
         return (
             <section className={`container ${styles.section}`} aria-label="Le site">
@@ -177,12 +180,12 @@ export default function ProjectVideos({ url, title, mobileShot, shots, posters =
                 </p>
                 {devices.includes('macbook') && (
                     <Reveal className={styles.desktop}>
-                        <Device type="macbook" url={url} title={title} wide={wide} sound={sound} poster={posters.macbook} />
+                        <Device type="macbook" demo={demo} url={url} title={title} wide={wide} sound={sound} poster={posters.macbook} />
                     </Reveal>
                 )}
                 {!macOnly && (
                     <Reveal delay={0.12} className={styles.mobile}>
-                        <Device type="iphone" url={url} title={title} wide={wide} sound={sound} poster={posters.iphone} label={phoneOnly ? 'Jouer ici' : undefined} />
+                        <Device type="iphone" demo={demo} url={url} title={title} wide={wide} sound={sound} poster={posters.iphone} label={phoneOnly ? 'Jouer ici' : undefined} />
                     </Reveal>
                 )}
                 {mobileShot && (

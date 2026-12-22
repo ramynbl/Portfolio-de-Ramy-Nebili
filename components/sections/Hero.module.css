@@ -220,7 +220,7 @@
 }
 
 @media (max-width: 480px) {
-    /* Portrait plus court : « Me recruter » doit tenir dans le premier écran. */
+    /* Portrait plus court : les deux boutons doivent tenir dans le premier écran. */
     .visual {
         height: min(34dvh, 300px);
     }

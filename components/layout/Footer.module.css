@@ -116,3 +116,13 @@
         padding: 10px 0;
     }
 }
+
+/* Bouton « Gérer les cookies », habillé comme les liens du pied de page. */
+.cookies {
+    margin-left: 16px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
