@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FiArrowUpRight, FiDownload } from 'react-icons/fi';
 import { getSiteSettings, getProfile } from '@/lib/content';
 import Logo from '@/components/ui/Logo';
+import CookieButton from '@/components/analytics/CookieButton';
 import styles from './Footer.module.css';
 
 /**
@@ -46,6 +47,7 @@ export default async function Footer({ tone = 'dark' }) {
                 </p>
                 <p className={`${styles.legal} ${styles.legalEnd}`}>
                     <Link href="/confidentialite#formulaire" className={styles.link}>Confidentialité</Link>
+                    <CookieButton className={`${styles.link} ${styles.cookies}`} />
                 </p>
             </div>
         </footer>

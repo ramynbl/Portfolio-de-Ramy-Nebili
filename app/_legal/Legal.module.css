@@ -36,3 +36,13 @@
 .wrap a {
     color: var(--accent-hover);
 }
+
+.wrap button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent-hover);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}

@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Providers from "@/components/providers/Providers";
 import PageTransition from "@/components/layout/PageTransition";
+import Consent from "@/components/analytics/Consent";
 import { BRAND_BOOT } from "@/lib/brandColors";
 import { getSiteSettings } from "@/lib/content";
 import { LOADER_BOOT } from "@/lib/loader";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }) {
                     {children}
                 </Providers>
                 <PageTransition />
+                <Consent />
                 <Analytics />
                 <SpeedInsights />
             </body>
