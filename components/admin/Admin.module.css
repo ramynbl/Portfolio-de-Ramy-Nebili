@@ -1,0 +1,10 @@
+/* Backoffice : pensé d'abord pour le téléphone (maquette validée, une seule page). */
+.page { max-width: 480px; margin: 0 auto; padding: 16px 16px 40px; font-size: 15px; line-height: 1.45; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.title { font-family: var(--font-heading), sans-serif; font-size: 20px; }
+.muted { color: var(--text-3); font-size: 13px; margin-top: 8px; }
+.alert { margin-top: 12px; color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px 12px; }
+.primary { margin-top: 20px; width: 100%; padding: 14px; border: 0; border-radius: var(--radius-pill); background: var(--brand); color: var(--on-brand); font: inherit; font-weight: 700; cursor: pointer; }
+.primary:hover { background: var(--brand-hover); }
+.link { background: none; border: 0; padding: 8px 0; color: var(--text-3); font: inherit; font-size: 13px; cursor: pointer; }
+.link:hover { color: var(--text); }
