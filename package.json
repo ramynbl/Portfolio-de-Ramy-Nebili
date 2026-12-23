@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test": "node --test \"tests/**/*.test.js\"",
     "media": "node scripts/optimize-media.mjs"
   },
   "dependencies": {
