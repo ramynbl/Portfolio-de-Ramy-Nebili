@@ -10,6 +10,17 @@ async function login() {
     await signIn('google', { redirectTo: '/admin' });
 }
 
+const ERRORS = {
+    AccessDenied: 'Ce compte n\'a pas accès.',
+    MissingScope: 'Cochez les deux accès en lecture (Analytics et Search Console), puis réessayez.',
+};
+
+const LoginButton = ({ label }) => (
+    <form action={login}>
+        <button type="submit" className={styles.primary}>{label}</button>
+    </form>
+);
+
 async function logout() {
     'use server';
     await signOut({ redirectTo: '/admin' });
@@ -30,12 +41,10 @@ export default async function AdminPage({ searchParams }) {
                     <>
                         {error && (
                             <p className={styles.alert} role="alert">
-                                {error === 'AccessDenied' ? 'Ce compte n\'a pas accès.' : 'La connexion a échoué. Réessayez.'}
+                                {ERRORS[error] || 'La connexion a échoué. Réessayez.'}
                             </p>
                         )}
-                        <form action={login}>
-                            <button type="submit" className={styles.primary}>Se connecter avec Google</button>
-                        </form>
+                        <LoginButton label="Se connecter avec Google" />
                     </>
                 )}
             </main>
@@ -53,7 +62,14 @@ export default async function AdminPage({ searchParams }) {
                     <button type="submit" className={styles.link}>Se déconnecter</button>
                 </form>
             </header>
-            {sources && <Dashboard days={days} ga={sources.ga} search={sources.search} projects={projects} />}
+            {sources?.expired ? (
+                <>
+                    <p className={styles.alert} role="alert">Votre autorisation Google a expiré.</p>
+                    <LoginButton label="Se reconnecter à Google" />
+                </>
+            ) : (
+                sources && <Dashboard days={days} ga={sources.ga} search={sources.search} projects={projects} />
+            )}
         </main>
     );
 }

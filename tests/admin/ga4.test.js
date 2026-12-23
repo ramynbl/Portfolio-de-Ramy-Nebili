@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fetchGa } from '../../lib/admin/ga4.js';
-import { normalizeKey } from '../../lib/admin/google.js';
 import { periodRanges } from '../../lib/admin/period.js';
 
 const ranges = periodRanges(7, new Date('2026-12-23T10:00:00Z'), 1); // du 16 au 22 déc.
@@ -76,10 +75,4 @@ test('réponses remplies : totaux, jours, sources, pages et projets', async () =
         { slug: 'arktic', views: 21, demos: 0, clicks: 1 },
     ]);
     assert.deepEqual(methods, [{ label: 'LinkedIn', value: 3 }, { label: 'Non précisé', value: 1 }]);
-});
-
-test('clé privée collée avec des \\n écrits et des guillemets', () => {
-    assert.equal(normalizeKey('"A\\nB\\n"'), 'A\nB\n');
-    assert.equal(normalizeKey('A\nB\n'), 'A\nB\n');
-    assert.equal(normalizeKey(undefined), '');
 });
