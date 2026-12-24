@@ -55,6 +55,19 @@ export const profile = {
         ],
     },
 
+    // Page 404 : la pièce manquante (le R à remettre entre les deux 4).
+    notFound: {
+        title: 'Cette page n\'est pas au planning.',
+        text: 'Erreur 404 : elle n\'existe pas. Il manque d\'ailleurs une pièce ici : glissez le R à sa place.',
+        ctas: [
+            { label: 'Retour à l\'accueil', href: '/', variant: 'primary' },
+            { label: 'Voir mes projets', href: '/projects', variant: 'secondary' },
+        ],
+        pieceLabel: 'Pièce manquante, le R. Flèches pour le déplacer, Entrée pour le poser à sa place.',
+        done: 'Pièce posée. Retour à l\'accueil.',
+        doneStill: 'Pièce posée. La page, elle, n\'existe toujours pas.',
+    },
+
     // Teaser « À propos » de la home.
     about: {
         // Manifeste de la home : les segments marqués `mark` reçoivent

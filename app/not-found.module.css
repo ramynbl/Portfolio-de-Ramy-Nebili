@@ -5,90 +5,111 @@
     color: var(--text);
     overflow: hidden;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 120px 20px 80px;
+    gap: clamp(20px, 4dvh, 48px);
+    padding: calc(var(--header-height) + 40px) 16px 32px;
 }
 
-.bigNumber {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 38vw;
-    font-weight: 900;
-    line-height: 0.85;
-    letter-spacing: -0.05em;
-    user-select: none;
-    pointer-events: none;
-    z-index: 1;
-    color: rgba(var(--text-rgb), 0.06);
-    white-space: nowrap;
-    font-family: var(--font-heading);
-}
-
-.content {
+.intro {
     position: relative;
-    z-index: 10;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 20px;
+    gap: 16px;
 }
 
 .title {
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    font-weight: 900;
+    font-family: var(--font-heading), system-ui, sans-serif;
+    font-size: clamp(2rem, 4.4vw, 3.5rem);
+    font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.03em;
-    color: var(--text);
+    text-wrap: balance;
 }
 
 .text {
-    font-size: 1.2rem;
+    max-width: 520px;
+    font-size: 1.1rem;
     color: var(--text-2);
-    max-width: 480px;
+    text-wrap: balance;
 }
 
 .actions {
     display: flex;
-    gap: 16px;
     flex-wrap: wrap;
     justify-content: center;
-    margin-top: 10px;
+    gap: 12px;
+    margin-top: 6px;
 }
 
 .btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 12px 30px;
-    border: 2px solid var(--text);
-    border-radius: 50px;
-    color: var(--text);
+    justify-content: center;
+    padding: 14px 26px;
+    border-radius: var(--radius-pill);
     font-weight: 600;
-    font-size: 1rem;
-    transition: all 0.3s ease;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+}
+
+.primary {
+    background: var(--brand);
+    color: var(--on-brand);
+    border: 1px solid var(--brand);
+}
+
+.primary:hover {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+}
+
+.secondary {
     background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
 }
 
-.btn:hover {
-    background: var(--solid-bg);
-    color: var(--solid-text);
-    border-color: var(--solid-bg);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px var(--solid-shadow);
+.secondary:hover {
+    border-color: var(--text);
 }
 
-.btnPrimary {
-    background: var(--solid-bg);
-    color: var(--solid-text);
-    border-color: var(--solid-bg);
+/* Place réservée au jeu, chargé après la page : rien ne saute à son arrivée.
+   --s est la taille de la pièce, tout le reste en découle. */
+.game {
+    --s: clamp(96px, min(27vw, calc((100dvh - 440px) / 2.3)), 240px);
+    width: 100%;
+    min-height: calc(var(--s) * 2.3);
 }
 
-@media (max-width: 768px) {
-    .bigNumber {
-        font-size: 55vw;
+/* Téléphone : les deux boutons côte à côte, pour laisser la place au jeu. */
+@media (max-width: 480px) {
+    /* Contenu calé en haut : le R reste visible au-dessus du bandeau de cookies. */
+    .main {
+        justify-content: flex-start;
+        gap: 20px;
+        padding-top: calc(var(--header-height) + 28px);
+    }
+
+    .btn {
+        padding: 12px 18px;
+        font-size: 0.9rem;
+    }
+
+    .game {
+        --s: clamp(96px, 29vw, 140px);
     }
 }

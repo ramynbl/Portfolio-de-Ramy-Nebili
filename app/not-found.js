@@ -1,31 +1,35 @@
 import Link from 'next/link';
-import { FiArrowLeft } from 'react-icons/fi';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import MissingPieceLazy from '@/components/notFound/MissingPieceLazy';
+import { getProfile } from '@/lib/content';
 import styles from './not-found.module.css';
 
 export const metadata = {
     title: 'Page introuvable',
 };
 
-export default function NotFound() {
+export default async function NotFound() {
+    const { notFound } = await getProfile();
+
     return (
         <>
             <Header />
             <main id="contenu" className={styles.main}>
-                <div className={styles.bigNumber} aria-hidden="true">404</div>
-
-                <div className={styles.content}>
-                    <h1 className={styles.title}>Cette page n'existe pas</h1>
-                    <p className={styles.text}>Le lien est peut-être ancien, ou la page a déménagé.</p>
+                <div className={styles.intro}>
+                    <h1 className={styles.title}>{notFound.title}</h1>
+                    <p className={styles.text}>{notFound.text}</p>
                     <div className={styles.actions}>
-                        <Link href="/" className={`${styles.btn} ${styles.btnPrimary}`}>
-                            <FiArrowLeft /> Retour à l'accueil
-                        </Link>
-                        <Link href="/projects" className={styles.btn}>
-                            Voir les projets
-                        </Link>
+                        {notFound.ctas.map((cta) => (
+                            <Link key={cta.href} href={cta.href} className={`${styles.btn} ${styles[cta.variant]}`}>
+                                {cta.label}
+                            </Link>
+                        ))}
                     </div>
+                </div>
+
+                <div className={styles.game}>
+                    <MissingPieceLazy label={notFound.pieceLabel} done={notFound.done} doneStill={notFound.doneStill} />
                 </div>
             </main>
             <Footer />
