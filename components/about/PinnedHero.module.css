@@ -77,7 +77,7 @@
     box-decoration-break: clone;
 }
 
-/* Temps 1 : disponibilité et boutons, sous le R. */
+/* Temps 1 : disponibilité, sous le R. */
 .intro {
     position: absolute;
     left: 0;
@@ -88,48 +88,6 @@
     align-items: center;
     gap: 18px;
     padding: 0 20px;
-}
-
-.ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 15px 28px;
-    border: 1px solid var(--brand);
-    border-radius: var(--radius-pill);
-    font-weight: 600;
-    transition: background-color 0.25s ease, border-color 0.25s ease,
-        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.btn:active {
-    transform: scale(0.97);
-}
-
-.btnPrimary {
-    background: var(--brand);
-    color: var(--on-brand);
-}
-
-.btnPrimary:hover {
-    background: var(--brand-hover);
-    border-color: var(--brand-hover);
-}
-
-.btnSecondary {
-    border-color: var(--border-strong);
-    background: rgba(var(--bg-rgb), 0.55);
-}
-
-.btnSecondary:hover {
-    border-color: var(--text);
 }
 
 .avail {
@@ -200,15 +158,5 @@
 
     .static .manifesto {
         padding: 72px var(--content-right) 0;
-    }
-}
-
-@media (max-width: 480px) {
-    .intro .ctas {
-        align-self: stretch;
-    }
-
-    .btn {
-        flex: 1 1 100%;
     }
 }

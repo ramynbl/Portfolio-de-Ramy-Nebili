@@ -15,6 +15,40 @@
     margin-bottom: 28px;
 }
 
+/* --- CV en vidéo --- */
+.film {
+    padding: clamp(96px, 16vh, 160px) var(--content-right) 0 var(--content-left);
+}
+
+.cvLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 15px 28px;
+    border-radius: var(--radius-pill);
+    background: var(--brand);
+    color: var(--on-brand);
+    font-weight: 600;
+    transition: background-color 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cvLink:hover {
+    background: var(--brand-hover);
+}
+
+.cvLink:active {
+    transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+    .cvLink {
+        display: flex;
+        margin-top: 20px;
+    }
+}
+
 .path {
     padding: clamp(96px, 16vh, 160px) var(--content-right) clamp(96px, 16vh, 160px) var(--content-left);
 }

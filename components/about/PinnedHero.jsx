@@ -1,15 +1,14 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import Link from 'next/link';
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
-import { FiArrowDown, FiDownload } from 'react-icons/fi';
+import { FiArrowDown } from 'react-icons/fi';
 import HeroLogo3D, { useStaticOnly } from './HeroLogo3D';
 import { useReduce } from './TextFx';
 import styles from './PinnedHero.module.css';
 
 // Hero épinglé, en deux temps :
-// 1. le R 3D seul, avec la disponibilité et les boutons ;
+// 1. le R 3D seul, avec la disponibilité ;
 // 2. au scroll, le R glisse sur le côté et le manifeste arrive : les mots s'allument
 //    un à un et les mots-clés se surlignent (même effet que le manifeste de l'accueil).
 const KEYWORDS = new Set(['projets', 'clients', 'stocks', 'budgets']);
@@ -73,27 +72,15 @@ function LitText({ text, progress, range: [from, to] }) {
     ));
 }
 
-function Intro({ cv }) {
+function Intro() {
     return (
-        <>
-            <p className={styles.avail}>
-                <span className={styles.dot} aria-hidden="true" /> Disponible immédiatement
-            </p>
-            <div className={styles.ctas}>
-                {cv && (
-                    <a href={cv} download className={`${styles.btn} ${styles.btnPrimary}`}>
-                        Télécharger mon CV <FiDownload aria-hidden="true" />
-                    </a>
-                )}
-                <Link href="/contact" className={`${styles.btn} ${styles.btnSecondary}`}>
-                    Me contacter
-                </Link>
-            </div>
-        </>
+        <p className={styles.avail}>
+            <span className={styles.dot} aria-hidden="true" /> Disponible immédiatement
+        </p>
     );
 }
 
-export default function PinnedHero({ title, lead, cv }) {
+export default function PinnedHero({ title, lead }) {
     const reduce = useReduce();
     const noThreeD = useStaticOnly();
     const [failed, setFailed] = useState(false);
@@ -122,7 +109,7 @@ export default function PinnedHero({ title, lead, cv }) {
                 <div className={styles.sticky}>
                     <HeroLogo3D />
                     <div className={styles.intro}>
-                        <Intro cv={cv} />
+                        <Intro />
                     </div>
                 </div>
                 <div className={styles.manifesto}>
@@ -139,7 +126,7 @@ export default function PinnedHero({ title, lead, cv }) {
                 <HeroLogo3D progressRef={progressRef} onFail={() => setFailed(true)} />
 
                 <motion.div className={styles.intro} style={{ opacity: introOpacity, y: introY }} inert={left}>
-                    <Intro cv={cv} />
+                    <Intro />
                     <span className={styles.hint} aria-hidden="true">
                         Scroll <FiArrowDown />
                     </span>

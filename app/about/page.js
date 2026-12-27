@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { FiArrowRight } from 'react-icons/fi';
+import { FiArrowRight, FiDownload } from 'react-icons/fi';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import CareerPlan from '@/components/about/CareerPlan';
+import CvVideo from '@/components/about/CvVideo';
 import PinnedHero from '@/components/about/PinnedHero';
 import { Words, PersonalLines } from '@/components/about/TextFx';
 import { getProfile } from '@/lib/content';
@@ -34,7 +35,18 @@ export default async function AboutPage() {
             <Header />
             <main id="contenu" className={styles.main} data-pinned>
                 {/* ---------- Ouverture ---------- */}
-                <PinnedHero title={aboutPage.title} lead={aboutPage.lead} cv={cv?.file} />
+                <PinnedHero title={aboutPage.title} lead={aboutPage.lead} />
+
+                {/* ---------- CV en vidéo ---------- */}
+                <section className={styles.film} aria-labelledby="cv-video">
+                    <h2 id="cv-video" className={styles.heading}><Words text={aboutPage.video.title} /></h2>
+                    <CvVideo video={aboutPage.video} />
+                    {cv && (
+                        <a href={cv.file} download className={styles.cvLink}>
+                            {aboutPage.video.cta} <FiDownload aria-hidden="true" />
+                        </a>
+                    )}
+                </section>
 
                 {/* ---------- Parcours ---------- */}
                 <section className={styles.path} aria-labelledby="parcours">

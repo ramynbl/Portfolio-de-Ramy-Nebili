@@ -114,6 +114,16 @@ export const profile = {
         title: 'Avant les projets web, j\'ai géré des clients, des stocks et des budgets.',
         lead: 'Aujourd\'hui, je suis chef de projet digital, produit et IA.',
         searchCta: { label: 'Dites-moi tout', href: '/contact?pour=recrutement' },
+        video: {
+            title: 'Mon CV, en vidéo',
+            cta: 'Télécharger mon CV',
+            src: '/about/cv-video.mp4',
+            mobileSrc: '/about/cv-video-mobile.mp4',
+            poster: '/about/cv-video-poster.webp',
+            label: 'Vidéo CV de Ramy Nebili, une minute',
+            // Lue par les lecteurs d'écran : la vidéo n'a pas de voix, tout est écrit à l'image.
+            description: 'Vidéo animée d\'une minute, en musique et sans voix. Ramy Nebili s\'y présente et montre ses projets : Focus Defence, STK Architecture, Study Ping, ses plugins et ses automatisations. À la fin, un message : il cherche une alternance en webmarketing et en UX/UI, dès maintenant.',
+        },
     },
 
     // Parcours, dans l'ordre du planning de la page À propos.
